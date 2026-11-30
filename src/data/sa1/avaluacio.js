@@ -214,7 +214,7 @@ export const sa1Avaluacio = {
         text: "La drosera fa fotosíntesi però també digereix insectes. Com la classificaries?",
         options: [
           "Només heteròtrofa: si captura preses, ja no fabrica el seu propi aliment",
-          "Autòtrofa, i dels insectes en treu nutrients que el sòl pobre no li dóna",
+          "Autòtrofa, i dels insectes en treu nutrients que el sòl pobre no li dona",
           "Ni una cosa ni l'altra: és un cas intermedi que no es pot classificar",
           "Autòtrofa, i els insectes els atrapa només per defensar-se dels herbívors"
         ],

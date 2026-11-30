@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accelerador i fre · Sistema nerviós autònom · bio i geo 3r ESO</title>
+<!-- 30/11/2026 v2: imatges reals (Wikimedia Commons) en lloc dels dibuixos SVG. La v1 és a _arxiu/. -->
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--p:#7B68C8;--pi:#4a3b8c;--pl:#c5b8f0;--pt:#f0edfb;--sim:#c0474a;--simt:#fdecec;--par:#2f8f7e;--part:#e3f4f0;--ink:#1A1428;--mut:#7a7090}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Fira Sans Extra Condensed','Arial Narrow',Arial,sans-serif;background:#f7f5fc;color:var(--ink);padding:14px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:28px;color:var(--pi);font-weight:900;line-height:1.05}
+.sub{color:var(--mut);font-style:italic;margin:2px 0 12px;font-size:16px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tab{border:2px solid var(--pl);background:#fff;color:var(--pi);font:inherit;font-weight:700;font-size:16px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--p);border-color:var(--p);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 320px;gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:2px solid var(--pl);border-radius:16px;padding:12px}
+/* escena: figura humana + òrgans */
+.scene{display:grid;grid-template-columns:260px 1fr;gap:12px;align-items:start}
+@media(max-width:620px){.scene{grid-template-columns:1fr}}
+.body{position:relative;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #eee}
+.body img{display:block;width:100%}
+.hs{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#fff;border:2.5px solid var(--pi);
+    color:var(--pi);font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.hs::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid currentColor;opacity:0;animation:ping var(--ping,2.4s) infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+#adrenBox{position:absolute;left:50%;top:86%;width:30%;height:12%;pointer-events:none}
+.dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#e0a800;border:1px solid #8a6a00;animation:rise 2.2s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-140px);opacity:0}}
+.badge-cord{padding:4px 6px;font-size:13px;font-weight:700;text-align:center;color:#fff;background:var(--pi)}
+.organs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.org{border:2px solid var(--pt);border-radius:12px;padding:8px;background:#fcfbff;position:relative;overflow:hidden}
+.org h3{font-size:16px;color:var(--pi);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.org h3 .n{width:20px;height:20px;border-radius:50%;border:2px solid var(--pi);font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.org .pic{height:120px;display:flex;align-items:center;justify-content:center;position:relative}
+.org .pic img{max-height:100%;max-width:100%}
+.org .st{font-size:15px;font-weight:700;margin-top:4px;min-height:20px}
+.org.wide{grid-column:span 2}
+.eye{position:relative;width:100%;height:120px;border-radius:10px;overflow:hidden}
+.eye img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+#lungs{transform-origin:50% 60%;animation:breathe var(--br,4s) ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(var(--amp,1.05))}}
+#heart{transform-origin:50% 55%;border-radius:10px}
+#gut{transition:filter .3s}
+#gut.mou{animation:peri 1.6s ease-in-out infinite}
+@keyframes peri{0%,100%{transform:translateX(0) scaleY(1)}25%{transform:translateX(-2px) scaleY(1.015)}75%{transform:translateX(2px) scaleY(.985)}}
+.glu{position:absolute;width:9px;height:9px;border-radius:50%;background:#f2a03d;border:1px solid #b36b12;animation:out 1.8s linear infinite}
+@keyframes out{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(60px,-30px);opacity:0}}
+.ctrl{display:flex;align-items:center;gap:10px;margin:10px 0 2px}
+input[type=range]{flex:1;accent-color:var(--p);height:28px}
+.lab-s{color:var(--sim);font-weight:900}.lab-p{color:var(--par);font-weight:900}
+#estat{font-size:20px;font-weight:900;text-align:center;margin:4px 0 0}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.m{background:var(--pt);border-radius:10px;padding:6px 9px;font-size:14px}
+.m b{display:block;font-size:19px;color:var(--pi)}
+.list{font-size:15px;line-height:1.45}
+.list li{margin:0 0 6px 18px}
+.sit{font-size:21px;font-weight:700;color:var(--pi);min-height:70px;margin:8px 0}
+.btns{display:flex;gap:8px}
+.b{flex:1;font:inherit;font-weight:900;font-size:17px;border:none;border-radius:10px;padding:10px;cursor:pointer;color:#fff}
+.b.s{background:var(--sim)}.b.p{background:var(--par)}.b.n{background:var(--p)}
+#fb{min-height:66px;margin-top:10px;font-size:16px;line-height:1.35;padding:8px;border-radius:10px}
+.ok{background:#eaf4ec}.ko{background:#fdf2f0}
+#score{font-weight:900;color:var(--pi)}
+svg text{font-family:inherit}
+.hide{display:none}
+.foot{font-size:12px;color:var(--mut);margin-top:10px;text-align:right;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Accelerador i fre: el sistema nerviós autònom</h1>
+  <p class="sub">El simpàtic i el parasimpàtic treballen sobre els mateixos òrgans, en sentit contrari. Tu no els controles: funcionen sols.</p>
+  <div class="tabs">
+    <button class="tab on" data-t="explora">1 · Explora</button>
+    <button class="tab" data-t="repte">2 · Qui mana ara?</button>
+    <button class="tab" data-t="merce">3 · La cursa de la Mercè</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="scene">
+        <div><div class="body" id="bodyBox">
+          <img src="../images/sna/sna_cos.jpg" alt="Cos humà amb els òrgans interns visibles">
+          <span class="hs" style="left:57%;top:23%">1</span>
+          <span class="hs" style="left:34%;top:62%">2</span>
+          <span class="hs" style="left:51%;top:65%">3</span>
+          <span class="hs" style="left:38%;top:86%">4</span>
+          <span class="hs" style="left:67%;top:84%">5</span>
+          <span class="hs" style="left:58%;top:96%">6</span>
+          <div id="adrenBox"></div>
+        </div>
+          <div class="badge-cord" style="border-radius:0 0 10px 10px" id="cordTxt">Nervis autònoms: equilibri</div></div>
+        <div class="organs">
+          <div class="org wide"><h3><span class="n">1</span>Pupil·la (ull)</h3>
+            <div class="eye"><img id="eyeS" src="../images/sna/sna_ull_petita.jpg" alt="Ull amb la pupil·la petita"><img id="eyeG" src="../images/sna/sna_ull_gran.jpg" alt="Ull amb la pupil·la gran"></div>
+            <div class="st" id="sPU"></div></div>
+          <div class="org"><h3><span class="n">2</span>Pulmons i bronquis</h3>
+            <div class="pic"><img id="lungs" src="../images/sna/sna_pulmons.png" alt="Pulmons amb la tràquea i els bronquis"></div>
+            <div class="st" id="sBR"></div></div>
+          <div class="org"><h3><span class="n">3</span>Cor</h3>
+            <div class="pic"><img id="heart" src="../images/sna/sna_cor.jpg" alt="Cor humà vist de davant"></div>
+            <div class="st" id="sFC"></div></div>
+          <div class="org"><h3><span class="n">4</span>Fetge</h3>
+            <div class="pic" id="liverBox"><img src="../images/sna/sna_fetge.png" alt="Fetge"></div>
+            <div class="st" id="sGL"></div></div>
+          <div class="org"><h3><span class="n">5</span>Estómac i intestins</h3>
+            <div class="pic"><img id="gut" src="../images/sna/sna_digestiu.png" alt="Estómac i intestins"></div>
+            <div class="st" id="sDG"></div></div>
+        </div>
+      </div>
+      <div id="ctrlbox">
+        <div class="ctrl"><span class="lab-p">FRE · parasimpàtic</span><input id="sl" type="range" min="0" max="100" value="50" aria-label="Equilibri entre parasimpàtic i simpàtic"><span class="lab-s">ACCELERADOR · simpàtic</span></div>
+        <div id="estat"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="p-explora">
+        <b style="font-size:18px;color:var(--pi)">Mou la barra i observa els 5 òrgans</b>
+        <div class="meters">
+          <div class="m">Freqüència cardíaca<b id="mFC">—</b></div>
+          <div class="m">Pupil·la<b id="mPU">—</b></div>
+          <div class="m">Bronquis<b id="mBR">—</b></div>
+          <div class="m">Digestió<b id="mDG">—</b></div>
+          <div class="m">Fetge<b id="mGL">—</b></div>
+          <div class="m">⑥ Suprarenal<b id="mAD">—</b></div>
+        </div>
+        <ul class="list" style="margin-top:10px">
+          <li>Els <b>dos</b> sistemes són part del <b>SNP autònom</b>: involuntari.</li>
+          <li>El <b class="lab-s">simpàtic</b> prepara per a l'acció: «lluita o fugida».</li>
+          <li>El <b class="lab-p">parasimpàtic</b> recupera i estalvia: «repòs i digestió».</li>
+          <li>L'<b>adrenalina</b> (punts grocs, ⑥ glàndula suprarenal, damunt del ronyó) és una <b>hormona</b>: va per la sang, és més lenta i fa que l'efecte duri.</li>
+        </ul>
+      </div>
+      <div id="p-repte" class="hide">
+        <b style="font-size:18px;color:var(--pi)">Qui mana ara? <span id="score">0/0</span></b>
+        <div class="sit" id="sit"></div>
+        <div class="btns"><button class="b p" onclick="answer('p')">Parasimpàtic (fre)</button><button class="b s" onclick="answer('s')">Simpàtic (accelerador)</button></div>
+        <div id="fb"></div>
+        <button class="b n" style="width:100%;margin-top:8px" onclick="nextSit()">Situació següent →</button>
+      </div>
+      <div id="p-merce" class="hide">
+        <b style="font-size:18px;color:var(--pi)">La Mercè corre una cursa</b>
+        <svg id="gr" viewBox="0 0 310 170" width="100%" style="margin-top:6px"></svg>
+        <div class="ctrl"><span>min −10</span><input id="tm" type="range" min="-10" max="75" value="-10" aria-label="Minut de la cursa"><span>75</span></div>
+        <div id="mtxt" style="font-size:16px;line-height:1.35;min-height:90px"></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Imatges: cos amb òrgans i estómac-intestins, Mikael Häggström (domini públic / CC0); ulls amb llum i a les fosques, Rapidreflex (CC BY-SA 4.0);
+    cor, Patrick J. Lynch (CC BY 2.5); pulmons i fetge, NIAID · NIH BioArt (domini públic). Totes de Wikimedia Commons.<br>
+    bio i geo · 3r ESO · SA2 El nostre cos en marxa · Sessió 6 · IE Temple · CC BY-NC</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let v=50, last=performance.now();
+function lerp(a,b,k){return a+(b-a)*k}
+function dots(box,n,cls,area){ // n punts animats dins d'una caixa
+  if(box.dataset.n==n) return; box.dataset.n=n; box.querySelectorAll('.'+cls).forEach(d=>d.remove());
+  for(let i=0;i<n;i++){const d=document.createElement('span');d.className=cls;
+    d.style.left=(area.x+Math.random()*area.w)+'%';d.style.top=(area.y+Math.random()*area.h)+'%';
+    d.style.animationDelay=(-Math.random()*2)+'s';box.appendChild(d)}
+}
+function render(){
+  const k=v/100, S=k>.6, P=k<.4;
+  const fc=Math.round(lerp(55,185,k)); render.fc=fc;
+  // 1 · pupil·la: foto de la pupil·la gran apareix amb el simpàtic
+  $('eyeG').style.opacity=Math.min(1,Math.max(0,(k-.3)/.4)).toFixed(2);
+  $('sPU').innerHTML=S?'<span class="lab-s">Dilatada</span>: entra més llum, hi veus millor el perill':P?'<span class="lab-p">Contreta</span>: menys llum, l\'ull descansa':'Normal';
+  // 2 · pulmons: respiració més ràpida i profunda
+  $('lungs').style.setProperty('--br',lerp(5,1.3,k).toFixed(2)+'s');
+  $('lungs').style.setProperty('--amp',lerp(1.02,1.12,k).toFixed(3));
+  $('sBR').innerHTML=S?'Bronquis <span class="lab-s">oberts</span>: entra més aire (O₂)':P?'Bronquis <span class="lab-p">més tancats</span>: respires a poc a poc':'Bronquis normals';
+  // 3 · cor
+  $('sFC').innerHTML='<span class="'+(S?'lab-s':P?'lab-p':'')+'">'+fc+' bat/min</span>';
+  // 4 · fetge: allibera glucosa
+  dots($('liverBox'),S?Math.round((k-.5)*20):0,'glu',{x:30,y:30,w:30,h:40});
+  $('sGL').innerHTML=S?'Allibera <span class="lab-s">glucosa</span> a la sang':P?'<span class="lab-p">Guarda</span> la glucosa':'Equilibri';
+  // 5 · digestió: es mou amb el parasimpàtic, s'atura amb el simpàtic
+  $('gut').classList.toggle('mou',k<.5);
+  $('gut').style.filter='grayscale('+Math.max(0,(k-.4)/.6).toFixed(2)+') opacity('+lerp(1,.6,Math.max(0,k-.4)/.6).toFixed(2)+')';
+  $('sDG').innerHTML=S?'Digestió <span class="lab-s">frenada</span>':P?'Digestió <span class="lab-p">activa</span>: l\'intestí es mou':'Digestió normal';
+  // 6 · suprarenal: adrenalina a la sang
+  dots($('adrenBox'),k>.65?Math.round((k-.6)*30):0,'dot',{x:0,y:20,w:80,h:60});
+  // figura: ritme dels punts i franja dels nervis
+  document.querySelectorAll('.hs').forEach(h=>{h.style.setProperty('--ping',lerp(3.2,.8,k).toFixed(2)+'s');h.style.color=S?'#c0474a':P?'#2f8f7e':'#4a3b8c'});
+  $('cordTxt').textContent=S?'Nervis simpàtics: ACCELERA':P?'Nervis parasimpàtics: FRENA':'Nervis autònoms: equilibri';
+  $('cordTxt').style.background=S?'#c0474a':P?'#2f8f7e':'#4a3b8c';
+  // indicadors
+  $('mFC').textContent=fc+' bat/min';
+  $('mPU').textContent=S?'dilatada':P?'contreta':'normal';
+  $('mBR').textContent=S?'oberts':P?'més tancats':'normals';
+  $('mDG').textContent=S?'frenada':P?'activa':'normal';
+  $('mGL').textContent=S?'allibera glucosa':P?'guarda glucosa':'normal';
+  $('mAD').textContent=k>.65?'adrenalina!':'en repòs';
+  const e=$('estat');
+  if(S){e.textContent='Domina el SIMPÀTIC: el cos accelera';e.style.color='#c0474a'}
+  else if(P){e.textContent='Domina el PARASIMPÀTIC: el cos frena i recupera';e.style.color='#2f8f7e'}
+  else{e.textContent='Equilibri: tots dos actuen una mica';e.style.color='#4a3b8c'}
+}
+function loop(t){
+  const per=60000/(render.fc||100), beat=(t%per)/per;
+  const s=beat<.15?1+.12*Math.sin(beat/.15*Math.PI):1;
+  $('heart').style.transform='scale('+s.toFixed(3)+')';
+  requestAnimationFrame(loop);
+}
+$('sl').addEventListener('input',e=>{v=+e.target.value;render()});
+render(); requestAnimationFrame(loop);
+
+// pestanyes
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  ['explora','repte','merce'].forEach(t=>$('p-'+t).classList.toggle('hide',t!==b.dataset.t));
+  $('ctrlbox').style.display=b.dataset.t==='explora'?'':'none';
+  if(b.dataset.t==='repte'&&!cur) nextSit();
+  if(b.dataset.t==='merce') merce();
+});
+
+// repte
+const SITS=[
+ ['Falten 5 minuts per a l\'examen i et suen les mans.','s','Nervis = alerta. El simpàtic accelera el cor i et fa suar.'],
+ ['Acabes de dinar i estàs estirat al sofà.','p','Repòs i digestió: el parasimpàtic activa l\'estómac i alenteix el cor.'],
+ ['Un gos et borda de cop darrere una tanca.','s','Perill → «lluita o fugida». Pupil·la dilatada, cor ràpid, adrenalina.'],
+ ['Estàs dormint profundament.','p','Dormir és recuperar: domina el fre.'],
+ ['La Mercè, 1 minut abans de sortir: encara no corre però la FC ja és 90.','s','El simpàtic s\'anticipa: el cervell sap que començarà l\'esforç.'],
+ ['La Mercè, 15 minuts després d\'arribar: la FC baixa cap a 80.','p','Recuperació: el parasimpàtic frena el cor.'],
+ ['Fas un sprint per agafar l\'autobús.','s','Esforç intens: cal més O₂ i glucosa als músculs.'],
+ ['Fas olor de pa acabat de fer i se\'t fa la boca aigua.','p','La saliva és part de la digestió: parasimpàtic.'],
+ ['Puges a una atracció que fa por i el cor et va a cent.','s','Por = alerta, encara que sàpigues que és segur.'],
+ ['Estàs llegint tranquil·lament i respires a poc a poc.','p','Situació de calma: domina el fre.']];
+let order=[],cur=null,ok=0,tot=0,answered=false;
+function nextSit(){ if(!order.length) order=SITS.map((_,i)=>i).sort(()=>Math.random()-.5);
+  cur=SITS[order.pop()]; answered=false; $('sit').textContent=cur[0]; $('fb').textContent=''; $('fb').className=''; }
+function answer(x){ if(!cur||answered) return; answered=true; tot++;
+  const good=x===cur[1]; if(good) ok++;
+  $('fb').className=good?'ok':'ko';
+  $('fb').innerHTML=(good?'<b>Correcte!</b> ':'<b>No ben bé.</b> És el <b>'+(cur[1]==='s'?'simpàtic':'parasimpàtic')+'</b>. ')+cur[2];
+  $('score').textContent=ok+'/'+tot;
+  v=cur[1]==='s'?90:10; render(); }
+
+// Mercè
+const M=[[-10,65],[-6,66],[-4,70],[-2,82],[-1,90],[0,96],[3,128],[6,146],[10,156],[20,164],[30,170],[40,176],[50,182],[55,185],[57,160],[59,132],[62,108],[66,90],[70,79],[75,72]];
+function fcAt(t){for(let i=1;i<M.length;i++){if(t<=M[i][0]){const[a,fa]=M[i-1],[b,fb]=M[i];return fa+(fb-fa)*(t-a)/(b-a)}}return 72}
+const X=t=>30+(t+10)/85*270, Y=f=>150-(f-50)/150*135;
+function merce(){
+  const t=+$('tm').value, f=Math.round(fcAt(t));
+  let s=`<line x1="30" y1="150" x2="300" y2="150" stroke="#4a3b8c"/><line x1="30" y1="15" x2="30" y2="150" stroke="#4a3b8c"/>`;
+  [60,100,140,180].forEach(y=>s+=`<text x="26" y="${Y(y)+4}" font-size="10" text-anchor="end" fill="#7a7090">${y}</text><line x1="30" x2="300" y1="${Y(y)}" y2="${Y(y)}" stroke="#eee"/>`);
+  s+=`<line x1="${X(0)}" x2="${X(0)}" y1="15" y2="150" stroke="#4a3b8c" stroke-dasharray="4 3"/><text x="${X(0)+3}" y="146" font-size="10" fill="#4a3b8c">sortida</text>`;
+  s+=`<polyline fill="none" stroke="#c0474a" stroke-width="2.5" points="${M.map(([a,b])=>X(a)+','+Y(b)).join(' ')}"/>`;
+  s+=`<circle cx="${X(t)}" cy="${Y(f)}" r="6" fill="#4a3b8c"/><text x="${X(t)}" y="${Y(f)-10}" font-size="12" font-weight="700" text-anchor="middle" fill="#4a3b8c">${f}</text>`;
+  $('gr').innerHTML=s;
+  let txt;
+  if(t<-4) txt='<b>Fase 1 · Repòs.</b> FC '+f+'. Domina el <b class="lab-p">parasimpàtic</b>.';
+  else if(t<0) txt='<b>Fase 2 · Abans de sortir.</b> Encara no corre i la FC ja puja ('+f+'). El <b class="lab-s">simpàtic</b> s\'anticipa (nervis, el cervell preveu l\'esforç).';
+  else if(t<=55) txt='<b>Fase 3 · Cursa.</b> FC '+f+'. <b class="lab-s">Simpàtic</b> + <b>adrenalina</b>: més sang i O₂ al múscul, el fetge allibera glucosa.';
+  else txt='<b>Fase 4 · Recuperació.</b> FC '+f+'. Ara frena el <b class="lab-p">parasimpàtic</b>. Baixa ràpid al principi i després a poc a poc: l\'adrenalina tarda a marxar de la sang.';
+  $('mtxt').innerHTML=txt;
+  v=t<-4?20:t<0?62:t<=55?88:Math.max(15,88-(t-55)*3.5); render();
+}
+$('tm').addEventListener('input',merce);
+</script>
+</body>
+</html>

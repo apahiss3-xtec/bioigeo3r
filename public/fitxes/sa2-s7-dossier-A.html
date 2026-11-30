@@ -2,7 +2,7 @@
 <html lang="ca"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sessió 7 · Síntesi de la unitat — IE Temple</title>
+<title>SA2 · Dossier · Entrenament per a l'informe — IE Temple</title>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400;1,700&amp;family=Crimson+Pro:ital,wght@0,400;0,600;1,400&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root {
@@ -27,6 +27,7 @@
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; color:var(--ink); font-size:13px; line-height:1.5; }
 
+/* ── TOOLBAR ── */
 #toolbar { position:fixed; top:0; left:0; right:0; z-index:9000; background:#2d2347; display:flex; gap:6px; align-items:center; padding:6px 12px; box-shadow:0 2px 10px rgba(0,0,0,.25); }
 .tb-btn { font-family:'Inter',sans-serif; font-size:12px; font-weight:600; color:#fff; background:rgba(255,255,255,.12); border:none; cursor:pointer; padding:6px 11px; border-radius:7px; }
 .tb-btn:hover { background:rgba(255,255,255,.24); }
@@ -45,6 +46,7 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .sheet-body > .content { padding:0; }
 .spacer-fill { display:flex; align-items:center; justify-content:center; }
 
+/* ── CAPÇALERA ── */
 .header-band { background:linear-gradient(135deg,#3a2d6e 0%,#5a4aa0 100%); color:#fff; padding:15px 18px 14px; display:grid; grid-template-columns:54px 1fr auto; gap:0 16px; align-items:center; position:relative; overflow:hidden; }
 .header-emoji-box { width:50px; height:50px; background:rgba(255,255,255,.18); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; position:relative; z-index:2; }
 .header-center { min-width:0; position:relative; z-index:2; }
@@ -56,6 +58,7 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .logo-box img { height:84px; display:block; }
 .header-meta { font-family:'Inter',sans-serif; font-size:8px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; opacity:.82; text-align:right; line-height:1.4; }
 
+/* ── STRIP NIVELL ── */
 .nivell-strip { background:var(--purple-tint); border-bottom:2px solid var(--rule); padding:6px 18px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; position:relative; }
 .badge { font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--purple); padding:2px 9px; border-radius:9999px; position:relative; }
 .temps-badge { font-size:10px; font-weight:600; color:var(--purple-ink); background:#fff; border:1.5px solid var(--purple-light); padding:2px 8px; border-radius:9999px; position:relative; }
@@ -65,12 +68,14 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .input-span.data-span { min-width:70px; }
 .nivell-badge-small { display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; border-radius:50%; background:rgba(123,104,200,.12); border:1px solid var(--purple-light); font-size:9px; font-weight:900; color:var(--purple-ink); vertical-align:middle; margin-left:4px; flex-shrink:0; }
 
+/* ── OA BOX ── */
 .oa-box { background:linear-gradient(135deg,#f0edfb 0%,#e8e2f6 100%); border:1.5px solid var(--purple-light); border-radius:8px; padding:10px 14px 12px; margin:12px 18px 4px; position:relative; }
 .oa-title { font-family:'Fira Sans Extra Condensed',sans-serif; font-size:13px; font-weight:900; color:var(--purple-ink); letter-spacing:.03em; margin-bottom:6px; }
 .oa-list { margin:0; padding-left:18px; list-style:none; }
 .oa-list li { font-size:11px; line-height:1.5; color:var(--ink-2); margin-bottom:3px; padding-left:4px; }
-.oa-list li::before { content:"\2610 "; color:var(--purple); font-weight:700; margin-left:-18px; margin-right:4px; }
+.oa-list li::before { content:"□ "; color:var(--purple); font-weight:700; margin-left:-18px; margin-right:4px; }
 
+/* ── CONTINGUT ── */
 .content { padding:4px 18px 14px; }
 .section { margin-top:12px; position:relative; }
 .section-header { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
@@ -81,6 +86,7 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .sdesc { font-size:10px; color:var(--muted); font-style:italic; font-family:'Crimson Pro',serif; }
 .divider { height:1.5px; background:linear-gradient(to right,var(--rule-dark),transparent); margin-bottom:10px; }
 
+/* ── BLOCS ── */
 .previ-box { background:var(--purple-tint); border-left:4px solid var(--purple); border-radius:0 8px 8px 0; padding:9px 12px; }
 .previ-box p { font-size:12px; }
 .previ-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:stretch; margin-top:8px; }
@@ -97,37 +103,67 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .card.yellow { border-color:var(--yellow); background:var(--yellow-tint); }
 .card-label { font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
 
+/* ── CONNEXIÓ ── */
 .connexio-box { display:flex; align-items:center; gap:10px; background:#f5f0ff; border:1.5px solid var(--purple-light); border-radius:8px; padding:8px 12px; margin:8px 0; }
 .connexio-icon { font-size:24px; flex-shrink:0; }
 .connexio-text { font-size:11px; line-height:1.4; }
 .connexio-text strong { color:var(--purple-ink); }
 
+/* ── WORD BANK ── */
 .word-bank { background:var(--purple-tint); border-radius:8px; padding:7px 10px; margin-bottom:10px; }
 .word-bank-title { font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--purple-ink); margin-bottom:4px; }
 .chips { display:flex; flex-wrap:wrap; gap:4px; }
 .chip { font-size:11px; font-weight:600; padding:2px 8px; border-radius:9999px; background:#fff; border:1.5px solid var(--purple-light); color:var(--purple-ink); }
 
+/* ── TAULES ── */
 .data-table { width:100%; border-collapse:collapse; font-size:11px; }
 .data-table th { background:var(--purple-ink); color:#fff; padding:5px 8px; text-align:left; font-size:9px; letter-spacing:.05em; text-transform:uppercase; }
 .data-table th:first-child { border-radius:5px 0 0 0; }
 .data-table th:last-child { border-radius:0 5px 0 0; }
 .data-table td { padding:5px 8px; border-bottom:1px solid var(--rule); vertical-align:middle; }
 .data-table tr:nth-child(even) td { background:var(--purple-tint); }
-.data-table.analitica tr.row-baixa td { background:var(--rose-tint); }
-.data-table.analitica tr.row-alta td { background:var(--green-tint); }
 .fill-cell { display:block; width:100%; min-height:22px; border-bottom:1.5px solid #C8C2DD; background:#fff; outline:none; padding:2px 3px; }
+.hint-cell { font-size:10px; color:var(--muted); }
 .yn-opt { font-size:11px; display:inline-flex; align-items:center; gap:3px; }
 .chk-sq { width:12px; height:12px; border:1.5px solid var(--rule-dark); border-radius:2px; flex-shrink:0; display:inline-block; print-color-adjust:exact; }
 
-.milimetrat-title { background:var(--purple-ink); color:#fff; font-size:10px; font-weight:700; padding:4px 10px; text-transform:uppercase; letter-spacing:.05em; display:flex; justify-content:space-between; align-items:center; }
-.g1-wrap { border:1.5px solid var(--rule); border-radius:8px; overflow:hidden; margin:8px 0; position:relative; }
-.img-marcador { min-height:180px; align-items:center; justify-content:center; background:repeating-linear-gradient(45deg,#faf8ff,#faf8ff 10px,#f0edfb 10px,#f0edfb 20px); border:2px dashed var(--purple-light); }
-.img-marcador-in { text-align:center; padding:14px 18px; }
+/* ── TAULA FC ── */
+.fc-table { width:100%; border-collapse:collapse; font-size:10.5px; }
+.fc-table th { background:var(--purple-ink); color:#fff; padding:5px 8px; text-align:center; font-size:9px; text-transform:uppercase; letter-spacing:.06em; }
+.fc-table th:first-child { border-radius:6px 0 0 0; }
+.fc-table th:last-child { border-radius:0 6px 0 0; }
+.fc-table td { padding:4px 8px; text-align:center; border-bottom:1px solid var(--rule); }
+.fc-table td:first-child { text-align:left; font-weight:700; font-size:9.5px; color:var(--muted); }
+.fc-table tr.repos td { background:#f2f6fd; }
+.fc-table tr.exercici td { background:var(--rose-tint); }
+.fc-table tr.recuperacio td { background:var(--green-tint); }
 
+/* ── ZONES FC ── */
+.zones-bar { height:30px; border-radius:8px; overflow:hidden; display:flex; margin:4px 0 2px; border:1.5px solid var(--rule); }
+.zone-seg { display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700; color:#fff; text-transform:uppercase; letter-spacing:.04em; text-align:center; }
+.fc-calc-box { background:var(--purple-tint); border:1.5px solid var(--purple-light); border-radius:8px; padding:10px 14px; margin:10px 0 8px; position:relative; }
+.fc-formula { font-size:15px; font-weight:900; color:var(--purple-ink); text-align:center; padding:6px; background:#fff; border-radius:6px; margin:4px 0; }
+
+/* ── GRÀFIQUES ── */
+.milimetrat-wrap { border:2px solid var(--rule-dark); border-radius:8px; overflow:hidden; margin:8px 0; position:relative; }
+.milimetrat-title { background:var(--purple-ink); color:#fff; font-size:10px; font-weight:700; padding:4px 10px; text-transform:uppercase; letter-spacing:.05em; display:flex; justify-content:space-between; align-items:center; }
+.milimetrat { background-image:linear-gradient(rgba(100,120,200,.08) 1px, transparent 1px),linear-gradient(90deg, rgba(100,120,200,.08) 1px, transparent 1px),linear-gradient(rgba(100,120,200,.25) 1px, transparent 1px),linear-gradient(90deg, rgba(100,120,200,.25) 1px, transparent 1px); background-size:5px 5px,5px 5px,25px 25px,25px 25px; background-position:-1px -1px,-1px -1px,-1px -1px,-1px -1px; }
+.milimetrat-axis-y { position:absolute; left:0; top:24px; bottom:20px; width:40px; background:rgba(255,255,255,.88); border-right:1.5px solid #aaa; display:flex; flex-direction:column; justify-content:space-between; padding:4px 4px; font-size:8px; color:var(--muted); text-align:right; }
+.milimetrat-axis-x { position:absolute; bottom:0; height:20px; background:rgba(255,255,255,.88); border-top:1.5px solid #aaa; display:flex; justify-content:space-around; align-items:center; font-size:8px; color:var(--muted); right:0; }
+.g1-wrap { border:1.5px solid var(--rule); border-radius:8px; overflow:hidden; margin:8px 0; position:relative; }
+.g1-title { background:var(--art); color:#fff; font-size:10px; font-weight:700; padding:5px 10px; display:flex; justify-content:space-between; align-items:center; }
+.g2-wrap { border:1.5px solid var(--rule); border-radius:8px; overflow:hidden; margin:8px 0; position:relative; }
+.g2-title { background:var(--purple-ink); color:#fff; font-size:10px; font-weight:700; padding:5px 10px; display:flex; justify-content:space-between; align-items:center; }
+.g2-llegenda { display:flex; gap:16px; padding:5px 10px; background:#fafafa; border-bottom:1px solid var(--rule); font-size:9.5px; flex-wrap:wrap; }
+.g2-item { display:flex; align-items:center; gap:5px; }
+.g2-dot { width:16px; height:4px; border-radius:2px; flex-shrink:0; }
+
+/* ── BLANKS ── */
 .blank { display:inline-block; border:1px solid var(--rule); border-bottom:1.5px solid #C8C2DD; border-radius:3px 3px 0 0; vertical-align:bottom; margin:0 3px; height:auto; min-height:1.45em; line-height:1.45; padding:0 5px; background:#fff; outline:none; }
 .blank-s { min-width:60px; } .blank-m { min-width:100px; } .blank-l { min-width:140px; } .blank-xl { min-width:200px; }
 .frase-completar { font-size:11.5px; line-height:2.3; margin-bottom:4px; }
 
+/* ── CÀPSULES PER LLEGIR ── */
 .info-box { background:#fff; border:1.5px solid var(--purple-light); border-left:5px solid var(--purple); border-radius:8px; padding:8px 12px; margin:8px 0; position:relative; }
 .info-label { font-size:9px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:var(--purple-ink); margin-bottom:3px; }
 .info-box p { font-size:11px; line-height:1.5; margin-bottom:3px; }
@@ -135,13 +171,16 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .chain-chip { font-size:10.5px; font-weight:600; background:var(--purple-tint); border:1.5px solid var(--purple-light); color:var(--purple-ink); border-radius:9999px; padding:2px 9px; }
 .chain-arrow { color:var(--purple); font-weight:900; font-size:13px; }
 
+/* ── ENCERCLA L'OPCIÓ (guiatge nivell C) ── */
 .circ-row { font-size:11.5px; line-height:2.1; margin-bottom:3px; }
 .circ-opt { display:inline-block; border:1.5px dashed var(--rule-dark); border-radius:9999px; padding:0 9px; margin:0 2px; font-weight:600; color:var(--ink-2); background:#fff; }
 
+/* ── EPIST ── */
 .epist-box { display:flex; gap:10px; background:var(--yellow-tint); border:1.5px solid var(--yellow); border-radius:8px; padding:8px 12px; margin:8px 0; position:relative; }
 .epist-title { font-size:9px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:var(--yellow); margin-bottom:2px; }
 .epist-text { font-size:11px; font-family:'Crimson Pro',serif; line-height:1.5; color:var(--ink-2); }
 
+/* ── METACOGNICIÓ OA-BASED ── */
 .meta-oa-box { background:var(--purple-tint); border:1px solid var(--purple-light); border-radius:8px; padding:10px 14px 12px; margin-top:12px; position:relative; }
 .meta-oa-title { font-family:'Fira Sans Extra Condensed',sans-serif; font-size:12px; font-weight:900; color:var(--purple-ink); margin-bottom:8px; }
 .meta-oa-item { display:flex; align-items:flex-start; gap:8px; margin-bottom:5px; }
@@ -150,17 +189,21 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .meta-open { margin-top:8px; padding-top:8px; border-top:1px solid var(--rule-dark); }
 .meta-open-label { font-size:10px; font-weight:700; color:var(--muted); margin-bottom:3px; }
 
+/* ── TASCA CASA ── */
 .tasca-box { background:var(--purple-tint); border:1.5px solid var(--purple-ink); border-radius:8px; padding:10px 12px; margin-top:10px; position:relative; }
 
+/* ── FOOTER ── */
 .footer { margin-top:14px; display:flex; justify-content:space-between; align-items:center; border-top:1.5px solid var(--rule); padding-top:7px; }
 .footer-l { font-size:9px; color:var(--muted); letter-spacing:.07em; text-transform:uppercase; }
 .footer-r { font-size:9px; color:var(--purple-ink); font-weight:700; }
 
+/* ── ELIMINABLES ── */
 .deletable { position:relative; }
 .del-btn { display:none; position:absolute; top:-8px; right:-8px; width:18px; height:18px; background:var(--rose); color:#fff; border-radius:50%; font-size:11px; line-height:18px; text-align:center; cursor:pointer; z-index:50; box-shadow:0 1px 4px rgba(0,0,0,.3); }
 .deletable:hover > .del-btn { display:flex; align-items:center; justify-content:center; }
 .deletable:has(.deletable:hover) > .del-btn { display:none; }
 
+/* ── RECOL·LOCAR ── */
 .move-ctrl { display:none; position:absolute; top:-9px; right:14px; z-index:51; gap:2px; }
 .deletable:hover > .move-ctrl { display:flex; }
 .deletable:has(.deletable:hover) > .move-ctrl { display:none; }
@@ -169,10 +212,12 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .mv.mv-space { background:var(--green); }
 .mv.mv-space:hover { background:#357a44; }
 
+/* ── LÍNIES D'ESCRIPTURA ── */
 .wline { position:relative; }
 .wline-del { display:none; position:absolute; top:50%; right:-7px; transform:translateY(-50%); width:16px; height:16px; background:var(--rose); color:#fff; border-radius:50%; font-size:10px; line-height:16px; text-align:center; cursor:pointer; z-index:40; box-shadow:0 1px 3px rgba(0,0,0,.3); user-select:none; }
 .wline:hover > .wline-del { display:block; }
 
+/* ── SPACER ── */
 .spacer-block { position:relative; height:48px; margin:4px 0; border-radius:6px; border:1.5px dashed var(--purple-light); background:repeating-linear-gradient(45deg,transparent,transparent 6px,rgba(123,104,200,.05) 6px,rgba(123,104,200,.05) 12px); display:flex; align-items:center; justify-content:center; }
 .spacer-label { font-size:9px; color:var(--purple-light); letter-spacing:.12em; text-transform:uppercase; user-select:none; pointer-events:none; }
 
@@ -202,31 +247,32 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .meta-oa-box .meta-oa-item{margin-bottom:2px}
 .meta-oa-box .meta-oa-text{font-size:10px;line-height:1.3}
 .meta-oa-box .meta-open{margin-top:4px;padding-top:4px}
-.g1-wrap img{max-height:330px;width:auto!important;max-width:100%;margin:0 auto}
+.g1-wrap > svg,.g2-wrap > svg{width:84%!important;margin:0 auto}
 </style>
 </head>
 <body>
 
 <div id="toolbar">
-  <button class="tb-btn" id="btn-undo" onclick="undoDelete()" title="Desfés l'última eliminació (Ctrl+Z)">&#8617; Desfés</button>
-  <button class="tb-btn" onclick="document.execCommand('bold')" title="Negreta">&#119809; Negreta</button>
+  <button class="tb-btn" id="btn-undo" onclick="undoDelete()" title="Desfés l'última eliminació (Ctrl+Z)">↩ Desfés</button>
+  <button class="tb-btn" onclick="document.execCommand('bold')" title="Negreta">𝐁 Negreta</button>
   <button class="tb-btn" onclick="addWlineToolbar()" title="Afegeix una línia d'escriptura (o prem Enter dins d'una línia)">＋ Línia</button>
   <button class="tb-btn" onclick="insertSpacer()" title="Insereix un espai en blanc">＋ Espai</button>
   <button class="tb-btn" onclick="window.print()" title="Imprimeix">🖨️ Imprimeix</button>
   <button class="tb-btn tb-desa" onclick="desaFitxa()" title="Desa els canvis al fitxer (Ctrl+S)">💾 Desa</button>
-  <span class="tb-title">Fitxa Sessió 7 · Síntesi de la unitat · IE Temple</span>
+  <span class="tb-title">Dossier SA2 · Entrenament per a l'informe · IE Temple</span>
 </div>
 
 <div class="page-wrap">
 <div id="doc">
 
+<!-- ══ CAPÇALERA ══ -->
 <div class="header-band deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="header-emoji-box">🏁</div>
+  <div class="header-emoji-box">📒</div>
   <div class="header-center">
-    <div class="header-sa" contenteditable="true">El nostre cos en marxa · Sessió 7 de 7</div>
-    <div class="header-title" contenteditable="true">Síntesi: tanquem els dos enigmes</div>
-    <div class="header-subtitle" contenteditable="true">Ara ja ho saps tot: què li passa a la Mercè i què li passa al Marc?</div>
+    <div class="header-sa" contenteditable="true">El nostre cos en marxa · Deures Sessió 6 → Sessió 7</div>
+    <div class="header-title" contenteditable="true">Entrenament per a l'informe</div>
+    <div class="header-subtitle" contenteditable="true">Prepara't per al cas sorpresa de la sessió 7</div>
   </div>
   <div class="header-right">
     <div class="logo-box"><img src="../../logo_bio_geo_temple.png" alt="IE Temple" onerror="this.style.display='none'"></div>
@@ -234,262 +280,135 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
   </div>
 </div>
 
+<!-- ══ STRIP NIVELL ══ -->
 <div class="nivell-strip deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
   <span class="badge deletable" contenteditable="true">Autònom<div class="del-btn" onclick="deleteEl(this)">✕</div></span>
 
   <div class="nom-field deletable">Nom: <span class="input-span" contenteditable="true"></span><div class="del-btn" onclick="deleteEl(this)">✕</div></div>
-  <div class="nom-field deletable">Data: <span class="input-span data-span" contenteditable="true"></span><span class="nivell-badge-small" title="Versió A — Autònom / Ampliació">A</span><div class="del-btn" onclick="deleteEl(this)">✕</div></div>
+  <div class="nom-field deletable">Data: <span class="input-span data-span" contenteditable="true"></span><span class="nivell-badge-small" title="Versió A — Ampliació">A</span><div class="del-btn" onclick="deleteEl(this)">✕</div></div>
 </div>
 
+<!-- ══ OA ══ -->
 <div class="oa-box deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
   <div class="oa-title" contenteditable="true">🎯 Objectius d'aprenentatge d'avui</div>
   <ul class="oa-list">
-    <li contenteditable="true">Quantifico l'enigma 2: calculo quant oxigen porta cada litre de sang del Marc i quanta sang més ha de moure el seu cor per compensar-ho.</li>
-    <li contenteditable="true">Argumento si la recomanació del metge (ferro i tres mesos sense córrer) és adequada, separant-ne les dues parts.</li>
-    <li contenteditable="true">Formulo una hipòtesi sobre el cas nou (G3) amb evidència numèrica i dic quin resultat la refutaria.</li>
-    <li contenteditable="true">Predic com canviaria la gràfica del cas nou després del tractament i justifico quins dos trets han de canviar.</li>
-    <li contenteditable="true">Integro els quatre aparells en una sola cadena funcional i mostro com un sol paràmetre (el ferro) els afecta tots.</li>
+    <li contenteditable="true">Aplico els 5 passos de l'informe a tres casos de la SA2 amb dades numèriques.</li>
+    <li contenteditable="true">Construeixo cadenes de causes que passen per 3 aparells o més i descarto causes amb dades normals.</li>
+    <li contenteditable="true">Explico la formació d'orina i l'ADH, i predic com canvien la urea i la creatinina.</li>
   </ul>
 </div>
 
 <div class="content">
 
-<div class="section deletable">
+<!-- ══ VOCABULARI CLAU ══ -->
+<div class="word-bank deletable" style="margin-top:10px">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n0">0</div><div><div class="stitle" contenteditable="true">Repàs — les peces dels dos enigmes</div><div class="sdesc" contenteditable="true">7 min tu sol/a i de memòria; 3 min per comprovar-ho a les teves fitxes i posar-ho en comú</div></div></div>
-  <div class="divider"></div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🩸 L'analítica d'en Marc Fontana (enigma 2)</div>
-    <p style="font-size:11px" contenteditable="true"><strong>Qui és:</strong> en Marc Fontana té <strong>28 anys</strong>, s'entrena cada dia i té una <strong>FC en repòs de 82 bat/min</strong> (abans no era així: fa un any la tenia a 58).</p>
-    <table class="data-table" style="margin-top:4px"><thead><tr>
-      <th contenteditable="true">Valor</th><th contenteditable="true">El Marc</th>
-      <th contenteditable="true">Normal</th><th contenteditable="true">Com està</th></tr></thead>
-    <tbody><tr class="deletable"><td style="text-align:left;font-weight:700">Hemoglobina</td><td style="text-align:center">9,2 g/dL</td><td style="text-align:center">13,5 – 17,5</td><td style="text-align:center;color:#c0474a;font-weight:800">baixa</td></tr><tr class="deletable"><td style="text-align:left;font-weight:700">Ferro</td><td style="text-align:center">38 µg/dL</td><td style="text-align:center">60 – 180</td><td style="text-align:center;color:#c0474a;font-weight:800">baixa</td></tr><tr class="deletable"><td style="text-align:left;font-weight:700">Eritròcits</td><td style="text-align:center">3,8 milions/µL</td><td style="text-align:center">4,5 – 5,5</td><td style="text-align:center;color:#c0474a;font-weight:800">baixa</td></tr><tr class="deletable"><td style="text-align:left;font-weight:700">Urea</td><td style="text-align:center">34 mg/dL</td><td style="text-align:center">15 – 45</td><td style="text-align:center;color:#4a9e5c;font-weight:800">normal</td></tr><tr class="deletable"><td style="text-align:left;font-weight:700">Creatinina</td><td style="text-align:center">0,9 mg/dL</td><td style="text-align:center">0,7 – 1,3</td><td style="text-align:center;color:#4a9e5c;font-weight:800">normal</td></tr><tr class="deletable"><td style="text-align:left;font-weight:700">Leucòcits</td><td style="text-align:center">6.200 /µL</td><td style="text-align:center">4.000 – 11.000</td><td style="text-align:center;color:#4a9e5c;font-weight:800">normal</td></tr></tbody></table>
-    <p class="pista" contenteditable="true">🎨 Vermell = fora del normal · verd = dins del normal. Fixa-t'hi: els residus que filtra el ronyó (urea i creatinina) són <strong>normals</strong>.</p>
-  </div>
-
-  
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🧠 De memòria, sense mirar res</div>
-    <p style="font-size:11px" contenteditable="true"><strong>Eina:</strong> una explicació completa diu <strong>causa → mecanisme → conseqüència</strong> i fa servir una dada. Cada pregunta lliga dues sessions.</p>
-    <p style="font-size:11px;margin-top:6px" contenteditable="true"><strong>①</strong> <strong>Sessions 2 i 3.</strong> El Marc menja bé i, tot i així, es queda sense energia. Per quina raó no n'hi ha prou amb la glucosa que absorbeix?</p><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    <p style="font-size:11px;margin-top:6px" contenteditable="true"><strong>②</strong> <strong>Enigma 2 · sessions 3 i 4.</strong> Escriu la cadena del Marc del ferro a la fatiga i explica per quina raó la seva FC en repòs ha passat de 58 a 82 bat/min. Quina cavitat del cor fa aquest sobreesforç?</p><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <p style="font-size:11px" contenteditable="true"><strong>③</strong> <strong>Enigma 1 · sessions 5 i 6.</strong> La gràfica de la Mercè és asimètrica. Explica-ho amb els dos mecanismes que hi intervenen i digues quin dels dos fa que la baixada duri <em>minuts</em> i no <em>segons</em>.</p><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    <p style="font-size:11px;margin-top:6px" contenteditable="true"><strong>④</strong> <strong>Sessions 3 i 6.</strong> Si el problema del Marc fos del ronyó, què hauries esperat trobar a la seva analítica? Per quina raó l'analítica ho descarta?</p><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
-  <p class="pista" contenteditable="true">✅ <strong>Quan hagis acabat:</strong> busca a les fitxes de les sessions 2, 3, 5 i 6 el que no recordaves i corregeix-ho amb un altre color. Després ho posem en comú: aquestes peces et caldran tota la sessió.</p>
-  </div>
-
-<div class="section deletable">
-  <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n1">1</div><div><div class="stitle" contenteditable="true">Mateix esforç, dos cossos diferents</div><div class="sdesc" contenteditable="true">En parelles · Gràfica G2</div></div></div>
-  <div class="divider"></div>
-  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">📖 Per llegir abans de començar</div><p style="font-size:11px;line-height:1.45" contenteditable="true">Els dos subjectes tenen <strong>20 anys</strong> i fan el <strong>mateix</strong> esforç durant 5 minuts, de manera que comparteixen FC màxima teòrica (200) i llindar anaeròbic (170). Tot el que els diferencia és l'entrenament — i això vol dir que qualsevol diferència que trobeu a la gràfica <strong>només</strong> pot venir d'aquí.</p></div>
-  <div class="g1-wrap mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="milimetrat-title" style="background:#6b5a8a"><span contenteditable="true">G2 · Mateix esforç, dues persones de 20 anys</span><span style="font-size:9px;opacity:.8" contenteditable="true">comparació en parelles</span></div>
-    <img src="img/sa2-g2-elit-sedentari.svg" alt="Dues corbes de freqüència cardíaca per al mateix esforç de 5 minuts: esportista d'elit i persona sedentària" style="width:100%;display:block"
-      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <div class="img-marcador" style="display:none">
-      <div class="img-marcador-in">
-        <div style="font-size:24px">📈</div>
-        <div style="font-weight:900;color:var(--purple-ink);font-size:12px;margin-top:2px">Gràfica pendent · sa2-g2-elit-sedentari.svg</div>
-        <div style="font-size:10px;color:var(--muted);margin-top:2px">Dues corbes de freqüència cardíaca per al mateix esforç de 5 minuts: esportista d'elit i persona sedentària</div>
-      </div>
-    </div>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">✍️ Tres conclusions amb dades</div>
-    <p style="font-size:11px" contenteditable="true">Escriviu tres afirmacions científiques (dada + explicació) sobre el repòs, el pic i la recuperació. No repetiu la mateixa idea tres vegades.</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">★ I si el tercer corredor fos en Marc Fontana?</div>
-    <p style="font-size:11px" contenteditable="true">Imagineu que el Marc fa el mateix esforç de 5 minuts que aquestes dues persones. <strong>Dibuixeu la seva corba</strong> a sobre de la gràfica G2, amb un altre color, i marqueu-hi els tres punts que la definirien: on comença, on arriba i on és al minut 20.</p>
-    
-    <p style="font-size:11px;margin-top:6px" contenteditable="true">Justifiqueu cada un dels tres punts amb la cadena de l'anèmia. <strong>Atenció:</strong> el Marc no és sedentari — s'entrena cada dia. Què vol dir això per a la vostra predicció?</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
+  <div class="word-bank-title" contenteditable="true">📖 Vocabulari clau d'avui</div>
+  <div class="chips">
+    <span class="chip" contenteditable="true">dada = un número amb unitats (65 bat/min, 9,2 g/dL)</span>
+    <span class="chip" contenteditable="true">rang normal = entre quins valors està una persona sana</span>
+    <span class="chip" contenteditable="true">patró = què puja, què baixa i què es manté (sense explicar-ho)</span>
+    <span class="chip" contenteditable="true">cadena de causes = baules unides per fletxes que passen per diversos aparells</span>
+    <span class="chip" contenteditable="true">hipòtesi = la causa principal que proposo i que es pot comprovar</span>
+    <span class="chip" contenteditable="true">refutar = trobar una dada que demostra que la hipòtesi és falsa</span>
+    <span class="chip" contenteditable="true">urea / creatinina = residus de la sang; si pugen, el ronyó filtra menys</span>
+    <span class="chip" contenteditable="true">ADH = hormona que fa que el ronyó guardi aigua</span>
   </div>
 </div>
 
 <div class="section deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n2">2</div><div><div class="stitle" contenteditable="true">Un cas que no has vist mai</div><div class="sdesc" contenteditable="true">Individual, sense ajuda · Gràfica G3 — es recull</div></div></div>
+  <div class="section-header"><div class="snum n0">0</div><div><div class="stitle" contenteditable="true">L'esquelet d'un informe</div><div class="sdesc" contenteditable="true">Llegeix-ho primer · Els 5 passos que faràs servir a tots els casos</div></div></div>
   <div class="divider"></div>
-  <div class="epist-box mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="epist-title" contenteditable="true">✋ Aquest apartat es recull i es corregeix</div><div class="epist-text" contenteditable="true">Es fa <strong>individualment i sense demanar ajuda</strong>. Es valora que <strong>facis servir les dades</strong> i que el raonament es pugui seguir: una hipòtesi ben raonada i equivocada val més que un encert sense arguments. Es recull a final de classe; l'informe (apartat 4) s'entrega al Classroom.</div></div><div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">📖 Per llegir abans de començar</div><p style="font-size:11px;line-height:1.45" contenteditable="true">Aquí la comparació <strong>no</strong> és neta: els dos subjectes tenen la mateixa edat, però <strong>no han fet el mateix esforç</strong>. Això vol dir que no en pots atribuir automàticament les diferències a la fisiologia — llevat que la diferència vagi <em>en contra</em> del que faria esperar l'esforç. Llegeix la franja de sota de cada gràfica abans de començar.</p></div>
-  <div class="g1-wrap mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="milimetrat-title" style="background:#6b5a8a"><span contenteditable="true">G1 · La Mercè (14 anys) — cursa de 10 km</span><span style="font-size:9px;opacity:.8" contenteditable="true">enigma 1 · ja resolt</span></div>
-    <img src="img/sa2-g1-merce.svg" alt="Gràfica de freqüència cardíaca de la Mercè: repòs 65, pic 185 a la meta del minut 55, i tornada per sota de 80 al minut 70" style="max-height:230px;display:block"
-      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <div class="img-marcador" style="display:none">
-      <div class="img-marcador-in">
-        <div style="font-size:24px">📈</div>
-        <div style="font-weight:900;color:var(--purple-ink);font-size:12px;margin-top:2px">Gràfica pendent · sa2-g1-merce.svg</div>
-        <div style="font-size:10px;color:var(--muted);margin-top:2px">Gràfica de freqüència cardíaca de la Mercè: repòs 65, pic 185 a la meta del minut 55, i tornada per sota de 80 al minut 70</div>
-      </div>
-    </div>
-  </div>
-  <div class="g1-wrap mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="milimetrat-title" style="background:#6b5a8a"><span contenteditable="true">G3 · Cas nou — en Nil, 14 anys</span><span style="font-size:9px;opacity:.8" contenteditable="true">avaluació individual</span></div>
-    <img src="img/sa2-g3-cas-nou.svg" alt="Gràfica de freqüència cardíaca d'en Nil: repòs 95, pic 195 durant un footing suau, i encara 115 quinze minuts després de parar" style="width:100%;display:block"
-      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <div class="img-marcador" style="display:none">
-      <div class="img-marcador-in">
-        <div style="font-size:24px">📈</div>
-        <div style="font-weight:900;color:var(--purple-ink);font-size:12px;margin-top:2px">Gràfica pendent · sa2-g3-cas-nou.svg</div>
-        <div style="font-size:10px;color:var(--muted);margin-top:2px">Gràfica de freqüència cardíaca d'en Nil: repòs 95, pic 195 durant un footing suau, i encara 115 quinze minuts després de parar</div>
-      </div>
-    </div>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">① Descriu i compara amb dades</div>
-    <p style="font-size:11px" contenteditable="true">Descriu la corba d'en Nil i compara-la amb la de la Mercè. Dóna <strong>tres parells de xifres</strong> concretes (repòs, pic i recuperació) i digues quina de les tres diferències és la més informativa i per quina raó.</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">② La hipòtesi — i què la refutaria</div>
-    <p style="font-size:11px" contenteditable="true">Formula la teva hipòtesi sobre en Nil i digues quin valor de l'anàlisi de sang esperes trobar alterat.</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    <p style="font-size:11px;font-weight:700;color:var(--purple-ink);margin-top:6px" contenteditable="true">Ara escriu <strong>quin resultat de l'anàlisi faria caure la teva hipòtesi</strong>, i quina altra explicació hauries de buscar llavors.</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">★ ③ Prediu la gràfica de després del tractament</div>
-    <p style="font-size:11px" contenteditable="true">Imagina que en Nil pren ferro durant tres mesos i es recupera. Dibuixa a sobre de G3, amb un altre color, com seria llavors la seva corba per al <strong>mateix</strong> footing suau.</p>
-    
-    <p style="font-size:11px;margin-top:6px" contenteditable="true">Digues <strong>quins dos trets</strong> de la corba han de canviar perquè puguem afirmar que el tractament ha funcionat, i per què <strong>no n'hi ha prou</strong> amb que en canviï només un.</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    <p class="pista" contenteditable="true">Els eritròcits viuen uns 120 dies i el moll de l'os no en pot fabricar de nous d'un dia per l'altre. Això et diu alguna cosa sobre <em>quan</em> es podria repetir la prova.</p>
-  </div>
+  <div class="info-box deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="info-label" contenteditable="true">📖 Per llegir — Per a què serveix aquest dossier?</div><div class="chain"><span class="chain-chip">1 Dades</span><span class="chain-arrow">→</span><span class="chain-chip">2 Resultats</span><span class="chain-arrow">→</span><span class="chain-chip">3 Explicació</span><span class="chain-arrow">→</span><span class="chain-chip">4 Hipòtesi i prova</span><span class="chain-arrow">→</span><span class="chain-chip">5 Recomanació</span></div><p contenteditable="true">A la S7 faràs, <b>sol o sola</b>, l'informe d'un <b>cas nou</b> que no has vist mai: una persona amb dades de FC, una analítica i una història. Aquí t'hi entrenes amb casos que ja coneixes. <b>El podràs fer servir durant l'informe</b>: com més complet, més t'ajudarà.</p></div>
+  <table class="data-table" style="margin-top:6px"><thead><tr><th></th><th>Pas</th><th>Què hi escric</th></tr></thead><tbody><tr class="deletable"><td style="width:28px;font-weight:900;color:#fff;background:var(--purple);text-align:center">1</td><td style="width:110px;font-weight:800;color:var(--purple-ink)" contenteditable="true">Dades</td><td contenteditable="true">Què hi ha? Llegeixo números concrets (amb unitats) i els comparo amb el valor normal o amb un altre cas.</td></tr><tr class="deletable"><td style="width:28px;font-weight:900;color:#fff;background:var(--purple);text-align:center">2</td><td style="width:110px;font-weight:800;color:var(--purple-ink)" contenteditable="true">Resultats</td><td contenteditable="true">Quin patró veig? Descric què puja, què baixa, què és fora del rang. <b>Encara no explico res.</b></td></tr><tr class="deletable"><td style="width:28px;font-weight:900;color:#fff;background:var(--purple);text-align:center">3</td><td style="width:110px;font-weight:800;color:var(--purple-ink)" contenteditable="true">Explicació</td><td contenteditable="true">Per quina raó passa? Escric una <b>cadena de causes</b> que passa per diversos aparells: digestiu → circulatori → respiratori → cèl·lula (ATP) → nerviós → excretor.</td></tr><tr class="deletable"><td style="width:28px;font-weight:900;color:#fff;background:var(--purple);text-align:center">4</td><td style="width:110px;font-weight:800;color:var(--purple-ink)" contenteditable="true">Hipòtesi i prova</td><td contenteditable="true">Quina és la causa principal? Com ho comprovaria? Quin resultat em diria que m'he equivocat?</td></tr><tr class="deletable"><td style="width:28px;font-weight:900;color:#fff;background:var(--purple);text-align:center">5</td><td style="width:110px;font-weight:800;color:var(--purple-ink)" contenteditable="true">Recomanació</td><td contenteditable="true">Què ha de fer la persona? Cada consell va lligat a una baula de la cadena.</td></tr></tbody></table>
+  <div class="info-box deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="info-label" contenteditable="true">✅ Llista de control de l'informe</div><ul style='margin-left:16px;font-size:12px;line-height:1.5' contenteditable='true'><li>☐ He citat com a mínim <b>3 números</b> amb unitats.</li><li>☐ He comparat cada número amb el <b>valor normal</b> o amb un altre cas.</li><li>☐ Als resultats <b>no</b> hi ha cap «perquè».</li><li>☐ La cadena passa per <b>3 aparells o més</b> i cada fletxa té sentit.</li><li>☐ He dit quines dades són <b>normals</b> i què descarten.</li><li>☐ La hipòtesi té una <b>prova</b> i un resultat que la <b>refutaria</b>.</li><li>☐ Cada recomanació està lligada a una <b>baula</b> de la cadena.</li></ul></div>
 </div>
 
 <div class="section deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n3">3</div><div><div class="stitle" contenteditable="true">Quatre aparells, una sola feina</div><div class="sdesc" contenteditable="true">Tota la classe · El cicle complet de la nutrició</div></div></div>
+  <div class="section-header"><div class="snum n1">1</div><div><div class="stitle" contenteditable="true">Model resolt: la Mercè</div><div class="sdesc" contenteditable="true">Individual · Mira com queda un informe ben fet</div></div></div>
   <div class="divider"></div>
-  <div class="chain mt8"><span class="chain-chip">🍞 Glucosa (digestiu)</span><span class="chain-arrow">+</span><span class="chain-chip">🫁 O₂ (respiratori)</span><span class="chain-arrow">→</span><span class="chain-chip">🩸 La sang ho reparteix (circulatori)</span><span class="chain-arrow">→</span><span class="chain-chip">⚡ ATP al mitocondri</span><span class="chain-arrow">→</span><span class="chain-chip">💨 CO₂ i aigua, pels pulmons</span></div><div class="chain mt8"><span class="chain-chip">🥩 Proteïnes (digestiu)</span><span class="chain-arrow">→</span><span class="chain-chip">🩸 La sang les reparteix</span><span class="chain-arrow">→</span><span class="chain-chip">🧪 En sobra: es fa urea</span><span class="chain-arrow">→</span><span class="chain-chip">💧 Urea, sals i aigua pel ronyó</span></div><div class="info-box mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="info-label" contenteditable="true">⚗️ La reacció que fa el mitocondri (la respiració cel·lular)</div><p style="font-size:12px;text-align:center;font-weight:700;color:var(--purple-ink)" contenteditable="true">glucosa + O₂ &nbsp;→&nbsp; CO₂ + H₂O + ATP</p><p style="font-size:11px;margin-top:4px" contenteditable="true">Fixa-t'hi: d'aquesta reacció en surten <strong>CO₂</strong> i <strong>aigua</strong>, no urea. La <strong>urea</strong> ve d'una altra banda: de les <strong>proteïnes</strong> que sobren. Per això són dues cadenes i no una.</p></div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">★ Posa-hi números — quant oxigen li falta al Marc, exactament?</div>
-    <p style="font-size:11px" contenteditable="true">Cada gram d'hemoglobina pot transportar aproximadament <strong>1,34 mL d'oxigen</strong>. El Marc té <strong>9,2 g/dL</strong> d'hemoglobina; una persona sana de la seva edat, <strong>14 g/dL</strong>. (Recorda: 1 dL = 0,1 L, o sigui que en un litre hi ha 10 dL.)</p>
-    <p style="font-size:11px;margin-top:4px" contenteditable="true"><strong>a)</strong> Calcula quants mL d'oxigen porta un litre de la sang del Marc i quants en porta un litre de sang sana. Escriu els dos càlculs.</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    <p style="font-size:11px;margin-top:6px" contenteditable="true"><strong>b)</strong> Perquè li arribi als músculs la MATEIXA quantitat d'oxigen cada minut, quantes vegades més sang ha de moure el cor del Marc? Fes servir <strong>Q = volum de cada batec × FC</strong> per explicar per on ho aconsegueix.</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">★ Una peça, quatre aparells</div>
-    <p style="font-size:11px" contenteditable="true">① Recorre els <strong>quatre</strong> aparells (digestiu, respiratori, circulatori i excretor) i explica, per a cadascun, com queda afectat el fet que al Marc li falti ferro. Si algun no en queda afectat, digues-ho i justifica-ho.</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">★ La recomanació del metge, sota examen</div>
-    <p style="font-size:11px" contenteditable="true">El metge diu al Marc dues coses: <strong>(a)</strong> pren ferro i <strong>(b)</strong> no corris durant tres mesos.</p>
-    <p style="font-size:11px;margin-top:4px" contenteditable="true">② Valora-les <strong>per separat</strong>. Quina de les dues ataca la causa i quina només l'efecte? Hi ha alguna que et sembli excessiva? Argumenta-ho des de la fisiologia, no des de l'opinió.</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    <p style="font-size:11px;font-weight:700;color:var(--purple-ink);margin-top:6px" contenteditable="true">③ Hi ha una pregunta que el metge encara no ha respost: <strong>per quina raó</strong> al Marc li falta ferro. Explica per què tractar-lo sense respondre-la pot no ser suficient.</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
-  
+  <figure class="deletable" style="position:relative;margin:8px 0;text-align:center"><div class="del-btn" onclick="deleteEl(this)">✕</div><img src="../imatges-cientifiques/s6_merce_fases.svg" alt="" style="max-height:105px;max-width:100%;border:1px solid var(--rule);border-radius:10px;background:#fff" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div style="display:none;padding:24px;border:1px dashed #bbb;border-radius:10px;color:#888;font-size:11px">🖼️ Figura. La FC de la Mercè (sessions 5 i 6).</div><figcaption contenteditable="true" style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4">Figura. La FC de la Mercè (sessions 5 i 6).</figcaption></figure>
+  <table class="data-table" style="margin-top:6px"><thead><tr><th>Pas</th><th>Model resolt</th></tr></thead><tbody><tr class="deletable"><td style="width:120px;font-weight:800" contenteditable="true">1 · Dades</td><td style="text-align:left" contenteditable="true">Repòs 65 bat/min. 1 minut abans de sortir: 90. Pic: 185 al minut 55. Al minut 70 (15 min després d'arribar): per sota de 80.</td></tr><tr class="deletable"><td style="width:120px;font-weight:800" contenteditable="true">2 · Resultats</td><td style="text-align:left" contenteditable="true">La FC puja <b>abans</b> de començar a córrer, puja molt de pressa al principi, es manté alta tota la cursa i baixa ràpid els primers minuts i després a poc a poc. Pujar és més ràpid que baixar.</td></tr><tr class="deletable"><td style="width:120px;font-weight:800" contenteditable="true">3 · Explicació</td><td style="text-align:left" contenteditable="true">El cervell preveu l'esforç → el <b>simpàtic</b> accelera el cor abans de sortir. Corrent, els músculs fan més <b>respiració cel·lular</b> i necessiten més O₂ i glucosa → el cor bombeja més sang (FC ↑), els pulmons ventilen més i l'<b>adrenalina</b> fa que el fetge alliberi glucosa. En arribar, el <b>parasimpàtic</b> frena el cor, però l'adrenalina és una hormona i tarda a sortir de la sang; a més cal eliminar el CO₂ i el lactat → la baixada és lenta.</td></tr><tr class="deletable"><td style="width:120px;font-weight:800" contenteditable="true">4 · Hipòtesi i prova</td><td style="text-align:left" contenteditable="true">La forma de la gràfica la causen el simpàtic i l'adrenalina. <b>Prova:</b> mesurar la FC d'algú que fa el mateix esforç sense nervis (un entrenament, no una cursa). Si la FC <b>també</b> pugés abans de començar, m'hauria equivocat amb els nervis.</td></tr><tr class="deletable"><td style="width:120px;font-weight:800" contenteditable="true">5 · Recomanació</td><td style="text-align:left" contenteditable="true">Escalfar abans de la cursa (ajuda el cor a pujar de manera progressiva) i fer una tornada a la calma caminant: ajuda a eliminar el lactat i el CO₂ mentre el parasimpàtic recupera el control.</td></tr></tbody></table>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">① Torna a la llista de control. Quins punts compleix el model? Hi falta alguna cosa?</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
 </div>
 
 <div class="section deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n4">4</div><div><div class="stitle" contenteditable="true">L'informe de la vostra freqüència cardíaca</div><div class="sdesc" contenteditable="true">En parelles, amb rols · Producte final — s'entrega a Classroom</div></div></div>
+  <div class="section-header"><div class="snum n2">2</div><div><div class="stitle" contenteditable="true">Practica 1: en Marc (analítica)</div><div class="sdesc" contenteditable="true">Individual · Un cas amb una analítica</div></div></div>
   <div class="divider"></div>
-  <div class="info-box deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="info-label" contenteditable="true">👥 Com us repartiu la feina</div>
-    <p style="font-size:11px" contenteditable="true"><strong>Rol A</strong> (camp): seccions 2 i 3 · <strong>Rol B</strong> (analista): seccions 4 i 5 · la 1, <strong>tots dos junts</strong>. Cadascú entrega les seves seccions i l'informe sencer com a annex. 📋 La <strong>rúbrica</strong> (web, sessió 7) diu què es valora a cada secció: llegiu-la abans de començar.</p>
-  </div>
-  <div class="epist-box mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="epist-title" contenteditable="true">⚠️ Això no és un diagnòstic</div>
-    <div class="epist-text" contenteditable="true">Són dades d'aula, preses amb els dits i un cronòmetre: <strong>no serveixen per dir que ningú està malalt</strong>. Una FC alta un dia pot ser per unes escales, poca son o nervis. Qui diagnostica és un metge.</div>
-  </div>
-  
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🆘 Si no tens les teves dades — joc de reserva (la Berta, 14 anys)</div>
-    <p style="font-size:11px" contenteditable="true">Fes-lo servir <strong>només</strong> si vas faltar a la sessió 5 o no tens les teves mesures. Digues-ho a l'informe: «hem fet servir el joc de dades de reserva».</p>
-    <p style="font-size:11px;margin-top:4px" contenteditable="true"><strong>FC en repòs, 3 matins:</strong> 70 · 74 · 72 → mitjana <strong>72 bat/min</strong>.</p>
-    <p style="font-size:11px" contenteditable="true"><strong>Prova d'esforç</strong> (3 min de repòs, 2 min de cursa <strong>a fons</strong>, 7 min de recuperació asseguda), en bat/min:</p>
-    <table class="data-table" style="margin-top:4px"><thead><tr>
-      <th contenteditable="true">min</th><th contenteditable="true">0</th><th contenteditable="true">1</th><th contenteditable="true">2</th><th contenteditable="true">3</th><th contenteditable="true">4</th><th contenteditable="true">5</th><th contenteditable="true">6</th><th contenteditable="true">7</th><th contenteditable="true">8</th><th contenteditable="true">9</th><th contenteditable="true">10</th><th contenteditable="true">11</th><th contenteditable="true">12</th></tr></thead>
-    <tbody><tr><td style="font-weight:700;text-align:left">FC</td><td style="text-align:center">73</td><td style="text-align:center">72</td><td style="text-align:center">74</td><td style="text-align:center">72</td><td style="text-align:center">132</td><td style="text-align:center">178</td><td style="text-align:center">141</td><td style="text-align:center">118</td><td style="text-align:center">104</td><td style="text-align:center">96</td><td style="text-align:center">90</td><td style="text-align:center">87</td><td style="text-align:center">85</td></tr></tbody></table>
-    <p class="pista" contenteditable="true">La Berta té 14 anys: FC màxima teòrica 206 i llindar anaeròbic cap a 175. Amb el pic de 178 el toca just un moment — per això la cursa era curta i a fons.</p>
-  </div>
-    <div class="card mt8 deletable">
-      <div class="del-btn" onclick="deleteEl(this)">✕</div>
-      <div class="card-label" contenteditable="true">1 · Pregunta d'investigació <span style="font-weight:400">(conjunta)</span> + títol, autors i data</div>
-      <p class="pista" contenteditable="true">Una bona pregunta identifica la variable que canvieu i la que mesureu.</p>
-      <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    </div>
-    <div class="card mt8 deletable">
-      <div class="del-btn" onclick="deleteEl(this)">✕</div>
-      <div class="card-label" contenteditable="true">2 · Mètode <span style="font-weight:400">[Rol A]</span></div>
-      <p style="font-size:11px" contenteditable="true">A més del protocol, identifiqueu explícitament la <strong>variable independent</strong>, la <strong>dependent</strong>, què heu mantingut <strong>constant</strong> i quantes <strong>rèpliques</strong> heu fet.</p>
-      <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    </div>
-    <div class="card mt8 deletable">
-      <div class="del-btn" onclick="deleteEl(this)">✕</div>
-      <div class="card-label" contenteditable="true">3 · Resultats <span style="font-weight:400">[Rol A]</span></div>
-      <table class="data-table" style="margin-top:4px"><thead><tr><th contenteditable="true">Moment</th><th contenteditable="true">FC (bat/min)</th><th contenteditable="true">% de la FC màx.</th><th contenteditable="true">Zona</th></tr></thead>
-      <tbody><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table>
-      <div class="draw-box mt8"><div class="draw-area" style="min-height:140px"></div></div>
-    </div>
-    <div class="card mt8 deletable">
-      <div class="del-btn" onclick="deleteEl(this)">✕</div>
-      <div class="card-label" contenteditable="true">4 · Discussió <span style="font-weight:400">[Rol B]</span></div>
-      <p style="font-size:11px" contenteditable="true">Interpreteu la corba amb el mecanisme (no només amb la necessitat): què fa pujar la FC en segons i què fa que baixar costi minuts. Compareu-vos amb G1 i G2 dient <strong>què és comparable i què no</strong> (edat, esforç, entrenament).</p>
-      <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    </div>
-    <div class="card mt8 deletable">
-      <div class="del-btn" onclick="deleteEl(this)">✕</div>
-      <div class="card-label" contenteditable="true">5 · Conclusions <span style="font-weight:400">[Rol B]</span></div>
-      <p style="font-size:11px" contenteditable="true">Responeu la pregunta, i afegiu-hi <strong>dues limitacions reals</strong> de la vostra mesura i com les corregiríeu.</p>
-      <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    </div>
+  <div class="info-box deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="info-label" contenteditable="true">📖 Per llegir — El cas d'en Marc</div><p contenteditable="true"><b>En Marc Fontana</b>, 16 anys, corredor. Es cansa molt abans que els companys i la seva FC en repòs és alta. L'analítica la tens a la <b>fitxa de la S3</b>.</p></div>
+  <table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Valor</th><th contenteditable="true">Marc</th><th contenteditable="true">Normal</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">Ferro (µg/dL)</td><td contenteditable="true">38</td><td contenteditable="true">60–180</td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Hemoglobina (g/dL)</td><td contenteditable="true">9,2</td><td contenteditable="true">13,5–17,5</td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Eritròcits (milions/µL)</td><td contenteditable="true">3,8</td><td contenteditable="true">4,5–5,5</td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Urea (mg/dL)</td><td contenteditable="true">32</td><td contenteditable="true">15–45</td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Creatinina (mg/dL)</td><td contenteditable="true">0,9</td><td contenteditable="true">0,5–1,1</td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">FC en repòs (bat/min)</td><td contenteditable="true">88</td><td contenteditable="true">60–80</td></tr></tbody></table>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">② <b>Dades i resultats.</b> Quins valors són fora del rang? Quins són normals?</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Fora del rang (↑ o ↓)</th><th contenteditable="true">Normals</th></tr></thead><tbody><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table></div>
+  <div class="card rose mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">③ <b>Explicació.</b> Escriu la cadena del ferro a la fatiga. Com a mínim 5 baules.</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">④ Què et diuen la urea i la creatinina normals? Quina causa <b>descarten</b>?</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑤ <b>Recomanació.</b> El metge diu: «ferro i 3 mesos sense córrer». Hi estàs d'acord? Lliga cada part a una baula.</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
+</div>
+
+<div class="section deletable">
+  <div class="del-btn" onclick="deleteEl(this)">✕</div>
+  <div class="section-header"><div class="snum n3">3</div><div><div class="stitle" contenteditable="true">Practica 2: en Nil (gràfica)</div><div class="sdesc" contenteditable="true">Individual · Un cas amb una gràfica</div></div></div>
+  <div class="divider"></div>
+  <figure class="deletable" style="position:relative;margin:8px 0;text-align:center"><div class="del-btn" onclick="deleteEl(this)">✕</div><img src="../imatges-cientifiques/sa2-g3-cas-nou.svg" alt="" style="max-height:110px;max-width:100%;border:1px solid var(--rule);border-radius:10px;background:#fff" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div style="display:none;padding:24px;border:1px dashed #bbb;border-radius:10px;color:#888;font-size:11px">🖼️ Figura. En Nil, 14 anys: 6 min de repòs, 20 min de footing suau, repòs.</div><figcaption contenteditable="true" style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4">Figura. En Nil, 14 anys: 6 min de repòs, 20 min de footing suau, repòs.</figcaption></figure>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑥ <b>Dades.</b> Llegeix a la gràfica i compara-ho amb la Mercè.</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true"></th><th contenteditable="true">Nil</th><th contenteditable="true">Mercè</th><th contenteditable="true">Diferència</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">FC en repòs</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">65</td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">FC màxima</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">185</td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Esforç</td><td contenteditable="true">footing suau 20 min</td><td contenteditable="true">cursa 10 km</td><td contenteditable="true">—</td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">15 min després de parar</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">&lt; 80</td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table></div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑦ <b>Resultats.</b> Descriu en 2 frases el patró del Nil, sense explicar-lo.</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
+  <div class="card rose mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑧ <b>Hipòtesi i prova.</b> Escriu dues causes possibles. Per a cadascuna: quina dada de l'analítica demanaries, i quin resultat la refutaria?</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
+</div>
+
+<div class="section deletable">
+  <div class="del-btn" onclick="deleteEl(this)">✕</div>
+  <div class="section-header"><div class="snum n4">4</div><div><div class="stitle" contenteditable="true">Practica 3: les teves dades</div><div class="sdesc" contenteditable="true">Individual · Compara't amb la gràfica G2</div></div></div>
+  <div class="divider"></div>
+  <figure class="deletable" style="position:relative;margin:8px 0;text-align:center"><div class="del-btn" onclick="deleteEl(this)">✕</div><img src="../imatges-cientifiques/sa2-g2-elit-sedentari.svg" alt="" style="max-height:105px;max-width:100%;border:1px solid var(--rule);border-radius:10px;background:#fff" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div style="display:none;padding:24px;border:1px dashed #bbb;border-radius:10px;color:#888;font-size:11px">🖼️ Figura. G2: mateix esforç, una esportista d'elit i una persona sedentària.</div><figcaption contenteditable="true" style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4">Figura. G2: mateix esforç, una esportista d'elit i una persona sedentària.</figcaption></figure>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑨ Escriu la teva FC en repòs (mitjana dels 3 matins). Si no la tens, fes servir la Berta: 72 bat/min.</div><p class="frase-completar" contenteditable="false" style="margin-top:6px">La meva FC en repòs: <span class="blank blank-s"></span> bat/min · Persona d'elit: <span class="blank blank-s"></span> · Persona sedentària: <span class="blank blank-s"></span></p></div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑩ On et situes, entre l'elit i el sedentari? Explica què fa diferent el cor d'una persona entrenada.</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
+</div>
+
+<div class="section deletable">
+  <div class="del-btn" onclick="deleteEl(this)">✕</div>
+  <div class="section-header"><div class="snum n5">5</div><div><div class="stitle" contenteditable="true">El sistema excretor</div><div class="sdesc" contenteditable="true">Individual · La lectura que necessitaràs per a l'informe</div></div></div>
+  <div class="divider"></div>
+  <div class="info-box deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="info-label" contenteditable="true">📖 Per llegir — El ronyó, el filtre de la sang</div><div class="chain"><span class="chain-chip">🫁 CO₂ → pulmons</span><span class="chain-arrow">→</span><span class="chain-chip">🩸 urea → ronyó</span><span class="chain-arrow">→</span><span class="chain-chip">💧 orina → bufeta</span></div><p contenteditable="true">Quan les cèl·lules treballen, fabriquen <b>residus</b> que s'han de treure de la sang. El <b>CO₂</b> és un gas: surt pels <b>pulmons</b>. La <b>urea</b> ve de les proteïnes que sobren i va dissolta a la sang: la treuen els <b>ronyons</b>.</p><p contenteditable="true">Cada ronyó <b>filtra</b> la sang: deixa passar l'aigua, les sals i la urea, i després en <b>torna a la sang</b> (reabsorbeix) tot el que és útil. El que queda és l'<b>orina</b>, que baixa per l'urèter fins a la bufeta.</p><p contenteditable="true">Quan beus poc o sues molt, el cervell envia l'hormona <b>ADH</b>: el ronyó reté més aigua i l'orina surt <b>més fosca i concentrada</b>. Si a la sang hi ha poca aigua, el ronyó rep menys sang i filtra menys: la <b>urea</b> i la <b>creatinina</b> de l'analítica <b>pugen</b>. Per això són les dades que ens diuen si el ronyó filtra bé.</p></div>
+  <div class="card teal mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑪ <b>Diari de l'aigua.</b> Durant un dia, anota-ho en 4 moments.</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Moment</th><th contenteditable="true">Gots d'aigua des de l'última vegada</th><th contenteditable="true">Color de l'orina (1 clar – 8 fosc)</th><th contenteditable="true">He suat? (esport, calor)</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">Matí</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Migdia</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Tarda</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Nit</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table></div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑫ Mira el teu diari: quan ha estat més fosca l'orina? Explica-ho amb l'ADH i el ronyó.</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
+  <div class="card rose mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑬ Un esportista acaba una cursa amb molta calor i sense beure. Prediu què passarà amb la seva urea i la seva creatinina. Per quina raó?</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
+  <div class="card teal mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">🚀 Repte A · Els pulmons i el ronyó són les dues sortides dels residus. Explica d'on surt cada residu dins la cèl·lula (lliga-ho a la respiració cel·lular i a les proteïnes).</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
+</div>
+
+<div class="section deletable">
+  <div class="del-btn" onclick="deleteEl(this)">✕</div>
+  <div class="section-header"><div class="snum n4">6</div><div><div class="stitle" contenteditable="true">Banc de baules per aparell</div><div class="sdesc" contenteditable="true">Individual · Totes les peces de la SA2 en una pàgina</div></div></div>
+  <div class="divider"></div>
+  <div class="info-box deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="info-label" contenteditable="true">📖 Per llegir — Com respondre</div><p contenteditable="true">Respon-les <b>molt curt</b> (una línia). Són les baules que faràs servir a l'explicació de qualsevol cas.</p></div>
+  <table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Aparell</th><th contenteditable="true">Pregunta 1</th><th contenteditable="true">Resposta</th><th contenteditable="true">Pregunta 2</th><th contenteditable="true">Resposta</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">Digestiu</td><td contenteditable="true">Quin nutrient dona energia ràpida al múscul i on passa a la sang?</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">Què li passa al cos si fa esport sense haver esmorzat?</td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Circulatori</td><td contenteditable="true">Per quina raó el cor batega més de pressa quan fem esport?</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">Què passa amb la sang si perdem molta aigua per la suor?</td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Respiratori</td><td contenteditable="true">Què entra i què surt a l'alvèol?</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">Per quina raó respirem més de pressa quan correm?</td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Cèl·lula</td><td contenteditable="true">Què necessita el mitocondri per fer ATP i què en surt?</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">Per quina raó un múscul sense prou O₂ o glucosa es cansa?</td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Nerviós</td><td contenteditable="true">Qui accelera el cor abans d'una prova: el simpàtic o el parasimpàtic?</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">Per quina raó l'adrenalina fa durar l'efecte més que el nervi?</td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Excretor</td><td contenteditable="true">Què indica una urea alta?</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">Per quina raó l'orina es fa fosca quan beus poc?</td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table>
 </div>
 
 <div class="meta-oa-box deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="meta-oa-title" contenteditable="true">🎯 Final de la unitat — marca els objectius que ja domines:</div>
-  <div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Quantifico l'enigma 2: calculo quant oxigen porta cada litre de sang del Marc i quanta sang més ha de moure el seu cor per compensar-ho.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Argumento si la recomanació del metge (ferro i tres mesos sense córrer) és adequada, separant-ne les dues parts.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Formulo una hipòtesi sobre el cas nou (G3) amb evidència numèrica i dic quin resultat la refutaria.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Predic com canviaria la gràfica del cas nou després del tractament i justifico quins dos trets han de canviar.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Integro els quatre aparells en una sola cadena funcional i mostro com un sol paràmetre (el ferro) els afecta tots.</div></div>
+  <div class="meta-oa-title" contenteditable="true">🎯 Posada en comú i metacognició — Torna als objectius del principi i marca el que has après avui:</div>
+<div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Aplico els 5 passos de l'informe a tres casos de la SA2 amb dades numèriques.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Construeixo cadenes de causes que passen per 3 aparells o més i descarto causes amb dades normals.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Explico la formació d'orina i l'ADH, i predic com canvien la urea i la creatinina.</div></div>
   <div class="meta-open">
-    <div class="meta-open-label" contenteditable="true">🪞 Ves a buscar el que vas escriure el primer dia de la unitat i el dibuix del cor que vas fer abans de la dissecció. Què hi has trobat que ara ja no diries?</div>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
+    <div class="meta-open-label" contenteditable="true">🪞 Quin dels 5 passos em costa més? Què faré a la S7 per no saltar-me'l?</div>
+<div class="wline" contenteditable="true"></div>
+    <div class="meta-open-label" style="margin-top:6px" contenteditable="true">❓ Encara em pregunto…</div>
+<div class="wline" contenteditable="true"></div>
   </div>
 </div>
 
 <div class="tasca-box deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="card-label" contenteditable="true">🏠 Per a casa</div>
-  <p style="font-size:11px" contenteditable="true">Acaba la teva part de l'informe i entrega-la al Classroom (termini: una setmana). Afegeix-hi, en tres línies escrites a mà, <strong>quina de les teves conclusions et sembla la més fràgil</strong> i quina mesura addicional faria falta per sostenir-la.</p>
-  <p style="font-size:11px;margin-top:4px" contenteditable="true">★ <strong>Opcional (secció 6 de l'informe):</strong> l'anèmia per falta de ferro afecta molt més les noies adolescents que els nois. Argumenteu, amb la cadena ferro → hemoglobina → oxigen, per quina raó una analítica de rutina pot ser més útil que un consell genèric de «menja millor».</p>
-  <p style="font-size:11px;margin-top:6px" contenteditable="true"><strong>Abans de marxar:</strong> el <strong>full d'avaluació final</strong> (o el formulari del Classroom), individual.</p>
+  <div class="card-label" contenteditable="true">📚 Per a la Sessió 7</div>
+  <p style="font-size:12px;font-weight:700;color:var(--purple-ink);margin-top:4px" contenteditable="true">📁 A la <strong>Sessió 7</strong>: 10 min revisareu aquest dossier en parelles, i després faràs l'informe individual d'un cas nou (55 min) i una prova escrita (40 min).</p>
+  <p class="small mt8" contenteditable="true">⚠️ <strong>Porta aquest dossier fet</strong> i totes les fitxes de la SA2: el podràs consultar durant l'informe.</p>
+
 </div>
 
 <div class="footer deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="footer-l" contenteditable="true">IE Temple · Biologia i Geologia 3r ESO · El nostre cos en marxa · Sessió 7 · Versió A</div>
+  <div class="footer-l" contenteditable="true">IE Temple · Biologia i Geologia 3r ESO · El nostre cos en marxa · Dossier per a l'informe · Versió A</div>
   <div class="footer-r" contenteditable="true">Biologia i Geologia · 3r ESO</div>
 </div>
 
@@ -497,7 +416,13 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 </div><!-- /doc -->
 <div id="sheets"></div>
 </div><!-- /page-wrap -->
+
 <script>
+/* ════════════════════════════════════════════════════════════
+   PAGINADOR A4 REAL — cada full es veu a pantalla tal com s'imprimirà.
+   FLOW = llista ordenada dels blocs de primer nivell (la font lògica).
+   Tota operació (esborrar, moure, espai, línia) muta FLOW i repagina.
+   ════════════════════════════════════════════════════════════ */
 const SHEET_H = 1123;
 const FOOT_H  = 26;
 const BODY_MAX = SHEET_H - FOOT_H - 10;
@@ -556,6 +481,7 @@ function repaginate(){
     kids.sort(function(a,b){ return a._ord - b._ord; });
     kids.forEach(function(k){ o.insertBefore(k, mc); });
   });
+  FLOW = FLOW.filter(b=>b);
   FLOW.forEach(b=>{ if(b.parentNode) b.parentNode.removeChild(b); });
   host.innerHTML='';
   let body=null;
@@ -566,7 +492,6 @@ function repaginate(){
     foot.innerHTML='<span>IE Temple · Biologia i Geologia 3r ESO</span><span class="foot-pg"></span>';
     sheet.appendChild(body); sheet.appendChild(foot); host.appendChild(sheet);
   }
-  FLOW = FLOW.filter(b=>b);
   function _flowKids(sec){ return Array.prototype.slice.call(sec.children).filter(function(c){ return !c.classList.contains('del-btn') && !c.classList.contains('move-ctrl'); }); }
   function _contentKids(sec){ return _flowKids(sec).filter(function(k){ return !k.classList.contains('section-header') && !k.classList.contains('divider'); }); }
   function trySplitSection(sec){
@@ -735,9 +660,9 @@ function makeEditable(){
   const sels=[
     '.oa-title','.stitle','.sdesc','.card-label','.word-bank-title','.chip',
     '.previ-box p','.connexio-text','.epist-text','.epist-title',
-    '.data-table th','.tasca-box p',
-    '.meta-oa-title','.meta-open-label','.pista',
-    '.milimetrat-title span',
+    '.data-table th','.fc-table th','.hint-cell','.tasca-box p',
+    '.meta-oa-title','.meta-open-label','.pista','.fc-calc-box p',
+    '.g1-title span','.g2-title span','.g2-item span','.milimetrat-title span',
     '.footer-l','.footer-r','.card p','.section p','.previ-box strong',
     '.card ol li','.draw-box p','.info-box p','.info-label','.chain-chip','.circ-row'
   ].join(',');
@@ -747,6 +672,7 @@ function makeEditable(){
     if(el.querySelector('.fill-cell,.wline,.input-span,.chk-sq,.yes-no,.yn-opt,.blank,.del-btn,.move-ctrl,img,table,svg')) return;
     el.setAttribute('contenteditable','true');
   });
+  /* els .blank també són editables (espais per completar) */
   document.querySelectorAll('.blank').forEach(b=>b.setAttribute('contenteditable','true'));
 }
 

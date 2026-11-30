@@ -2,7 +2,7 @@
 <html lang="ca"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sessió 6 · El sistema de control i l'equilibri intern — IE Temple</title>
+<title>Sessió 6 · Qui dona les ordres? — IE Temple</title>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400;1,700&amp;family=Crimson+Pro:ital,wght@0,400;0,600;1,400&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root {
@@ -27,6 +27,7 @@
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; color:var(--ink); font-size:13px; line-height:1.5; }
 
+/* ── TOOLBAR ── */
 #toolbar { position:fixed; top:0; left:0; right:0; z-index:9000; background:#2d2347; display:flex; gap:6px; align-items:center; padding:6px 12px; box-shadow:0 2px 10px rgba(0,0,0,.25); }
 .tb-btn { font-family:'Inter',sans-serif; font-size:12px; font-weight:600; color:#fff; background:rgba(255,255,255,.12); border:none; cursor:pointer; padding:6px 11px; border-radius:7px; }
 .tb-btn:hover { background:rgba(255,255,255,.24); }
@@ -45,6 +46,7 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .sheet-body > .content { padding:0; }
 .spacer-fill { display:flex; align-items:center; justify-content:center; }
 
+/* ── CAPÇALERA ── */
 .header-band { background:linear-gradient(135deg,#3a2d6e 0%,#5a4aa0 100%); color:#fff; padding:15px 18px 14px; display:grid; grid-template-columns:54px 1fr auto; gap:0 16px; align-items:center; position:relative; overflow:hidden; }
 .header-emoji-box { width:50px; height:50px; background:rgba(255,255,255,.18); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; position:relative; z-index:2; }
 .header-center { min-width:0; position:relative; z-index:2; }
@@ -56,6 +58,7 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .logo-box img { height:84px; display:block; }
 .header-meta { font-family:'Inter',sans-serif; font-size:8px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; opacity:.82; text-align:right; line-height:1.4; }
 
+/* ── STRIP NIVELL ── */
 .nivell-strip { background:var(--purple-tint); border-bottom:2px solid var(--rule); padding:6px 18px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; position:relative; }
 .badge { font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--purple); padding:2px 9px; border-radius:9999px; position:relative; }
 .temps-badge { font-size:10px; font-weight:600; color:var(--purple-ink); background:#fff; border:1.5px solid var(--purple-light); padding:2px 8px; border-radius:9999px; position:relative; }
@@ -65,12 +68,14 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .input-span.data-span { min-width:70px; }
 .nivell-badge-small { display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; border-radius:50%; background:rgba(123,104,200,.12); border:1px solid var(--purple-light); font-size:9px; font-weight:900; color:var(--purple-ink); vertical-align:middle; margin-left:4px; flex-shrink:0; }
 
+/* ── OA BOX ── */
 .oa-box { background:linear-gradient(135deg,#f0edfb 0%,#e8e2f6 100%); border:1.5px solid var(--purple-light); border-radius:8px; padding:10px 14px 12px; margin:12px 18px 4px; position:relative; }
 .oa-title { font-family:'Fira Sans Extra Condensed',sans-serif; font-size:13px; font-weight:900; color:var(--purple-ink); letter-spacing:.03em; margin-bottom:6px; }
 .oa-list { margin:0; padding-left:18px; list-style:none; }
 .oa-list li { font-size:11px; line-height:1.5; color:var(--ink-2); margin-bottom:3px; padding-left:4px; }
-.oa-list li::before { content:"\2610 "; color:var(--purple); font-weight:700; margin-left:-18px; margin-right:4px; }
+.oa-list li::before { content:"□ "; color:var(--purple); font-weight:700; margin-left:-18px; margin-right:4px; }
 
+/* ── CONTINGUT ── */
 .content { padding:4px 18px 14px; }
 .section { margin-top:12px; position:relative; }
 .section-header { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
@@ -81,6 +86,7 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .sdesc { font-size:10px; color:var(--muted); font-style:italic; font-family:'Crimson Pro',serif; }
 .divider { height:1.5px; background:linear-gradient(to right,var(--rule-dark),transparent); margin-bottom:10px; }
 
+/* ── BLOCS ── */
 .previ-box { background:var(--purple-tint); border-left:4px solid var(--purple); border-radius:0 8px 8px 0; padding:9px 12px; }
 .previ-box p { font-size:12px; }
 .previ-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:stretch; margin-top:8px; }
@@ -97,37 +103,67 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .card.yellow { border-color:var(--yellow); background:var(--yellow-tint); }
 .card-label { font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
 
+/* ── CONNEXIÓ ── */
 .connexio-box { display:flex; align-items:center; gap:10px; background:#f5f0ff; border:1.5px solid var(--purple-light); border-radius:8px; padding:8px 12px; margin:8px 0; }
 .connexio-icon { font-size:24px; flex-shrink:0; }
 .connexio-text { font-size:11px; line-height:1.4; }
 .connexio-text strong { color:var(--purple-ink); }
 
+/* ── WORD BANK ── */
 .word-bank { background:var(--purple-tint); border-radius:8px; padding:7px 10px; margin-bottom:10px; }
 .word-bank-title { font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--purple-ink); margin-bottom:4px; }
 .chips { display:flex; flex-wrap:wrap; gap:4px; }
 .chip { font-size:11px; font-weight:600; padding:2px 8px; border-radius:9999px; background:#fff; border:1.5px solid var(--purple-light); color:var(--purple-ink); }
 
+/* ── TAULES ── */
 .data-table { width:100%; border-collapse:collapse; font-size:11px; }
 .data-table th { background:var(--purple-ink); color:#fff; padding:5px 8px; text-align:left; font-size:9px; letter-spacing:.05em; text-transform:uppercase; }
 .data-table th:first-child { border-radius:5px 0 0 0; }
 .data-table th:last-child { border-radius:0 5px 0 0; }
 .data-table td { padding:5px 8px; border-bottom:1px solid var(--rule); vertical-align:middle; }
 .data-table tr:nth-child(even) td { background:var(--purple-tint); }
-.data-table.analitica tr.row-baixa td { background:var(--rose-tint); }
-.data-table.analitica tr.row-alta td { background:var(--green-tint); }
 .fill-cell { display:block; width:100%; min-height:22px; border-bottom:1.5px solid #C8C2DD; background:#fff; outline:none; padding:2px 3px; }
+.hint-cell { font-size:10px; color:var(--muted); }
 .yn-opt { font-size:11px; display:inline-flex; align-items:center; gap:3px; }
 .chk-sq { width:12px; height:12px; border:1.5px solid var(--rule-dark); border-radius:2px; flex-shrink:0; display:inline-block; print-color-adjust:exact; }
 
-.milimetrat-title { background:var(--purple-ink); color:#fff; font-size:10px; font-weight:700; padding:4px 10px; text-transform:uppercase; letter-spacing:.05em; display:flex; justify-content:space-between; align-items:center; }
-.g1-wrap { border:1.5px solid var(--rule); border-radius:8px; overflow:hidden; margin:8px 0; position:relative; }
-.img-marcador { min-height:180px; align-items:center; justify-content:center; background:repeating-linear-gradient(45deg,#faf8ff,#faf8ff 10px,#f0edfb 10px,#f0edfb 20px); border:2px dashed var(--purple-light); }
-.img-marcador-in { text-align:center; padding:14px 18px; }
+/* ── TAULA FC ── */
+.fc-table { width:100%; border-collapse:collapse; font-size:10.5px; }
+.fc-table th { background:var(--purple-ink); color:#fff; padding:5px 8px; text-align:center; font-size:9px; text-transform:uppercase; letter-spacing:.06em; }
+.fc-table th:first-child { border-radius:6px 0 0 0; }
+.fc-table th:last-child { border-radius:0 6px 0 0; }
+.fc-table td { padding:4px 8px; text-align:center; border-bottom:1px solid var(--rule); }
+.fc-table td:first-child { text-align:left; font-weight:700; font-size:9.5px; color:var(--muted); }
+.fc-table tr.repos td { background:#f2f6fd; }
+.fc-table tr.exercici td { background:var(--rose-tint); }
+.fc-table tr.recuperacio td { background:var(--green-tint); }
 
+/* ── ZONES FC ── */
+.zones-bar { height:30px; border-radius:8px; overflow:hidden; display:flex; margin:4px 0 2px; border:1.5px solid var(--rule); }
+.zone-seg { display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700; color:#fff; text-transform:uppercase; letter-spacing:.04em; text-align:center; }
+.fc-calc-box { background:var(--purple-tint); border:1.5px solid var(--purple-light); border-radius:8px; padding:10px 14px; margin:10px 0 8px; position:relative; }
+.fc-formula { font-size:15px; font-weight:900; color:var(--purple-ink); text-align:center; padding:6px; background:#fff; border-radius:6px; margin:4px 0; }
+
+/* ── GRÀFIQUES ── */
+.milimetrat-wrap { border:2px solid var(--rule-dark); border-radius:8px; overflow:hidden; margin:8px 0; position:relative; }
+.milimetrat-title { background:var(--purple-ink); color:#fff; font-size:10px; font-weight:700; padding:4px 10px; text-transform:uppercase; letter-spacing:.05em; display:flex; justify-content:space-between; align-items:center; }
+.milimetrat { background-image:linear-gradient(rgba(100,120,200,.08) 1px, transparent 1px),linear-gradient(90deg, rgba(100,120,200,.08) 1px, transparent 1px),linear-gradient(rgba(100,120,200,.25) 1px, transparent 1px),linear-gradient(90deg, rgba(100,120,200,.25) 1px, transparent 1px); background-size:5px 5px,5px 5px,25px 25px,25px 25px; background-position:-1px -1px,-1px -1px,-1px -1px,-1px -1px; }
+.milimetrat-axis-y { position:absolute; left:0; top:24px; bottom:20px; width:40px; background:rgba(255,255,255,.88); border-right:1.5px solid #aaa; display:flex; flex-direction:column; justify-content:space-between; padding:4px 4px; font-size:8px; color:var(--muted); text-align:right; }
+.milimetrat-axis-x { position:absolute; bottom:0; height:20px; background:rgba(255,255,255,.88); border-top:1.5px solid #aaa; display:flex; justify-content:space-around; align-items:center; font-size:8px; color:var(--muted); right:0; }
+.g1-wrap { border:1.5px solid var(--rule); border-radius:8px; overflow:hidden; margin:8px 0; position:relative; }
+.g1-title { background:var(--art); color:#fff; font-size:10px; font-weight:700; padding:5px 10px; display:flex; justify-content:space-between; align-items:center; }
+.g2-wrap { border:1.5px solid var(--rule); border-radius:8px; overflow:hidden; margin:8px 0; position:relative; }
+.g2-title { background:var(--purple-ink); color:#fff; font-size:10px; font-weight:700; padding:5px 10px; display:flex; justify-content:space-between; align-items:center; }
+.g2-llegenda { display:flex; gap:16px; padding:5px 10px; background:#fafafa; border-bottom:1px solid var(--rule); font-size:9.5px; flex-wrap:wrap; }
+.g2-item { display:flex; align-items:center; gap:5px; }
+.g2-dot { width:16px; height:4px; border-radius:2px; flex-shrink:0; }
+
+/* ── BLANKS ── */
 .blank { display:inline-block; border:1px solid var(--rule); border-bottom:1.5px solid #C8C2DD; border-radius:3px 3px 0 0; vertical-align:bottom; margin:0 3px; height:auto; min-height:1.45em; line-height:1.45; padding:0 5px; background:#fff; outline:none; }
 .blank-s { min-width:60px; } .blank-m { min-width:100px; } .blank-l { min-width:140px; } .blank-xl { min-width:200px; }
 .frase-completar { font-size:11.5px; line-height:2.3; margin-bottom:4px; }
 
+/* ── CÀPSULES PER LLEGIR ── */
 .info-box { background:#fff; border:1.5px solid var(--purple-light); border-left:5px solid var(--purple); border-radius:8px; padding:8px 12px; margin:8px 0; position:relative; }
 .info-label { font-size:9px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:var(--purple-ink); margin-bottom:3px; }
 .info-box p { font-size:11px; line-height:1.5; margin-bottom:3px; }
@@ -135,13 +171,16 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .chain-chip { font-size:10.5px; font-weight:600; background:var(--purple-tint); border:1.5px solid var(--purple-light); color:var(--purple-ink); border-radius:9999px; padding:2px 9px; }
 .chain-arrow { color:var(--purple); font-weight:900; font-size:13px; }
 
+/* ── ENCERCLA L'OPCIÓ (guiatge nivell C) ── */
 .circ-row { font-size:11.5px; line-height:2.1; margin-bottom:3px; }
 .circ-opt { display:inline-block; border:1.5px dashed var(--rule-dark); border-radius:9999px; padding:0 9px; margin:0 2px; font-weight:600; color:var(--ink-2); background:#fff; }
 
+/* ── EPIST ── */
 .epist-box { display:flex; gap:10px; background:var(--yellow-tint); border:1.5px solid var(--yellow); border-radius:8px; padding:8px 12px; margin:8px 0; position:relative; }
 .epist-title { font-size:9px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:var(--yellow); margin-bottom:2px; }
 .epist-text { font-size:11px; font-family:'Crimson Pro',serif; line-height:1.5; color:var(--ink-2); }
 
+/* ── METACOGNICIÓ OA-BASED ── */
 .meta-oa-box { background:var(--purple-tint); border:1px solid var(--purple-light); border-radius:8px; padding:10px 14px 12px; margin-top:12px; position:relative; }
 .meta-oa-title { font-family:'Fira Sans Extra Condensed',sans-serif; font-size:12px; font-weight:900; color:var(--purple-ink); margin-bottom:8px; }
 .meta-oa-item { display:flex; align-items:flex-start; gap:8px; margin-bottom:5px; }
@@ -150,17 +189,21 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .meta-open { margin-top:8px; padding-top:8px; border-top:1px solid var(--rule-dark); }
 .meta-open-label { font-size:10px; font-weight:700; color:var(--muted); margin-bottom:3px; }
 
+/* ── TASCA CASA ── */
 .tasca-box { background:var(--purple-tint); border:1.5px solid var(--purple-ink); border-radius:8px; padding:10px 12px; margin-top:10px; position:relative; }
 
+/* ── FOOTER ── */
 .footer { margin-top:14px; display:flex; justify-content:space-between; align-items:center; border-top:1.5px solid var(--rule); padding-top:7px; }
 .footer-l { font-size:9px; color:var(--muted); letter-spacing:.07em; text-transform:uppercase; }
 .footer-r { font-size:9px; color:var(--purple-ink); font-weight:700; }
 
+/* ── ELIMINABLES ── */
 .deletable { position:relative; }
 .del-btn { display:none; position:absolute; top:-8px; right:-8px; width:18px; height:18px; background:var(--rose); color:#fff; border-radius:50%; font-size:11px; line-height:18px; text-align:center; cursor:pointer; z-index:50; box-shadow:0 1px 4px rgba(0,0,0,.3); }
 .deletable:hover > .del-btn { display:flex; align-items:center; justify-content:center; }
 .deletable:has(.deletable:hover) > .del-btn { display:none; }
 
+/* ── RECOL·LOCAR ── */
 .move-ctrl { display:none; position:absolute; top:-9px; right:14px; z-index:51; gap:2px; }
 .deletable:hover > .move-ctrl { display:flex; }
 .deletable:has(.deletable:hover) > .move-ctrl { display:none; }
@@ -169,10 +212,12 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .mv.mv-space { background:var(--green); }
 .mv.mv-space:hover { background:#357a44; }
 
+/* ── LÍNIES D'ESCRIPTURA ── */
 .wline { position:relative; }
 .wline-del { display:none; position:absolute; top:50%; right:-7px; transform:translateY(-50%); width:16px; height:16px; background:var(--rose); color:#fff; border-radius:50%; font-size:10px; line-height:16px; text-align:center; cursor:pointer; z-index:40; box-shadow:0 1px 3px rgba(0,0,0,.3); user-select:none; }
 .wline:hover > .wline-del { display:block; }
 
+/* ── SPACER ── */
 .spacer-block { position:relative; height:48px; margin:4px 0; border-radius:6px; border:1.5px dashed var(--purple-light); background:repeating-linear-gradient(45deg,transparent,transparent 6px,rgba(123,104,200,.05) 6px,rgba(123,104,200,.05) 12px); display:flex; align-items:center; justify-content:center; }
 .spacer-label { font-size:9px; color:var(--purple-light); letter-spacing:.12em; text-transform:uppercase; user-select:none; pointer-events:none; }
 
@@ -202,34 +247,32 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .meta-oa-box .meta-oa-item{margin-bottom:2px}
 .meta-oa-box .meta-oa-text{font-size:10px;line-height:1.3}
 .meta-oa-box .meta-open{margin-top:4px;padding-top:4px}
-/* revisió A 02/10/2026 — estalvi de paper */
-.g1-wrap{margin:0}
-.g1-wrap + .card{margin-top:0}
-.draw-area{min-height:180px}
+.g1-wrap > svg,.g2-wrap > svg{width:84%!important;margin:0 auto}
 </style>
 </head>
 <body>
 
 <div id="toolbar">
-  <button class="tb-btn" id="btn-undo" onclick="undoDelete()" title="Desfés l'última eliminació (Ctrl+Z)">&#8617; Desfés</button>
-  <button class="tb-btn" onclick="document.execCommand('bold')" title="Negreta">&#119809; Negreta</button>
+  <button class="tb-btn" id="btn-undo" onclick="undoDelete()" title="Desfés l'última eliminació (Ctrl+Z)">↩ Desfés</button>
+  <button class="tb-btn" onclick="document.execCommand('bold')" title="Negreta">𝐁 Negreta</button>
   <button class="tb-btn" onclick="addWlineToolbar()" title="Afegeix una línia d'escriptura (o prem Enter dins d'una línia)">＋ Línia</button>
   <button class="tb-btn" onclick="insertSpacer()" title="Insereix un espai en blanc">＋ Espai</button>
   <button class="tb-btn" onclick="window.print()" title="Imprimeix">🖨️ Imprimeix</button>
   <button class="tb-btn tb-desa" onclick="desaFitxa()" title="Desa els canvis al fitxer (Ctrl+S)">💾 Desa</button>
-  <span class="tb-title">Fitxa Sessió 6 · El sistema de control i l'equilibri intern · IE Temple</span>
+  <span class="tb-title">Fitxa Sessió 6 · Qui dona les ordres? · IE Temple</span>
 </div>
 
 <div class="page-wrap">
 <div id="doc">
 
+<!-- ══ CAPÇALERA ══ -->
 <div class="header-band deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="header-emoji-box">🫘</div>
+  <div class="header-emoji-box">🧠</div>
   <div class="header-center">
     <div class="header-sa" contenteditable="true">El nostre cos en marxa · Sessió 6 de 7</div>
-    <div class="header-title" contenteditable="true">El sistema de control i l'equilibri intern</div>
-    <div class="header-subtitle" contenteditable="true">Qui mana al cos quan tu no hi penses? I on va tot el que no necessita?</div>
+    <div class="header-title" contenteditable="true">Qui dona les ordres?</div>
+    <div class="header-subtitle" contenteditable="true">El sistema nerviós: el mapa, el circuit d'una ordre i l'accelerador i el fre</div>
   </div>
   <div class="header-right">
     <div class="logo-box"><img src="../../logo_bio_geo_temple.png" alt="IE Temple" onerror="this.style.display='none'"></div>
@@ -237,273 +280,111 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
   </div>
 </div>
 
+<!-- ══ STRIP NIVELL ══ -->
 <div class="nivell-strip deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
   <span class="badge deletable" contenteditable="true">Autònom<div class="del-btn" onclick="deleteEl(this)">✕</div></span>
 
   <div class="nom-field deletable">Nom: <span class="input-span" contenteditable="true"></span><div class="del-btn" onclick="deleteEl(this)">✕</div></div>
-  <div class="nom-field deletable">Data: <span class="input-span data-span" contenteditable="true"></span><span class="nivell-badge-small" title="Versió A — Autònom / Ampliació">A</span><div class="del-btn" onclick="deleteEl(this)">✕</div></div>
+  <div class="nom-field deletable">Data: <span class="input-span data-span" contenteditable="true"></span><span class="nivell-badge-small" title="Versió A — Ampliació">A</span><div class="del-btn" onclick="deleteEl(this)">✕</div></div>
 </div>
 
+<!-- ══ OA ══ -->
 <div class="oa-box deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
   <div class="oa-title" contenteditable="true">🎯 Objectius d'aprenentatge d'avui</div>
   <ul class="oa-list">
-    <li contenteditable="true">Argumento per quina raó la via nerviosa i la via hormonal no són redundants sinó complementàries (velocitat contra durada).</li>
-    <li contenteditable="true">Critico la mesura del temps de reacció identificant variable independent, dependent, control i rèpliques, i dic quin resultat refutaria la meva hipòtesi.</li>
-    <li contenteditable="true">Explico el ronyó com a filtre selectiu (filtració + reabsorció) i argumento què li passaria al medi intern si deixés de filtrar.</li>
-    <li contenteditable="true">Integro pulmons i ronyó com un sistema coordinat d'eliminació i ho lligo a la respiració cel·lular (unitat de la cèl·lula, SA1).</li>
-    <li contenteditable="true">Comparo DUES analítiques diferents i argumento amb dades per quina raó el problema del Marc Fontana és el ferro i no el ronyó.</li>
+    <li contenteditable="true">Classifico estructures i accions en SNC/SNP i somàtic/autònom, i argumento per quina raó la medul·la és SNC.</li>
+    <li contenteditable="true">Explico el circuit d'una ordre i justifico amb les meves dades per quina raó el reflex és més ràpid.</li>
+    <li contenteditable="true">Explico les 4 fases de la FC de la Mercè amb el simpàtic, el parasimpàtic i l'adrenalina.</li>
+    <li contenteditable="true">Prediu efectes d'un simpàtic sempre actiu (estrès crònic) sobre diversos òrgans.</li>
   </ul>
 </div>
 
 <div class="content">
 
-<div class="section deletable">
+<!-- ══ VOCABULARI CLAU ══ -->
+<div class="word-bank deletable" style="margin-top:10px">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n0">0</div><div><div class="stitle" contenteditable="true">Repàs — el cor i la FC de les sessions 4 i 5</div><div class="sdesc" contenteditable="true">Individual · Primer de memòria; després comprova-ho a les teves fitxes</div></div></div>
-  <div class="divider"></div>
-  <div class="info-box deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="info-label" contenteditable="true">🧰 Eina — les fórmules de la sessió 5</div>
-    <p style="font-size:10.5px" contenteditable="true">FCmàx = 220 − edat &nbsp;·&nbsp; llindar anaeròbic = 85 % de la FCmàx &nbsp;·&nbsp; Q (sang que mou el cor per minut) = volum de cada batec × FC</p>
-  </div>
-  <div class="previ-box mt8">
-    <p contenteditable="true"><strong>①</strong> <em>Connecta les sessions 4 i 5.</em> A la sessió 4 vas veure que el ventricle esquerre és el més fort; a la gràfica G2, l'esportista té la FC en repòs més baixa. Per quina raó una cosa pot explicar l'altra? Fes servir Q.</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    <p style="margin-top:6px" contenteditable="true"><strong>②</strong> Calcula la teva FCmàx i el teu llindar. A la gràfica G2, qui supera el llindar de 170 bat/min, i què passa al seu múscul per sobre d'aquest valor?</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    <p style="margin-top:6px" contenteditable="true"><strong>③</strong> <em>Gràfica G1.</em> Per quina raó la recuperació de la Mercè és molt més lenta que la pujada, si ja ha parat de córrer? Digues què encara han de treure els músculs.</p>
-    <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
-</div>
-
-<div class="section deletable">
-  <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n1">1</div><div><div class="stitle" contenteditable="true">Tres estacions — com dóna ordres el teu cos</div><div class="sdesc" contenteditable="true">Hipòtesi individual i, després, parelles i grups de 5 · Aneu rotant: A, B i C</div></div></div>
-  <div class="divider"></div>
-  <div class="draw-box">
-    <div class="card-label" contenteditable="true">✏️ Abans de començar · la teva hipòtesi (3 min) · per on surten els residus líquids · No es corregeix ara</div>
-    <p style="font-size:10.5px" contenteditable="true">Esbossa un cos i marca per on creus que el cos elimina la urea, les sals i l'aigua que sobren. Al final ho compararàs amb el model real.</p>
-    <div class="draw-area" style="min-height:140px"></div>
-  </div>
-  <div class="previ-box mt8">
-    <p contenteditable="true"><strong>①</strong> Quan et poses nerviós/osa o t'espantes, el cor s'accelera <strong>sense que tu li diguis res</strong>. Per quina raó creus que passa?</p>
-    <div class="wline" contenteditable="true"></div>
-    <p style="margin-top:6px" contenteditable="true"><strong>②</strong> La teva orina té sempre el mateix color? Per quina raó creus que alguns dies és molt clara i d'altres molt fosca?</p>
-    <div class="wline" contenteditable="true"></div>
-  </div>
-  <div class="connexio-box mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="connexio-icon">🔗</div>
-    <div class="connexio-text" contenteditable="true"><strong>Connexió amb la lectura d'aquesta setmana:</strong> a casa has llegit com el cos es <strong>controla</strong>. La idea clau era aquesta: <em>hi ha dues vies d'ordre, la dels nervis (elèctrica i rapidíssima) i la de les hormones (per la sang, més lenta però duradora)</em>. Avui les compararàs i veuràs com una hormona, l'<strong>ADH</strong>, mana sobre el <strong>ronyó</strong> — l'òrgan que manté net el teu medi intern.</div>
-  </div>
-
-  <div class="card orange deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">⏱️ Estació A · Quant triga una ordre a fer el viatge? (en parelles, regle de 30 cm)</div>
-    <p style="font-size:11px" contenteditable="true">Qui fa de parella subjecta el regle pel 30 i el deixa caure <strong>sense avisar</strong>. Tu tanques la mà tan de pressa com puguis. Anota <strong>en quin número</strong> l'has agafat: aquells centímetres són el temps que ha trigat el senyal a anar de l'ull al cervell i del cervell als dits.</p>
-<table class="data-table" style="margin-top:4px"><thead><tr><th contenteditable="true">Distància caiguda</th><th contenteditable="true">5 cm</th><th contenteditable="true">10 cm</th><th contenteditable="true">15 cm</th><th contenteditable="true">20 cm</th><th contenteditable="true">25 cm</th><th contenteditable="true">30 cm</th></tr></thead><tbody><tr><td style="font-weight:700;text-align:left">Temps de reacció</td><td style="text-align:center">101 ms</td><td style="text-align:center">143 ms</td><td style="text-align:center">175 ms</td><td style="text-align:center">202 ms</td><td style="text-align:center">226 ms</td><td style="text-align:center">247 ms</td></tr></tbody></table><p class="pista" contenteditable="true">Fes servir la taula de dalt per passar els cm a mil·lisegons. Si el teu valor queda entremig, tria el més proper.</p><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true"></th><th contenteditable="true">Mà dominant · cm</th><th contenteditable="true">Mà dominant · ms</th><th contenteditable="true">L'altra mà · cm</th><th contenteditable="true">L'altra mà · ms</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700">Prova 1</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700">Prova 2</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700">Prova 3</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table><p style="font-size:11px;font-weight:700;color:var(--purple-ink);margin-top:8px" contenteditable="true">★ Critica la teva pròpia mesura:</p><p style="font-size:11px" contenteditable="true">Variable independent: ______ · Variable dependent: ______ · Què has mantingut constant (control): ______ · Rèpliques: ______</p><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><p style="font-size:11px;margin-top:6px" contenteditable="true">Quin resultat concret <strong>refutaria</strong> la hipòtesi «la mà dominant reacciona més de pressa»? I amb 3 rèpliques per mà, series capaç de distingir una diferència de 10 ms? Justifica-ho.</p><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
-  <div class="card teal mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🦶 Estació B · L'arc reflex en directe (grups de 5, amb una pilota)</div>
-    <p style="font-size:11px" contenteditable="true">Cada persona del grup fa un paper i es passa la pilota en l'ordre correcte: <strong>receptor</strong> (la pell del peu) · <strong>nervi que puja</strong> · <strong>medul·la espinal</strong> · <strong>nervi que baixa</strong> · <strong>efector</strong> (el múscul que retira el peu).</p>
-<p style="font-size:11px" contenteditable="true">Feu la simulació i cronometreu-la amb i sense la persona que fa de «cervell». Després responeu: si el reflex no passa pel cervell, per quina raó <em>sí</em> que te n'adones, encara que sigui una mica més tard? Quin avantatge evolutiu té separar les dues coses?</p><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🃏 Estació C · Targetes: qui fabrica cada hormona i què fa (en parelles)</div>
-    <p style="font-size:11px" contenteditable="true">Amb les targetes de la taula, encaixa cada hormona amb la seva glàndula, la situació en què apareix i l'efecte que provoca. Copia el resultat aquí:</p>
-<table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true" style="text-align:left">Hormona</th><th contenteditable="true">Quina glàndula la fabrica</th><th contenteditable="true">En quina situació</th><th contenteditable="true">Quin efecte té</th></tr></thead><tbody><tr class="deletable"><td style="text-align:left;font-weight:700">Adrenalina</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="text-align:left;font-weight:700">Insulina</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="text-align:left;font-weight:700">ADH</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="text-align:left;font-weight:700">EPO</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table>
+  <div class="word-bank-title" contenteditable="true">📖 Vocabulari clau d'avui</div>
+  <div class="chips">
+    <span class="chip" contenteditable="true">SNC = sistema nerviós central: l'encèfal i la medul·la espinal, que decideixen</span>
+    <span class="chip" contenteditable="true">SNP = sistema nerviós perifèric: els nervis, que porten els missatges</span>
+    <span class="chip" contenteditable="true">somàtic = la part del SNP que obeeix la teva voluntat (moure els músculs)</span>
+    <span class="chip" contenteditable="true">autònom = la part del SNP que funciona sola, sense que hi pensis</span>
+    <span class="chip" contenteditable="true">receptor = la part que nota un estímul (calor, llum, un cop)</span>
+    <span class="chip" contenteditable="true">reflex = resposta ràpida i automàtica que fa drecera per la medul·la</span>
+    <span class="chip" contenteditable="true">simpàtic = l'accelerador: prepara el cos per a l'acció</span>
+    <span class="chip" contenteditable="true">parasimpàtic = el fre: fa recuperar i estalviar energia</span>
+    <span class="chip" contenteditable="true">adrenalina = hormona que va per la sang i accelera el cor</span>
   </div>
 </div>
 
 <div class="section deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n2">2</div><div><div class="stitle" contenteditable="true">Dues vies de control: el nervi i l'hormona</div><div class="sdesc" contenteditable="true">Explicació + treball individual · Una és ràpida; l'altra, duradora</div></div></div>
+  <div class="section-header"><div class="snum n0">0</div><div><div class="stitle" contenteditable="true">Recollim els deures</div><div class="sdesc" contenteditable="true">Individual · Les dades de la sessió 5</div></div></div>
   <div class="divider"></div>
-
-  <div class="info-box deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="info-label" contenteditable="true">📖 Per llegir — Dues maneres de donar una ordre</div>
-    <p contenteditable="true">El cos disposa de dos sistemes de control que <strong>no fan la mateixa feina</strong>. La <strong>via nerviosa</strong> transmet l'ordre com un impuls elèctric per un nervi: hi arriba en <strong>mil·lisegons</strong> i s'atura tan de pressa com ha començat. És precisa (va a un òrgan concret) i brevíssima. La branca <strong>simpàtica</strong> del sistema nerviós accelera el cor, dilata els bronquis i frena la digestió quan cal actuar, sense intervenció de la voluntat.</p><p contenteditable="true">La <strong>via hormonal</strong> funciona d'una altra manera: una <strong>glàndula</strong> aboca una <strong>hormona</strong> a la sang i aquesta arriba <em>a tot arreu</em>. Paga el preu del recorregut circulatori (<strong>segons o minuts</strong>) i no és selectiva, però l'efecte <strong>persisteix</strong> molt després que l'ordre s'hagi donat.</p><p contenteditable="true">Les dues vies <strong>no són redundants: són complementàries</strong>. En una situació d'alerta el simpàtic dispara el canvi en dècimes de segon i l'<strong>adrenalina</strong>, que arriba després, el <em>sosté</em>. Un sistema aporta rapidesa; l'altre, durada. En el cas de la Mercè, la freqüència cardíaca pujava abans d'arrencar perquè el cervell havia <strong>anticipat</strong> l'esforç: l'ordre no responia a una necessitat ja existent, sinó a una de prevista.</p>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">📊 Rapidesa o durada?</div>
-<p style="font-size:11px" contenteditable="true">La freqüència cardíaca de la Mercè ja pujava <strong>abans</strong> d'arrencar. Argumenta-ho amb el nervi simpàtic i l'anticipació, i explica per quina raó l'adrenalina <em>no</em> pot ser la causa de l'inici (fixa't en els temps de la teva taula).</p><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><p style="font-size:11px;font-weight:700;color:var(--purple-ink);margin-top:6px" contenteditable="true">★ Prediu: un cos que només tingués la via hormonal, què li passaria si un cotxe se li tirés a sobre? I un que només tingués la nerviosa, durant una cursa de dues hores? Fes servir els temps de la teva taula.</p><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">↺ Recollim els deures: treu les teves <b>3 FC en repòs</b> (matí 1, 2 i 3) i calcula'n la mitjana. Les necessitaràs al dossier de l'informe. Si no les tens, a la S7 faràs servir les dades de reserva (la Berta).</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Matí 1</th><th contenteditable="true">Matí 2</th><th contenteditable="true">Matí 3</th><th contenteditable="true">Mitjana</th></tr></thead><tbody><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table></div>
 </div>
 
 <div class="section deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n3">3</div><div><div class="stitle" contenteditable="true">El sistema excretor: el ronyó et manté net per dins</div><div class="sdesc" contenteditable="true">Explicació + treball individual · De la sang amb residus a l'orina</div></div></div>
+  <div class="section-header"><div class="snum n1">1</div><div><div class="stitle" contenteditable="true">El mapa del sistema nerviós</div><div class="sdesc" contenteditable="true">Individual · SNC i SNP · somàtic i autònom</div></div></div>
   <div class="divider"></div>
-  <div class="deletable" style="display:grid;grid-template-columns:52% 1fr;gap:10px;align-items:start;margin-top:8px">
-<div class="del-btn" onclick="deleteEl(this)">✕</div>
-<div class="g1-wrap" style="border-color:var(--rule)">
-    
-    <div class="milimetrat-title" style="background:#8a5a4a"><span contenteditable="true">El ronyó com a filtre de la sang</span><span style="font-size:9px;opacity:.8" contenteditable="true">esquema didàctic</span></div>
-    <img src="../imatges-cientifiques/s6_ronyo_marcadors.png" alt="Esquema del ronyó amb cinc marcadors numerats: sang que entra amb residus, ronyó, sang filtrada que surt, urèter i bufeta"
-   style="max-height:330px;width:auto;max-width:100%;display:block;margin:0 auto"
-   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="img-marcador" style="display:none">
-  <div class="img-marcador-in">
-    <div style="font-size:24px">🫘</div>
-    <div style="font-weight:900;color:var(--purple-ink);font-size:12px;margin-top:2px">Imatge pendent · s6_ronyo_marcadors.png</div>
-    <div style="font-size:10px;color:var(--muted);margin-top:2px">Ronyó amb marcadors ①–⑤: sang amb residus · ronyó · sang filtrada · urèter · bufeta</div>
-  </div>
+  <div class="info-box deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="info-label" contenteditable="true">📖 Per llegir — La xarxa que dona les ordres</div><div class="chain"><span class="chain-chip">🧠 SNC decideix</span><span class="chain-arrow">→</span><span class="chain-chip">〰️ SNP porta el missatge</span><span class="chain-arrow">→</span><span class="chain-chip">💪 somàtic: voluntari</span><span class="chain-arrow">→</span><span class="chain-chip">❤️ autònom: sol</span></div><p contenteditable="true">El sistema nerviós és com una xarxa amb una <strong>central que decideix</strong> (el <strong>SNC</strong>: l'encèfal i la medul·la espinal) i uns <strong>cables que porten els missatges</strong> (el <strong>SNP</strong>: els nervis). Una part dels cables obeeix la teva voluntat (<strong>somàtic</strong>); l'altra funciona sola, sense que hi pensis (<strong>autònom</strong>): el cor, la pupil·la, la digestió.</p></div>
+  <div class="word-bank deletable" style="margin-top:6px;margin-bottom:6px"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="word-bank-title" contenteditable="true">Paraules per triar (en sobren 4)</div><div class="chips"><span class="chip" contenteditable="true">nervis</span><span class="chip" contenteditable="true">parasimpàtic</span><span class="chip" contenteditable="true">receptor</span><span class="chip" contenteditable="true">SNC</span><span class="chip" contenteditable="true">encèfal</span><span class="chip" contenteditable="true">somàtic (voluntari)</span><span class="chip" contenteditable="true">adrenalina</span><span class="chip" contenteditable="true">SNP</span><span class="chip" contenteditable="true">medul·la espinal</span><span class="chip" contenteditable="true">cor</span><span class="chip" contenteditable="true">autònom (involuntari)</span><span class="chip" contenteditable="true">sistema nerviós</span><span class="chip" contenteditable="true">neurona</span><span class="chip" contenteditable="true">simpàtic</span></div></div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">① Completa el mapa: escriu dins de cada casella (1 a 7) i al costat de cada número del cos (8 a 10) el nom que hi va.</div>  <figure class="deletable" style="position:relative;margin:8px 0;text-align:center"><div class="del-btn" onclick="deleteEl(this)">✕</div><img src="../imatges-cientifiques/s6_mapa_sistema_nervios_buit.svg" alt="" style="max-height:330px;max-width:100%;border:1px solid var(--rule);border-radius:10px;background:#fff" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div style="display:none;padding:24px;border:1px dashed #bbb;border-radius:10px;color:#888;font-size:11px">🖼️ Figura. El mapa del sistema nerviós, per completar.</div><figcaption contenteditable="true" style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4">Figura. El mapa del sistema nerviós, per completar.</figcaption></figure>
 </div>
-  </div>
-<div class="card ">
-    
-    <div class="card-label" contenteditable="true">🔢 Llegenda del dibuix</div>
-    <p style="font-size:11px;line-height:1.7" contenteditable="true">
-      <strong>①</strong> sang que ARRIBA, amb residus (els puntets foscos són la urea) &nbsp;·&nbsp;
-      <strong>②</strong> ronyó &nbsp;·&nbsp;
-      <strong>③</strong> sang que SURT, ja filtrada &nbsp;·&nbsp;
-      <strong>④</strong> urèter &nbsp;·&nbsp;
-      <strong>⑤</strong> bufeta
-    </p>
-    <p class="pista" contenteditable="true">⚠️ Compte amb la paraula «neta»: aquí vol dir <em>sense urea</em>, no <em>amb oxigen</em>. A les sessions del cor, «sang bruta» volia dir sang sense oxigen — no és el mateix. Al dibuix les dues canonades són vermelles justament per això.</p>
-    <p class="pista" contenteditable="true">Al dibuix n'hi ha un, però en tens <strong>dos</strong>, un a cada costat de la columna.</p>
-  </div>
-</div>
-  <div class="info-box deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="info-label" contenteditable="true">📖 Per llegir — De la cèl·lula a l'orina</div>
-    <div class="chain"><span class="chain-chip">🧫 Les cèl·lules treballen</span><span class="chain-arrow">→</span><span class="chain-chip">🧪 Fan residus (urea)</span><span class="chain-arrow">→</span><span class="chain-chip">🩸 Van a la sang</span><span class="chain-arrow">→</span><span class="chain-chip">🫘 El ronyó els filtra</span><span class="chain-arrow">→</span><span class="chain-chip">💧 Surten amb l'orina</span></div><p contenteditable="true">Quan les cèl·lules respiren i degraden les proteïnes generen <strong>residus</strong> que aboquen a la sang: sobretot <strong>urea</strong>, més l'excés de <strong>sals</strong> i d'<strong>aigua</strong>. Si s'acumulen, enverinen el medi intern.</p><p contenteditable="true">El ronyó ho resol en <strong>dos temps</strong>. Primer <strong>filtra</strong>: empeny fora de la sang, cap a la <strong>nefrona</strong>, gairebé tot el que és petit — aigua, sals, glucosa i urea alhora. Les <strong>proteïnes</strong> i les cèl·lules són massa grosses i no passen el filtre (si apareixen proteïnes a l'orina, és senyal que el filtre està malmès). Després <strong>reabsorbeix</strong>: al llarg del tub de la nefrona recupera per a la sang el que encara serveix — tota la glucosa i el 99 % de l'aigua — i deixa marxar la urea. Per això és un filtre <strong>selectiu</strong> i no un simple colador: primer ho treu gairebé tot i després recupera el que val la pena.</p><p contenteditable="true">L'orina resultant baixa pel <strong>urèter</strong> fins a la <strong>bufeta</strong>. Els dos ronyons junts filtren uns <strong>180 litres</strong> al dia i en retornen a la sang uns 178,5: només fabriquen 1,5 L d'orina.</p>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">✍️ El filtre selectiu: filtrar i després recuperar</div>
-    <p style="font-size:11px" contenteditable="true">Els teus ronyons filtren <strong>180 L</strong> de líquid al dia i en retornen a la sang <strong>178,5 L</strong>. Un colador s'hauria estalviat aquesta segona feina: hauria deixat passar només allò prou petit i prou.</p>
-  </div>
-
-  <div class="deletable" style="display:grid;grid-template-columns:52% 1fr;gap:10px;align-items:start;margin-top:8px">
-<div class="del-btn" onclick="deleteEl(this)">✕</div>
-<div class="g1-wrap">
-    
-    <div class="milimetrat-title" style="background:#8a5a4a"><span contenteditable="true">Dins del ronyó: una nefrona</span><span style="font-size:9px;opacity:.8" contenteditable="true">esquema didàctic</span></div>
-    <img src="../imatges-cientifiques/s6_nefrona_A.png" alt="Esquema d'una nefrona amb cinc marcadors numerats: cabdell de capil·lars, càpsula, tub de la nefrona, vas sanguini que envolta el tub i tub col·lector"
-   style="max-height:330px;width:auto;max-width:100%;display:block;margin:0 auto"
-   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="img-marcador" style="display:none">
-  <div class="img-marcador-in">
-    <div style="font-size:24px">🔬</div>
-    <div style="font-weight:900;color:var(--purple-ink);font-size:12px;margin-top:2px">Imatge pendent · s6_nefrona_A.png</div>
-    <div style="font-size:10px;color:var(--muted);margin-top:2px">Nefrona amb marcadors ①–⑤: cabdell · càpsula · tub · vas que envolta el tub · col·lector</div>
-  </div>
-</div>
-  </div>
-<div class="card ">
-    
-    <div class="card-label" contenteditable="true">🔢 Llegenda de la nefrona</div>
-    <p style="font-size:11px;line-height:1.7" contenteditable="true">
-      <strong>①</strong> cabdell de capil·lars (aquí la pressió de la sang empeny el líquid cap a fora) &nbsp;·&nbsp;
-      <strong>②</strong> càpsula que recull el líquid filtrat &nbsp;·&nbsp;
-      <strong>③</strong> tub de la nefrona, pel qual circula el líquid &nbsp;·&nbsp;
-      <strong>④</strong> vas sanguini que envolta el tub (per aquí torna a la sang el que es recupera) &nbsp;·&nbsp;
-      <strong>⑤</strong> tub col·lector, cap a l'urèter
-    </p>
-    <p class="pista" contenteditable="true">Al dibuix, el <strong>vermell</strong> és sang i el <strong>groc clar</strong> és el tub de la nefrona. N'hi ha un milió per ronyó; aquí en veus una, ampliada.</p>
-    <p style="font-size:11px;margin-top:6px" contenteditable="true">① Els dos moments no passen al mateix lloc. Escriu <strong>a quin número</strong> passa la <strong>filtració</strong> i <strong>a quin número</strong> passa la <strong>reabsorció</strong>, i com ho has decidit.</p>
-<div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
-</div>
-
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">✍️ Per quina raó dos temps i no un?</div>
-    <p style="font-size:11px" contenteditable="true">② Argumenta per quina raó, tot i el cost, «filtrar-ho gairebé tot i després recuperar» és millor sistema que «filtrar només el que sobra». Pensa què hauria de saber fer el filtre del número ① per triar la urea i deixar la glucosa, si totes dues són molècules petites.</p>
-<div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    <p style="font-size:11px;font-weight:700;color:var(--purple-ink);margin-top:6px" contenteditable="true">③ Contrafactual: en algunes malalties apareixen <strong>proteïnes a l'orina</strong>. Sabent que les proteïnes són massa grosses per travessar el filtre sa, quina part del ronyó dedueixes que s'ha espatllat: la que filtra o la que reabsorbeix? Digues també <strong>a quin número</strong> del dibuix seria l'avaria.</p>
-<div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
-  <div class="card rose mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">Connecta els sistemes — l'homeòstasi</div>
-    <p style="font-size:11px" contenteditable="true">L'excreció té <strong>dues portes</strong>: els pulmons treuen el <strong>CO₂</strong>; el ronyó, la <strong>urea</strong>, les sals i l'excés d'aigua. Argumenta com pulmons i ronyó constitueixen <strong>un sol</strong> sistema d'eliminació i no dos d'independents. Ajuda't d'aquest fet: quan fas un esforç molt intens la sang s'acidifica, i tots dos òrgans hi intervenen — el pulmó en segons, el ronyó en hores. Quin sistema de control de l'apartat 2 t'hi recorda?</p>
-<div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
-  <div class="card mt8 deletable" style="display:grid;grid-template-columns:46% 1fr;gap:12px;align-items:center">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <img src="../imatges-cientifiques/s6_hormones_etiquetada.png" alt="Les dues hormones del ronyó: l'ADH fa que l'aigua torni a la sang i l'EPO fa que dins de l'os es fabriquin glòbuls vermells nous" style="max-height:180px;width:auto;max-width:100%;display:block;margin:0 auto;border-radius:6px" onerror="this.style.display='none'">
-    <div>
-      <div class="card-label" contenteditable="true">🧪 Les hormones missatgeres del ronyó</div>
-      <p style="font-size:11px;line-height:1.55" contenteditable="true"><strong>ADH (esquerra):</strong> la fabrica el cervell i arriba al ronyó per la sang → el ronyó <strong>no deixa marxar</strong> l'aigua i la torna a la sang → surt poca orina.<br><strong>EPO (dreta):</strong> la fabrica el ronyó i arriba a l'interior de l'os — la <strong>medul·la òssia</strong> → allà es fabriquen <strong>eritròcits</strong> nous → van a la sang.</p>
-    </div>
-  </div>
-  <div class="info-box deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="info-label" contenteditable="true">📖 Per llegir — Per quina raó l'orina canvia de color</div>
-    <p contenteditable="true">El ronyó no treballa sol: rep ordres hormonals. Quan falta aigua al cos, una glàndula del cervell (la <strong>hipòfisi</strong>) allibera l'<strong>ADH</strong>, que fa que el ronyó <strong>retingui aigua</strong> i concentri l'orina (poca i fosca). Quan en sobra, baixa l'ADH i fas molta orina clara. És una <strong>hormona</strong>: viatja per la sang i el seu efecte dura (apartat 2).</p>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">💧 Sense ADH</div>
-    <p style="font-size:11px" contenteditable="true">🔮 <strong>Prediu:</strong> una lesió a la hipòfisi fa que una persona deixi de fabricar ADH. Com serà la seva orina? I la seva set? Encadena-ho fins a l'aigua de la sang i digues què li passa a l'homeòstasi.</p>
-<div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-      </div>
-  <div class="card rose mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🩸 El gir inesperat: ronyó, EPO i anèmia</div>
-    <p style="font-size:11px" contenteditable="true">La Núria té la <strong>creatinina a 3,4 mg/dL</strong> (el ronyó filtra malament) i el <strong>ferro normal</strong>, però està anèmica i cansada. Construeix la cadena <em>EPO → eritròcits → hemoglobina → O₂ per litre de sang → rendiment</em> i argumenta per quina raó donar-li ferro <strong>no</strong> la curaria.</p>
-<div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    <p style="font-size:11px;font-weight:700;color:var(--purple-ink);margin-top:6px" contenteditable="true">★ Un tractament real de la insuficiència renal és injectar EPO. Un altre és la <strong>diàlisi</strong>, una màquina que filtra la sang cada dos o tres dies. Digues quina de les dues funcions del ronyó substitueix cadascun dels dos tractaments — i per quina raó cap dels dos, sol, és suficient.</p>
-<div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">② Classifica cada cas. Encercla a quina part pertany i si el controles tu.</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Cas</th><th contenteditable="true">SNC o SNP?</th><th contenteditable="true">Ho controlo jo?</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">L'encèfal decideix agafar el llapis</td><td contenteditable="true"><span class="circ-opt">SNC</span> / <span class="circ-opt">SNP</span></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">El nervi que mou els dits de la mà</td><td contenteditable="true"><span class="circ-opt">SNC</span> / <span class="circ-opt">SNP</span></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">La medul·la espinal retira el peu d'una xinxeta</td><td contenteditable="true"><span class="circ-opt">SNC</span> / <span class="circ-opt">SNP</span></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">El nervi que accelera el cor quan t'espantes</td><td contenteditable="true"><span class="circ-opt">SNC</span> / <span class="circ-opt">SNP</span></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">El nervi que tanca la pupil·la amb molta llum</td><td contenteditable="true"><span class="circ-opt">SNC</span> / <span class="circ-opt">SNP</span></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr></tbody></table></div>
+  <div class="card rose mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">③ Un esquiador es trenca un nervi del braç. Pot <b>voler</b> moure la mà? Pot <b>moure-la</b>? Explica-ho amb SNC i SNP.</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
+  <div class="card teal mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">🚀 Repte A · La medul·la espinal és fora del crani i, tot i així, és <b>SNC</b>. Per quina raó la classifiquem així i no com un nervi?</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
 </div>
 
 <div class="section deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n0">4</div><div><div class="stitle" contenteditable="true">Integració: com es manté estable el medi intern</div><div class="sdesc" contenteditable="true">Síntesi · Tanquem el cas del corredor</div></div></div>
+  <div class="section-header"><div class="snum n2">2</div><div><div class="stitle" contenteditable="true">El circuit d'una ordre</div><div class="sdesc" contenteditable="true">En grups · 3 estacions rotatives + posada en comú</div></div></div>
   <div class="divider"></div>
+  <div class="info-box deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="info-label" contenteditable="true">📖 Per llegir — 3 estacions, 10 min cadascuna</div><p contenteditable="true">Seguiu la <strong>targeta</strong> de cada estació i anoteu-hi els resultats aquí. L'<strong>E1 (regle)</strong> no té docent: la targeta us ho explica tot. A l'E2 i l'E3 hi ha un docent.</p></div>
+  <div class="card teal mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">④ <b>E1 · Agafa el regle.</b> Anota on l'agafes (cm). Després passa la mitjana a ms amb la taula de la targeta.</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true"></th><th contenteditable="true">1</th><th contenteditable="true">2</th><th contenteditable="true">3</th><th contenteditable="true">4</th><th contenteditable="true">5</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">Mà dominant</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Mà no dominant</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table><p class="frase-completar" contenteditable="false" style="margin-top:6px">Mitjana dominant: <span class="blank blank-s"></span> cm → <span class="blank blank-s"></span> ms &nbsp;·&nbsp; no dominant: <span class="blank blank-s"></span> cm → <span class="blank blank-s"></span> ms</p></div>
+  <div class="card teal mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑤ <b>E2 · La cadena humana.</b> Anota els temps de la classe.</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Ronda</th><th contenteditable="true">Persones a la cadena</th><th contenteditable="true">Temps (s)</th><th contenteditable="true">Per on passa el missatge</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">1 · Via voluntària</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">per l'<b>encèfal</b></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">2 · Reflex</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">només per la <b>medul·la</b></td></tr></tbody></table></div>
+  <div class="card teal mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑥ <b>E3 · Reflexos reals.</b> Què ha passat? L'has pogut aturar?</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Reflex</th><th contenteditable="true">Què he observat</th><th contenteditable="true">L'he pogut aturar?</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">Genoll (cop sota la ròtula)</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Pupil·la (de fosc a llum)</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr></tbody></table></div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑦ Ordena el circuit de la mà que es retira del foc (el reflex de l'E2, ronda 2): escriu 1, 2, 3, 4 i 5 a la casella de cada pas.</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Ordre</th><th contenteditable="true">Pas del circuit</th></tr></thead><tbody><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">el múscul del braç es contrau i retira la mà</td></tr><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">el nervi sensitiu porta el senyal</td></tr><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">el receptor de la pell nota la calor</td></tr><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">el nervi motor porta l'ordre</td></tr><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">la medul·la espinal decideix (sense passar per l'encèfal)</td></tr></tbody></table></div>
+  <div class="card rose mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑧ Per quina raó la ronda 2 de l'E2 i el reflex del foc són <b>més ràpids</b>? Fes servir les teves dades.</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
+  <div class="card teal mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">🚀 Repte A · A l'E1, el temps que has mesurat inclou 5 passos. Quin creus que en consumeix més? Per quina raó la 5a prova sol sortir més ràpida que la 1a: és el nervi o és el cervell?</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
+</div>
 
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🔁 Retroacció negativa: el senyal que s'apaga sol</div>
-    <p style="font-size:11px" contenteditable="true">Torna a la cadena de l'ADH de l'apartat 3: el seu <strong>efecte</strong> (l'aigua de la sang es recupera) apaga la <strong>causa</strong> que l'havia posat en marxa. Sense reescriure-la, digues quin element fa de «sensor», quin de «centre de control» i quin d'«efector», i què passaria si el senyal no s'apagués.</p>
-<div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    <p style="font-size:11px;font-weight:700;color:var(--purple-ink);margin-top:6px" contenteditable="true">★ Imagina un bucle en què l'efecte, en lloc d'apagar la causa, la reforcés. Descriu què li passaria al cos i digues per quina raó gairebé tots els mecanismes d'homeòstasi són del primer tipus i no del segon.</p>
-<div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  </div>
-  <div class="card teal mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🕵️ Tanquem el cas del Marc</div>
-    <p style="font-size:11px" contenteditable="true">El problema del Marc, és del ronyó o del ferro? Compara la seva analítica (sessió 3) amb la de la Núria. Justifica-ho citant <strong>dues dades</strong> i digues quins valors hauries esperat si hagués estat el ronyó.</p>
-<div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    </div>
-  <div class="epist-box deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div style="font-size:22px;flex-shrink:0">🔬</div>
-    <div style="flex:1">
-      <div class="epist-title" contenteditable="true">Reflexió científica — On és el límit entre entrenar-se i dopar-se?</div>
-      <div class="epist-text" contenteditable="true">Injectar-se EPO va portar l'hematòcrit d'alguns ciclistes del <strong>43&nbsp;%</strong> al <strong>56&nbsp;%</strong>. Però <em>entrenar-se en altitud</em> fa exactament el mateix: el ronyó detecta poc O₂ i fabrica més EPO pel seu compte. El resultat fisiològic és el mateix; la substància, també — la fabrica el teu propi cos. Argumenta on situaries la frontera entre les dues coses i amb quin criteri (no val «una és natural»: l'EPO ho és en tots dos casos). Afegeix-hi el risc: quin problema circulatori pot causar una sang amb un 56&nbsp;% d'eritròcits?</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    </div>
-  </div>
+<div class="section deletable">
+  <div class="del-btn" onclick="deleteEl(this)">✕</div>
+  <div class="section-header"><div class="snum n3">3</div><div><div class="stitle" contenteditable="true">Accelerador i fre</div><div class="sdesc" contenteditable="true">Individual · El sistema nerviós autònom: simpàtic i parasimpàtic</div></div></div>
+  <div class="divider"></div>
+  <div class="info-box deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="info-label" contenteditable="true">📖 Per llegir — Accelerador i fre</div><div class="chain"><span class="chain-chip">😨 perill</span><span class="chain-arrow">→</span><span class="chain-chip">⚡ simpàtic</span><span class="chain-arrow">→</span><span class="chain-chip">❤️ cor ↑ · pupil·la ↑</span><span class="chain-arrow">→</span><span class="chain-chip">😌 calma</span><span class="chain-arrow">→</span><span class="chain-chip">🛑 parasimpàtic</span><span class="chain-arrow">→</span><span class="chain-chip">❤️ cor ↓ · digestió ↑</span></div><p contenteditable="true">El sistema nerviós <strong>autònom</strong> té dues parts que treballen sobre els <strong>mateixos òrgans</strong> en sentit contrari: el <strong>simpàtic</strong> prepara per a l'acció (com un accelerador) i el <strong>parasimpàtic</strong> fa recuperar i estalviar (com un fre). A més, el simpàtic fa alliberar <strong>adrenalina</strong>: és una hormona, va per la sang i el seu efecte dura més que el del nervi.</p></div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑨ Completa la taula amb l'app «Accelerador i fre» (web, apartat 3): què fa cada part a cada òrgan?</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Òrgan</th><th contenteditable="true">SIMPÀTIC (accelerador)</th><th contenteditable="true">PARASIMPÀTIC (fre)</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">Cor</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Pupil·la</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Bronquis</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Digestió</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Fetge (glucosa)</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table></div>
+  <figure class="deletable" style="position:relative;margin:8px 0;text-align:center"><div class="del-btn" onclick="deleteEl(this)">✕</div><img src="../imatges-cientifiques/s6_merce_fases.svg" alt="" style="max-height:105px;max-width:100%;border:1px solid var(--rule);border-radius:10px;background:#fff" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div style="display:none;padding:24px;border:1px dashed #bbb;border-radius:10px;color:#888;font-size:11px">🖼️ Figura. La FC de la Mercè, de 10 minuts abans de la sortida fins a 20 minuts després d'arribar. 4 fases.</div><figcaption contenteditable="true" style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4">Figura. La FC de la Mercè, de 10 minuts abans de la sortida fins a 20 minuts després d'arribar. 4 fases.</figcaption></figure>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑩ Per a cada fase: qui domina? Escriu a la gràfica, damunt de cada fase, <b>S</b> (simpàtic) o <b>P</b> (parasimpàtic).</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Fase</th><th contenteditable="true">Què fa la FC</th><th contenteditable="true">Domina…</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">1 · Repòs</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true"><span class="circ-opt">simpàtic</span> / <span class="circ-opt">parasimpàtic</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">2 · Abans de sortir</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true"><span class="circ-opt">simpàtic</span> / <span class="circ-opt">parasimpàtic</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">3 · Cursa</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true"><span class="circ-opt">simpàtic</span> / <span class="circ-opt">parasimpàtic</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">4 · Recuperació</td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true"><span class="circ-opt">simpàtic</span> / <span class="circ-opt">parasimpàtic</span></td></tr></tbody></table></div>
+  <div class="card rose mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑪ <b>L'enigma de la Mercè.</b> A la fase 2 encara no corre i la FC ja puja. Per quina raó? I per quina raó a la fase 4 la FC baixa a poc a poc i no de cop?</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑫ Qui mana? Encercla S (simpàtic) o P (parasimpàtic).</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Situació</th><th contenteditable="true">S / P</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">Et persegueix un gos</td><td contenteditable="true"><span class="circ-opt">S</span> / <span class="circ-opt">P</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Fas la migdiada després de dinar</td><td contenteditable="true"><span class="circ-opt">S</span> / <span class="circ-opt">P</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Surts a la pissarra i et suen les mans</td><td contenteditable="true"><span class="circ-opt">S</span> / <span class="circ-opt">P</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Respires a poc a poc abans de dormir</td><td contenteditable="true"><span class="circ-opt">S</span> / <span class="circ-opt">P</span></td></tr></tbody></table></div>
+  <div class="card teal mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">🚀 Repte A · Una persona viu amb <b>estrès cada dia</b>: el simpàtic està sempre una mica encès. Prediu què passaria amb la seva digestió, la seva FC en repòs i el seu son. Justifica cada predicció amb la taula ⑨.</div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div></div>
 </div>
 
 <div class="meta-oa-box deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="meta-oa-title" contenteditable="true">🎯 Què he après avui? Marca els objectius que ja domines:</div>
-<div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Argumento per quina raó la via nerviosa i la via hormonal no són redundants sinó complementàries (velocitat contra durada).</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Critico la mesura del temps de reacció identificant variable independent, dependent, control i rèpliques, i dic quin resultat refutaria la meva hipòtesi.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Explico el ronyó com a filtre selectiu (filtració + reabsorció) i argumento què li passaria al medi intern si deixés de filtrar.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Integro pulmons i ronyó com un sistema coordinat d'eliminació i ho lligo a la respiració cel·lular (unitat de la cèl·lula, SA1).</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Comparo DUES analítiques diferents i argumento amb dades per quina raó el problema del Marc Fontana és el ferro i no el ronyó.</div></div>
+  <div class="meta-oa-title" contenteditable="true">🎯 Posada en comú i metacognició — Torna als objectius del principi i marca el que has après avui:</div>
+<div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Classifico estructures i accions en SNC/SNP i somàtic/autònom, i argumento per quina raó la medul·la és SNC.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Explico el circuit d'una ordre i justifico amb les meves dades per quina raó el reflex és més ràpid.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Explico les 4 fases de la FC de la Mercè amb el simpàtic, el parasimpàtic i l'adrenalina.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Prediu efectes d'un simpàtic sempre actiu (estrès crònic) sobre diversos òrgans.</div></div>
   <div class="meta-open">
-    <div class="meta-open-label" contenteditable="true">🪞 La meva hipòtesi inicial (apartat 1) era encertada? En què m'equivocava?</div>
-<div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-    </div>
-  <p class="small" contenteditable="true">Després d'això et donaré el <strong>full de sortida</strong>: és l'únic full que recullo avui.</p>
+    <div class="meta-open-label" contenteditable="true">🪞 Quina estació m'ha ajudat més a entendre el circuit d'una ordre? Per quina raó?</div>
+<div class="wline" contenteditable="true"></div>
+    <div class="meta-open-label" style="margin-top:6px" contenteditable="true">❓ Encara em pregunto…</div>
+<div class="wline" contenteditable="true"></div>
+  </div>
 </div>
 
 <div class="tasca-box deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="card-label" contenteditable="true">📚 Tasca per a casa — el teu ronyó en acció (1 dia)</div>
-  <p style="font-size:12px;font-weight:700;color:var(--purple-ink)" contenteditable="true">📖 Llegeix la lectura de la Sessió 7. A l'inici de la propera sessió faràs el formulari de comprensió (Google Forms).</p>
-  <p style="font-size:12px;font-weight:700;color:var(--purple-ink)" contenteditable="true">Durant un dia, observa la relació entre el que beus i la teva orina. Apunta-ho aquí:</p>
-<table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true"></th><th contenteditable="true">Al llevar-te</th><th contenteditable="true">Migdia</th><th contenteditable="true">Tarda</th><th contenteditable="true">Abans de dormir</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700;text-align:left">Gots d'aigua des de l'anterior</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700;text-align:left">Color de l'orina (clara / mitjana / fosca)</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table>
-  <p style="font-size:11px;font-weight:700;color:var(--purple-ink);margin-top:6px" contenteditable="true">Relaciona les teves dades amb l'ADH: en quins moments creus que en tenies més a la sang? I una crítica a la teva pròpia mesura: què més, a part de l'aigua que beus, pot fer variar el color de l'orina i confondre't?</p><div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
-  <p class="small mt8" contenteditable="true">⚠️ <strong>Porta a la Sessió 7</strong> aquesta fitxa i les teves 3 FC en repòs de la sessió passada. No es pot fer amb IA: són dades del teu cos.</p>
+  <div class="card-label" contenteditable="true">📚 Tasca per a casa — prepara la Sessió 7</div>
+  <p style="font-size:12px;font-weight:700;color:var(--purple-ink);margin-top:4px" contenteditable="true">📒 Fes a casa el <strong>dossier «Entrenament per a l'informe»</strong> (el reps avui). S'hi practiquen els 5 passos de l'informe amb casos de tota la unitat i hi ha la lectura del sistema excretor.</p>
+  <p style="font-size:12px;font-weight:700;color:var(--purple-ink);margin-top:4px" contenteditable="true">A la <strong>Sessió 7</strong>, els primers <strong>10 min</strong> revisareu el dossier en parelles. Després faràs, sol o sola, l'informe d'un <strong>cas nou</strong> que no has vist mai. Podràs fer servir el dossier.</p>
+  <p class="small mt8" contenteditable="true">⚠️ Porta les teves <strong>3 FC en repòs</strong> i totes les fitxes de la SA2.</p>
+
 </div>
 
 <div class="footer deletable">
@@ -516,7 +397,13 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 </div><!-- /doc -->
 <div id="sheets"></div>
 </div><!-- /page-wrap -->
+
 <script>
+/* ════════════════════════════════════════════════════════════
+   PAGINADOR A4 REAL — cada full es veu a pantalla tal com s'imprimirà.
+   FLOW = llista ordenada dels blocs de primer nivell (la font lògica).
+   Tota operació (esborrar, moure, espai, línia) muta FLOW i repagina.
+   ════════════════════════════════════════════════════════════ */
 const SHEET_H = 1123;
 const FOOT_H  = 26;
 const BODY_MAX = SHEET_H - FOOT_H - 10;
@@ -575,6 +462,7 @@ function repaginate(){
     kids.sort(function(a,b){ return a._ord - b._ord; });
     kids.forEach(function(k){ o.insertBefore(k, mc); });
   });
+  FLOW = FLOW.filter(b=>b);
   FLOW.forEach(b=>{ if(b.parentNode) b.parentNode.removeChild(b); });
   host.innerHTML='';
   let body=null;
@@ -585,7 +473,6 @@ function repaginate(){
     foot.innerHTML='<span>IE Temple · Biologia i Geologia 3r ESO</span><span class="foot-pg"></span>';
     sheet.appendChild(body); sheet.appendChild(foot); host.appendChild(sheet);
   }
-  FLOW = FLOW.filter(b=>b);
   function _flowKids(sec){ return Array.prototype.slice.call(sec.children).filter(function(c){ return !c.classList.contains('del-btn') && !c.classList.contains('move-ctrl'); }); }
   function _contentKids(sec){ return _flowKids(sec).filter(function(k){ return !k.classList.contains('section-header') && !k.classList.contains('divider'); }); }
   function trySplitSection(sec){
@@ -754,9 +641,9 @@ function makeEditable(){
   const sels=[
     '.oa-title','.stitle','.sdesc','.card-label','.word-bank-title','.chip',
     '.previ-box p','.connexio-text','.epist-text','.epist-title',
-    '.data-table th','.tasca-box p',
-    '.meta-oa-title','.meta-open-label','.pista',
-    '.milimetrat-title span',
+    '.data-table th','.fc-table th','.hint-cell','.tasca-box p',
+    '.meta-oa-title','.meta-open-label','.pista','.fc-calc-box p',
+    '.g1-title span','.g2-title span','.g2-item span','.milimetrat-title span',
     '.footer-l','.footer-r','.card p','.section p','.previ-box strong',
     '.card ol li','.draw-box p','.info-box p','.info-label','.chain-chip','.circ-row'
   ].join(',');
@@ -766,6 +653,7 @@ function makeEditable(){
     if(el.querySelector('.fill-cell,.wline,.input-span,.chk-sq,.yes-no,.yn-opt,.blank,.del-btn,.move-ctrl,img,table,svg')) return;
     el.setAttribute('contenteditable','true');
   });
+  /* els .blank també són editables (espais per completar) */
   document.querySelectorAll('.blank').forEach(b=>b.setAttribute('contenteditable','true'));
 }
 

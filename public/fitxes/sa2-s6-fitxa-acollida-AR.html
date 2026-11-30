@@ -2,7 +2,7 @@
 <html lang="ca"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sessió 6 · El sistema de control i l'equilibri intern · Acollida (àrab) — IE Temple</title>
+<title>SA2 · S6 · Qui dona les ordres? — Acollida (àrab) — IE Temple</title>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Fira+Sans+Extra+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400;1,700&amp;family=Crimson+Pro:ital,wght@0,400;0,600;1,400&amp;family=Inter:wght@500;600;700&amp;family=Noto+Naskh+Arabic:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root {
@@ -27,17 +27,18 @@
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; color:var(--ink); font-size:14.5px; line-height:1.5; }
 
+/* ── TOOLBAR ── */
 #toolbar { position:fixed; top:0; left:0; right:0; z-index:9000; background:#2d2347; display:flex; gap:6px; align-items:center; padding:6px 12px; box-shadow:0 2px 10px rgba(0,0,0,.25); }
 .tb-btn { font-family:'Inter',sans-serif; font-size:12px; font-weight:600; color:#fff; background:rgba(255,255,255,.12); border:none; cursor:pointer; padding:6px 11px; border-radius:7px; }
 .tb-btn:hover { background:rgba(255,255,255,.24); }
 .tb-btn.active { background:var(--purple); }
 .tb-title { font-family:'Inter',sans-serif; font-size:11px; color:#cfc6ec; margin-left:auto; letter-spacing:.04em; }
 
-.page-wrap { margin:43px auto 36px; }
+.page-wrap { margin:48px auto 40px; }
 #doc { display:none; }
 #sheets { display:flex; flex-direction:column; align-items:center; gap:26px; }
-.sheet { width:794px; min-height:1123px; background:var(--surface); position:relative; box-shadow:0 4px 24px rgba(60,40,110,.16); overflow:visible; padding-bottom:23px; }
-.sheet-body { padding:36px 18px 7px; position:relative; overflow:visible; }
+.sheet { width:794px; min-height:1123px; background:var(--surface); position:relative; box-shadow:0 4px 24px rgba(60,40,110,.16); overflow:visible; padding-bottom:26px; }
+.sheet-body { padding:40px 18px 8px; position:relative; overflow:visible; }
 .sheet-foot { position:absolute; left:0; right:0; bottom:0; height:26px; display:flex; justify-content:space-between; align-items:center; padding:0 22px; font-family:'Inter',sans-serif; font-size:8px; font-weight:600; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; border-top:.5px solid var(--rule); background:var(--surface); }
 .sheet-body > .header-band { margin:-40px -18px 0; }
 .sheet-body > .nivell-strip { margin:0 -18px; }
@@ -45,6 +46,7 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .sheet-body > .content { padding:0; }
 .spacer-fill { display:flex; align-items:center; justify-content:center; }
 
+/* ── CAPÇALERA ── */
 .header-band { background:linear-gradient(135deg,#3a2d6e 0%,#5a4aa0 100%); color:#fff; padding:15px 18px 14px; display:grid; grid-template-columns:54px 1fr auto; gap:0 16px; align-items:center; position:relative; overflow:hidden; }
 .header-emoji-box { width:50px; height:50px; background:rgba(255,255,255,.18); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; position:relative; z-index:2; }
 .header-center { min-width:0; position:relative; z-index:2; }
@@ -56,7 +58,8 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .logo-box img { height:84px; display:block; }
 .header-meta { font-family:'Inter',sans-serif; font-size:8px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; opacity:.82; text-align:right; line-height:1.4; }
 
-.nivell-strip { background:var(--purple-tint); border-bottom:2px solid var(--rule); padding:5px 18px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; position:relative; }
+/* ── STRIP NIVELL ── */
+.nivell-strip { background:var(--purple-tint); border-bottom:2px solid var(--rule); padding:6px 18px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; position:relative; }
 .badge { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--purple); padding:2px 9px; border-radius:9999px; position:relative; }
 .temps-badge { font-size:11px; font-weight:600; color:var(--purple-ink); background:#fff; border:1.5px solid var(--purple-light); padding:2px 8px; border-radius:9999px; position:relative; }
 .nom-field { font-size:13.5px; color:var(--muted); display:flex; align-items:center; gap:4px; position:relative; }
@@ -65,102 +68,142 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .input-span.data-span { min-width:70px; }
 .nivell-badge-small { display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; border-radius:50%; background:rgba(123,104,200,.12); border:1px solid var(--purple-light); font-size:9px; font-weight:900; color:var(--purple-ink); vertical-align:middle; margin-left:4px; flex-shrink:0; }
 
-.oa-box { background:linear-gradient(135deg,#f0edfb 0%,#e8e2f6 100%); border:1.5px solid var(--purple-light); border-radius:8px; padding:9px 14px 11px; margin:11px 18px 4px; position:relative; }
-.oa-title { font-family:'Fira Sans Extra Condensed',sans-serif; font-size:14.5px; font-weight:900; color:var(--purple-ink); letter-spacing:.03em; margin-bottom:5px; }
+/* ── OA BOX ── */
+.oa-box { background:linear-gradient(135deg,#f0edfb 0%,#e8e2f6 100%); border:1.5px solid var(--purple-light); border-radius:8px; padding:10px 14px 12px; margin:12px 18px 4px; position:relative; }
+.oa-title { font-family:'Fira Sans Extra Condensed',sans-serif; font-size:14.5px; font-weight:900; color:var(--purple-ink); letter-spacing:.03em; margin-bottom:6px; }
 .oa-list { margin:0; padding-left:18px; list-style:none; }
 .oa-list li { font-size:13.5px; line-height:1.5; color:var(--ink-2); margin-bottom:3px; padding-left:4px; }
-.oa-list li::before { content:"\2610 "; color:var(--purple); font-weight:700; margin-left:-18px; margin-right:4px; }
+.oa-list li::before { content:"□ "; color:var(--purple); font-weight:700; margin-left:-18px; margin-right:4px; }
 
-.content { padding:4px 18px 13px; }
-.section { margin-top:11px; position:relative; }
-.section-header { display:flex; align-items:center; gap:10px; margin-bottom:7px; }
+/* ── CONTINGUT ── */
+.content { padding:4px 18px 14px; }
+.section { margin-top:12px; position:relative; }
+.section-header { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
 .snum { width:26px; height:26px; border-radius:50%; font-size:14.5px; font-weight:900; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 .snum.n0 { background:var(--muted); } .snum.n1 { background:var(--orange); } .snum.n2 { background:var(--teal); }
 .snum.n3 { background:var(--art); } .snum.n4 { background:var(--purple-ink); }
 .stitle { font-size:16px; font-weight:900; text-transform:uppercase; letter-spacing:.01em; }
 .sdesc { font-size:11px; color:var(--muted); font-style:italic; font-family:'Crimson Pro',serif; }
-.divider { height:1.5px; background:linear-gradient(to right,var(--rule-dark),transparent); margin-bottom:9px; }
+.divider { height:1.5px; background:linear-gradient(to right,var(--rule-dark),transparent); margin-bottom:10px; }
 
-.previ-box { background:var(--purple-tint); border-left:4px solid var(--purple); border-radius:0 8px 8px 0; padding:8px 12px; }
+/* ── BLOCS ── */
+.previ-box { background:var(--purple-tint); border-left:4px solid var(--purple); border-radius:0 8px 8px 0; padding:9px 12px; }
 .previ-box p { font-size:14px; }
-.previ-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:stretch; margin-top:7px; }
-.draw-box { background:#fff; border:1.5px solid var(--purple-light); border-radius:8px; padding:8px 12px; display:flex; flex-direction:column; }
+.previ-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:stretch; margin-top:8px; }
+.draw-box { background:#fff; border:1.5px solid var(--purple-light); border-radius:8px; padding:9px 12px; display:flex; flex-direction:column; }
 .draw-box .card-label { color:var(--purple-ink); }
-.draw-area { flex:1 1 auto; min-height:240px; border:1.5px dashed var(--rule-dark); border-radius:8px; background:#fff; margin-top:5px; display:flex; align-items:flex-start; justify-content:flex-end; }
+.draw-area { flex:1 1 auto; min-height:240px; border:1.5px dashed var(--rule-dark); border-radius:8px; background:#fff; margin-top:6px; display:flex; align-items:flex-start; justify-content:flex-end; }
 .draw-area .draw-hint { font-size:9px; color:#c0b8d8; font-style:italic; padding:5px 8px; user-select:none; pointer-events:none; }
-.wline { display:block; width:100%; border-bottom:1.5px solid #C8C2DD; min-height:26px; margin-top:5px; background:#fff; outline:none; padding:3px 4px; }
+.wline { display:block; width:100%; border-bottom:1.5px solid #C8C2DD; min-height:26px; margin-top:6px; background:#fff; outline:none; padding:3px 4px; }
 .pista { font-size:11px; color:var(--muted); font-style:italic; margin:4px 0 2px; }
-.card { background:#fff; border:1.5px solid var(--rule); border-radius:8px; padding:9px 12px; margin-bottom:7px; }
+.card { background:#fff; border:1.5px solid var(--rule); border-radius:8px; padding:10px 12px; margin-bottom:8px; }
 .card.orange { border-color:var(--orange); background:var(--orange-tint); }
 .card.teal { border-color:var(--teal); background:var(--teal-tint); }
 .card.rose { border-color:var(--rose); background:var(--rose-tint); }
 .card.yellow { border-color:var(--yellow); background:var(--yellow-tint); }
 .card-label { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
 
-.connexio-box { display:flex; align-items:center; gap:10px; background:#f5f0ff; border:1.5px solid var(--purple-light); border-radius:8px; padding:7px 12px; margin:7px 0; }
+/* ── CONNEXIÓ ── */
+.connexio-box { display:flex; align-items:center; gap:10px; background:#f5f0ff; border:1.5px solid var(--purple-light); border-radius:8px; padding:8px 12px; margin:8px 0; }
 .connexio-icon { font-size:24px; flex-shrink:0; }
 .connexio-text { font-size:13.5px; line-height:1.5; }
 .connexio-text strong { color:var(--purple-ink); }
 
-.word-bank { background:var(--purple-tint); border-radius:8px; padding:6px 10px; margin-bottom:9px; }
+/* ── WORD BANK ── */
+.word-bank { background:var(--purple-tint); border-radius:8px; padding:7px 10px; margin-bottom:10px; }
 .word-bank-title { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--purple-ink); margin-bottom:4px; }
 .chips { display:flex; flex-wrap:wrap; gap:4px; }
 .chip { font-size:13.5px; font-weight:600; padding:2px 8px; border-radius:9999px; background:#fff; border:1.5px solid var(--purple-light); color:var(--purple-ink); }
 
+/* ── TAULES ── */
 .data-table { width:100%; border-collapse:collapse; font-size:13.5px; }
-.data-table th { background:var(--purple-ink); color:#fff; padding:4px 8px; text-align:left; font-size:11px; letter-spacing:.05em; text-transform:uppercase; }
+.data-table th { background:var(--purple-ink); color:#fff; padding:5px 8px; text-align:left; font-size:11px; letter-spacing:.05em; text-transform:uppercase; }
 .data-table th:first-child { border-radius:5px 0 0 0; }
 .data-table th:last-child { border-radius:0 5px 0 0; }
-.data-table td { padding:4px 8px; border-bottom:1px solid var(--rule); vertical-align:middle; }
+.data-table td { padding:5px 8px; border-bottom:1px solid var(--rule); vertical-align:middle; }
 .data-table tr:nth-child(even) td { background:var(--purple-tint); }
-.data-table.analitica tr.row-baixa td { background:var(--rose-tint); }
-.data-table.analitica tr.row-alta td { background:var(--green-tint); }
 .fill-cell { display:block; width:100%; min-height:22px; border-bottom:1.5px solid #C8C2DD; background:#fff; outline:none; padding:2px 3px; }
+.hint-cell { font-size:11px; color:var(--muted); }
 .yn-opt { font-size:13.5px; display:inline-flex; align-items:center; gap:3px; }
 .chk-sq { width:12px; height:12px; border:1.5px solid var(--rule-dark); border-radius:2px; flex-shrink:0; display:inline-block; print-color-adjust:exact; }
 
-.milimetrat-title { background:var(--purple-ink); color:#fff; font-size:11px; font-weight:700; padding:4px 10px; text-transform:uppercase; letter-spacing:.05em; display:flex; justify-content:space-between; align-items:center; }
-.g1-wrap { border:1.5px solid var(--rule); border-radius:8px; overflow:hidden; margin:7px 0; position:relative; }
-.img-marcador { min-height:180px; align-items:center; justify-content:center; background:repeating-linear-gradient(45deg,#faf8ff,#faf8ff 10px,#f0edfb 10px,#f0edfb 20px); border:2px dashed var(--purple-light); }
-.img-marcador-in { text-align:center; padding:13px 18px; }
+/* ── TAULA FC ── */
+.fc-table { width:100%; border-collapse:collapse; font-size:13.5px; }
+.fc-table th { background:var(--purple-ink); color:#fff; padding:5px 8px; text-align:center; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+.fc-table th:first-child { border-radius:6px 0 0 0; }
+.fc-table th:last-child { border-radius:0 6px 0 0; }
+.fc-table td { padding:4px 8px; text-align:center; border-bottom:1px solid var(--rule); }
+.fc-table td:first-child { text-align:left; font-weight:700; font-size:11px; color:var(--muted); }
+.fc-table tr.repos td { background:#f2f6fd; }
+.fc-table tr.exercici td { background:var(--rose-tint); }
+.fc-table tr.recuperacio td { background:var(--green-tint); }
 
+/* ── ZONES FC ── */
+.zones-bar { height:30px; border-radius:8px; overflow:hidden; display:flex; margin:4px 0 2px; border:1.5px solid var(--rule); }
+.zone-seg { display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#fff; text-transform:uppercase; letter-spacing:.04em; text-align:center; }
+.fc-calc-box { background:var(--purple-tint); border:1.5px solid var(--purple-light); border-radius:8px; padding:10px 14px; margin:10px 0 8px; position:relative; }
+.fc-formula { font-size:16px; font-weight:900; color:var(--purple-ink); text-align:center; padding:6px; background:#fff; border-radius:6px; margin:4px 0; }
+
+/* ── GRÀFIQUES ── */
+.milimetrat-wrap { border:2px solid var(--rule-dark); border-radius:8px; overflow:hidden; margin:8px 0; position:relative; }
+.milimetrat-title { background:var(--purple-ink); color:#fff; font-size:11px; font-weight:700; padding:4px 10px; text-transform:uppercase; letter-spacing:.05em; display:flex; justify-content:space-between; align-items:center; }
+.milimetrat { background-image:linear-gradient(rgba(100,120,200,.08) 1px, transparent 1px),linear-gradient(90deg, rgba(100,120,200,.08) 1px, transparent 1px),linear-gradient(rgba(100,120,200,.25) 1px, transparent 1px),linear-gradient(90deg, rgba(100,120,200,.25) 1px, transparent 1px); background-size:5px 5px,5px 5px,25px 25px,25px 25px; background-position:-1px -1px,-1px -1px,-1px -1px,-1px -1px; }
+.milimetrat-axis-y { position:absolute; left:0; top:24px; bottom:20px; width:40px; background:rgba(255,255,255,.88); border-right:1.5px solid #aaa; display:flex; flex-direction:column; justify-content:space-between; padding:4px 4px; font-size:8px; color:var(--muted); text-align:right; }
+.milimetrat-axis-x { position:absolute; bottom:0; height:20px; background:rgba(255,255,255,.88); border-top:1.5px solid #aaa; display:flex; justify-content:space-around; align-items:center; font-size:8px; color:var(--muted); right:0; }
+.g1-wrap { border:1.5px solid var(--rule); border-radius:8px; overflow:hidden; margin:8px 0; position:relative; }
+.g1-title { background:var(--art); color:#fff; font-size:11px; font-weight:700; padding:5px 10px; display:flex; justify-content:space-between; align-items:center; }
+.g2-wrap { border:1.5px solid var(--rule); border-radius:8px; overflow:hidden; margin:8px 0; position:relative; }
+.g2-title { background:var(--purple-ink); color:#fff; font-size:11px; font-weight:700; padding:5px 10px; display:flex; justify-content:space-between; align-items:center; }
+.g2-llegenda { display:flex; gap:16px; padding:5px 10px; background:#fafafa; border-bottom:1px solid var(--rule); font-size:11px; flex-wrap:wrap; }
+.g2-item { display:flex; align-items:center; gap:5px; }
+.g2-dot { width:16px; height:4px; border-radius:2px; flex-shrink:0; }
+
+/* ── BLANKS ── */
 .blank { display:inline-block; border:1px solid var(--rule); border-bottom:1.5px solid #C8C2DD; border-radius:3px 3px 0 0; vertical-align:bottom; margin:0 3px; height:auto; min-height:1.45em; line-height:1.5; padding:0 5px; background:#fff; outline:none; }
 .blank-s { min-width:60px; } .blank-m { min-width:100px; } .blank-l { min-width:140px; } .blank-xl { min-width:200px; }
 .frase-completar { font-size:13.5px; line-height:2.3; margin-bottom:4px; }
 
-.info-box { background:#fff; border:1.5px solid var(--purple-light); border-left:5px solid var(--purple); border-radius:8px; padding:7px 12px; margin:7px 0; position:relative; }
+/* ── CÀPSULES PER LLEGIR ── */
+.info-box { background:#fff; border:1.5px solid var(--purple-light); border-left:5px solid var(--purple); border-radius:8px; padding:8px 12px; margin:8px 0; position:relative; }
 .info-label { font-size:11px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:var(--purple-ink); margin-bottom:3px; }
 .info-box p { font-size:13.5px; line-height:1.5; margin-bottom:3px; }
-.chain { display:flex; flex-wrap:wrap; gap:4px; align-items:center; margin:5px 0 3px; }
+.chain { display:flex; flex-wrap:wrap; gap:4px; align-items:center; margin:6px 0 3px; }
 .chain-chip { font-size:13.5px; font-weight:600; background:var(--purple-tint); border:1.5px solid var(--purple-light); color:var(--purple-ink); border-radius:9999px; padding:2px 9px; }
 .chain-arrow { color:var(--purple); font-weight:900; font-size:14.5px; }
 
+/* ── ENCERCLA L'OPCIÓ (guiatge nivell C) ── */
 .circ-row { font-size:13.5px; line-height:2.1; margin-bottom:3px; }
 .circ-opt { display:inline-block; border:1.5px dashed var(--rule-dark); border-radius:9999px; padding:0 9px; margin:0 2px; font-weight:600; color:var(--ink-2); background:#fff; }
 
-.epist-box { display:flex; gap:10px; background:var(--yellow-tint); border:1.5px solid var(--yellow); border-radius:8px; padding:7px 12px; margin:7px 0; position:relative; }
+/* ── EPIST ── */
+.epist-box { display:flex; gap:10px; background:var(--yellow-tint); border:1.5px solid var(--yellow); border-radius:8px; padding:8px 12px; margin:8px 0; position:relative; }
 .epist-title { font-size:11px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:var(--yellow); margin-bottom:2px; }
 .epist-text { font-size:13.5px; font-family:'Crimson Pro',serif; line-height:1.5; color:var(--ink-2); }
 
-.meta-oa-box { background:var(--purple-tint); border:1px solid var(--purple-light); border-radius:8px; padding:9px 14px 11px; margin-top:11px; position:relative; }
-.meta-oa-title { font-family:'Fira Sans Extra Condensed',sans-serif; font-size:14px; font-weight:900; color:var(--purple-ink); margin-bottom:7px; }
-.meta-oa-item { display:flex; align-items:flex-start; gap:8px; margin-bottom:4px; }
+/* ── METACOGNICIÓ OA-BASED ── */
+.meta-oa-box { background:var(--purple-tint); border:1px solid var(--purple-light); border-radius:8px; padding:10px 14px 12px; margin-top:12px; position:relative; }
+.meta-oa-title { font-family:'Fira Sans Extra Condensed',sans-serif; font-size:14px; font-weight:900; color:var(--purple-ink); margin-bottom:8px; }
+.meta-oa-item { display:flex; align-items:flex-start; gap:8px; margin-bottom:5px; }
 .meta-oa-check { width:14px; height:14px; flex-shrink:0; border:1.5px solid var(--purple); border-radius:3px; margin-top:1px; print-color-adjust:exact; }
 .meta-oa-text { font-size:13.5px; color:var(--ink-2); line-height:1.5; }
-.meta-open { margin-top:7px; padding-top:7px; border-top:1px solid var(--rule-dark); }
+.meta-open { margin-top:8px; padding-top:8px; border-top:1px solid var(--rule-dark); }
 .meta-open-label { font-size:11px; font-weight:700; color:var(--muted); margin-bottom:3px; }
 
-.tasca-box { background:var(--purple-tint); border:1.5px solid var(--purple-ink); border-radius:8px; padding:9px 12px; margin-top:9px; position:relative; }
+/* ── TASCA CASA ── */
+.tasca-box { background:var(--purple-tint); border:1.5px solid var(--purple-ink); border-radius:8px; padding:10px 12px; margin-top:10px; position:relative; }
 
-.footer { margin-top:13px; display:flex; justify-content:space-between; align-items:center; border-top:1.5px solid var(--rule); padding-top:6px; }
+/* ── FOOTER ── */
+.footer { margin-top:14px; display:flex; justify-content:space-between; align-items:center; border-top:1.5px solid var(--rule); padding-top:7px; }
 .footer-l { font-size:9px; color:var(--muted); letter-spacing:.07em; text-transform:uppercase; }
 .footer-r { font-size:9px; color:var(--purple-ink); font-weight:700; }
 
+/* ── ELIMINABLES ── */
 .deletable { position:relative; }
 .del-btn { display:none; position:absolute; top:-8px; right:-8px; width:18px; height:18px; background:var(--rose); color:#fff; border-radius:50%; font-size:11px; line-height:18px; text-align:center; cursor:pointer; z-index:50; box-shadow:0 1px 4px rgba(0,0,0,.3); }
 .deletable:hover > .del-btn { display:flex; align-items:center; justify-content:center; }
 .deletable:has(.deletable:hover) > .del-btn { display:none; }
 
+/* ── RECOL·LOCAR ── */
 .move-ctrl { display:none; position:absolute; top:-9px; right:14px; z-index:51; gap:2px; }
 .deletable:hover > .move-ctrl { display:flex; }
 .deletable:has(.deletable:hover) > .move-ctrl { display:none; }
@@ -169,14 +212,16 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .mv.mv-space { background:var(--green); }
 .mv.mv-space:hover { background:#357a44; }
 
+/* ── LÍNIES D'ESCRIPTURA ── */
 .wline { position:relative; }
 .wline-del { display:none; position:absolute; top:50%; right:-7px; transform:translateY(-50%); width:16px; height:16px; background:var(--rose); color:#fff; border-radius:50%; font-size:10px; line-height:16px; text-align:center; cursor:pointer; z-index:40; box-shadow:0 1px 3px rgba(0,0,0,.3); user-select:none; }
 .wline:hover > .wline-del { display:block; }
 
+/* ── SPACER ── */
 .spacer-block { position:relative; height:48px; margin:4px 0; border-radius:6px; border:1.5px dashed var(--purple-light); background:repeating-linear-gradient(45deg,transparent,transparent 6px,rgba(123,104,200,.05) 6px,rgba(123,104,200,.05) 12px); display:flex; align-items:center; justify-content:center; }
 .spacer-label { font-size:9px; color:var(--purple-light); letter-spacing:.12em; text-transform:uppercase; user-select:none; pointer-events:none; }
 
-.mt8 { margin-top:7px; } .bold { font-weight:700; } .small { font-size:11px; color:var(--muted); }
+.mt8 { margin-top:8px; } .bold { font-weight:700; } .small { font-size:11px; color:var(--muted); }
 
 @media print {
   @page { size:A4; margin:0; }
@@ -206,296 +251,55 @@ body { font-family:'Fira Sans Extra Condensed',sans-serif; background:#e9e6f2; c
 .sheet-body p,#doc p,.sheet-body li,#doc li,.sheet-body td,#doc td,.sheet-body dd,#doc dd,.sheet-body .wline,#doc .wline,.sheet-body .tria,#doc .tria,.sheet-body .frase-completar,#doc .frase-completar{text-align:left;hyphens:none;-webkit-hyphens:none}
 .sheet-body .stitle,#doc .stitle,.sheet-body .snum,#doc .snum,.sheet-body .clau,#doc .clau,.sheet-body .passos-cap,#doc .passos-cap,.sheet-body .oa-title,#doc .oa-title,.sheet-body .info-head,#doc .info-head,.sheet-body .header-band,#doc .header-band,.sheet-body .nivell-strip,#doc .nivell-strip{font-family:'Fira Sans Extra Condensed',sans-serif}
 
-/* ── Components C de S2 ── */
-/* pistes i exemples: requadre visible, contrast alt */
-.pista,.start-hint{display:block;font-size:14px;font-style:normal;color:#4a4a5a;background:#fff8e0;border-left:4px solid #c8960a;border-radius:0 6px 6px 0;padding:4px 9px;margin:6px 0 3px}
-.hint-cell{font-size:14px;color:#4a4a5a}
-.small{font-size:13px;color:#4a4a5a}
-.exemple-box p{font-size:14.5px}
-
-/* frases curtes */
-.frase{font-size:16px;line-height:1.45;font-weight:600;color:var(--ink);margin:2px 0 6px}
-.frase .ico{font-size:22px;margin-right:6px;vertical-align:-2px}
-.frase-box{background:#fff;border:1.5px solid var(--purple-light);border-radius:10px;padding:8px 12px;margin-bottom:8px}
-
-/* paraula nova */
-.mot-nou{display:flex;gap:10px;align-items:center;background:#fffbea;border:2px solid #e0b93a;border-radius:10px;padding:8px 12px;margin-bottom:8px}
-.mot-nou svg{flex-shrink:0}
-.mot-nou .mn-lab{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#7a5a00;margin-bottom:2px}
-.mot-nou .mn-txt{font-size:15px;line-height:1.4;color:var(--ink)}
-.mots-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mots-2 .mot-nou{margin-bottom:8px}
-.kw{font-weight:900;padding:0 5px;border-radius:5px}
-.kw-cap{background:#fce8ed;color:#a01e44;border:1px solid #d44a6c}
-.kw-acid{background:#fdf0c8;color:#6b4e00;border:1px solid #c8960a}
-.kw-vel{background:#dff1ec;color:#17604f;border:1px solid #3a9e8c}
-.kw-mit{background:#fde9d9;color:#8a3a0a;border:1px solid #e8834a}
-
-/* opcions per encerclar */
-.opts{display:flex;flex-wrap:wrap;gap:6px}
-.opt{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;padding:5px 11px;border-radius:9999px;background:#fff;border:2px solid var(--rule-dark);color:var(--ink);cursor:pointer;user-select:none;line-height:1.25}
-.opt:hover{border-color:var(--purple)}
-.opt.sel{border-color:#2f7a42;background:#e3f3e6;box-shadow:0 0 0 3px #a9d9b4}
-img.ico{width:1.4em;height:1.4em;object-fit:cover;border-radius:50%;border:1.5px solid var(--rule-dark);vertical-align:middle;background:#fff}
-.opt-card .e img.ico{width:52px;height:52px}.sim-row .fase .e img.ico{width:46px;height:46px;margin:0 auto}
-.org-step .ic img.ico{width:50px;height:50px}svg.drop{vertical-align:middle}
-.opt .e{font-size:20px}
-.opt.ex::after{content:"✓ exemple";font-size:13px;font-weight:700;color:#2f7a42;margin-left:2px}
-.opt-card{flex-direction:column;border-radius:12px;padding:8px 6px;width:100px;text-align:center;justify-content:center}
-.opt-card .e{font-size:34px}
-
-/* sec 1: idees prèvies */
-.prev-grid{display:flex;gap:8px;flex-wrap:wrap}
-
-/* sec 2: recorregut */
-.org-layout{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:start}
-.org-steps{display:flex;flex-direction:column;gap:7px}
-.org-step{display:grid;grid-template-columns:30px 34px 1fr 130px;gap:8px;align-items:center;background:var(--purple-tint);border:1.5px solid var(--rule);border-radius:10px;padding:6px 8px}
-.org-step .n{width:28px;height:28px;border-radius:50%;background:var(--purple-ink);color:#fff;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}
-.org-step .ic{font-size:26px;text-align:center}
-.org-step .ht{font-size:14.5px;line-height:1.3;color:var(--ink-2)}
-.org-step .fill-cell{min-height:30px;font-size:16px;font-weight:700;text-align:center}
-.org-step.ex{background:var(--green-tint);border-color:var(--green)}
-.org-step.ex .fill-cell{color:#2f7a42}
-.org-arrow{text-align:center;font-size:18px;line-height:1;color:var(--purple);margin:-3px 0}
-
-
-/* ══════════════════════════════════════════════════════════════
-   ACOLLIDA · URDÚ / ÀRAB (comú SA2) — 25/10/2026. Català com a llengua de referència,
-   urdú (RTL, Nastaliq) com a bastida sota cada explicació i consigna.
-   ══════════════════════════════════════════════════════════════ */
-.ur { font-family:'Noto Naskh Arabic',serif; direction:rtl; text-align:right; unicode-bidi:isolate;
-  font-size:12.5px; line-height:2.05; color:#21574d; background:#eef7f4; border-right:3px solid var(--teal);
-  border-radius:6px 0 0 6px; padding:0 10px 2px; margin:3px 0 6px; }
-#doc .ur, .sheet-body .ur { font-family:'Noto Naskh Arabic',serif; text-align:right; word-spacing:normal; letter-spacing:0; }
-.ur-in, .th-ur, [lang="ar"] { font-family:'Noto Naskh Arabic',serif !important; letter-spacing:0 !important; word-spacing:normal !important; }
-.ur-in { unicode-bidi:isolate; font-size:.82em; font-weight:400; color:#21574d; text-transform:none; letter-spacing:0; margin-left:4px; line-height:1; }
-.th-ur { display:block; font-size:10px; font-weight:400; text-transform:none; letter-spacing:0; line-height:1.9; opacity:.92; }
-.header-ur { font-family:'Noto Naskh Arabic',serif; direction:rtl; text-align:left; font-size:12.5px; line-height:1.9; opacity:.92; margin-top:3px; }
-
-.guia-box { border:2px solid var(--teal); border-radius:10px; padding:8px 12px 6px; margin:10px 0 4px; background:#fff; }
-.guia-title { font-size:15px; font-weight:900; color:var(--teal); }
+/* ── ACOLLIDA ÀRAB · muntada per _acollida_v2/munta_acollida_v2.py ── */
+.ur { font-family:'Noto Naskh Arabic',serif; direction:rtl; text-align:right; unicode-bidi:isolate; font-size:13.5px; line-height:1.65;
+  color:#21574d; background:#eef7f4; border-right:3px solid var(--teal,#2a8a78); border-radius:6px 0 0 6px; padding:0 10px 2px; margin:3px 0 6px; }
+.ur-in, .th-ur, .glos-ur, [lang="ar"] { font-family:'Noto Naskh Arabic',serif !important; letter-spacing:0 !important; word-spacing:normal !important; text-transform:none !important; }
+.ur-in { unicode-bidi:isolate; font-size:.85em; font-weight:400; color:#21574d; margin-left:4px; }
+.th-ur { display:block; direction:rtl; unicode-bidi:isolate; font-size:10.5px; font-weight:400; line-height:1.65; color:#21574d; opacity:.95; }
+th .th-ur { color:inherit; }
+.oa-list li .ur { margin:1px 0 4px; font-size:11.5px; }
+.guia-box, .glos-box { border:2px solid var(--teal,#2a8a78); border-radius:10px; padding:8px 12px 6px; margin:10px 0 6px; background:#fff; }
+.guia-title { font-size:15px; font-weight:900; color:var(--teal,#2a8a78); margin-bottom:3px; }
 .guia-box > .ur { display:inline-block; margin:0 0 4px; }
 .guia-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px 16px; }
 .guia-pas { display:flex; gap:8px; align-items:flex-start; }
-.guia-pas p { font-size:13.5px; line-height:1.4; }
-.guia-pas .ur { margin:2px 0 3px; }
-.guia-n { width:22px; height:22px; flex-shrink:0; border-radius:50%; background:var(--teal); color:#fff; font-weight:900; font-size:13px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
-.oa-list li .ur { margin:1px 0 4px; font-size:12px; }
-
+.guia-pas p { font-size:13px; line-height:1.4; margin:0; }
+.guia-n { width:22px; height:22px; flex-shrink:0; border-radius:50%; background:var(--teal,#2a8a78); color:#fff; font-weight:900; font-size:13px; display:flex; align-items:center; justify-content:center; }
 .glos { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
-.glos-item { border:1.5px solid var(--rule-dark); border-radius:8px; background:#fff; padding:5px 5px 4px; text-align:center; }
-.glos-img { height:84px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:6px; }
-.glos-img img { max-height:84px; max-width:100%; object-fit:contain; }
-.sprite { width:58px; height:84px; background-image:url('s1_5nutrients_nivell_c.png'); background-size:auto 100%; background-repeat:no-repeat; }
-.glos-ca { font-size:14.5px; font-weight:900; color:var(--purple-ink); line-height:1.15; margin-top:3px; }
-.glos-ur { font-family:'Noto Naskh Arabic',serif; font-size:13px; color:#21574d; line-height:1.9; }
-.glos-def { font-size:11px; color:var(--muted); line-height:1.25; }
-
-.llegir { background:#fbfaff; border:1.5px solid var(--purple-light); border-left:5px solid var(--purple); border-radius:8px; padding:7px 12px 4px; margin:6px 0 8px; }
-.llegir-lab, .fer-lab { font-size:12px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:var(--purple-ink); margin-bottom:3px; }
-.llegir p { font-size:14px; line-height:1.55; }
-.fer { background:var(--orange-tint); border:1.5px solid var(--orange); border-radius:8px; padding:7px 12px 4px; margin:6px 0 8px; }
-.fer-lab { color:#b85a22; }
-.fer p { font-size:14px; line-height:1.5; }
-.fer-list { padding-left:20px; font-size:14px; line-height:1.45; }
-.fer-list li { margin-bottom:2px; }
-.fer-list .ur { margin:1px 0 4px; }
-
-.proves { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.prova p { font-size:13.5px; }
-.paper-row { display:flex; gap:22px; justify-content:center; align-items:flex-end; margin:5px 0 2px; }
-.paper { width:84px; text-align:center; }
-.paper::before { content:""; display:block; width:70px; height:86px; margin:0 auto; background:#f3ead4; border:1.5px solid #c9b98f; border-radius:3px; }
-.paper .taca { width:38px; height:30px; border-radius:50%; margin:-58px auto 28px; background:radial-gradient(ellipse at center, rgba(255,255,255,.95) 0%, rgba(255,255,255,.7) 55%, rgba(255,255,255,0) 72%); position:relative; }
-.paper .tcap { font-size:11px; font-weight:700; margin-top:4px; line-height:1.4; }
-.paper.mini, .tube.mini { width:auto; }
-.paper.mini::before { width:52px; height:62px; }
-.paper.mini .taca { width:30px; height:24px; margin:-44px auto 20px; }
-.tube.mini .glass { width:30px; height:64px; border-radius:0 0 15px 15px; }
-
-.pred-row { display:flex; align-items:center; gap:5px; flex-wrap:wrap; font-size:14px; margin:6px 0; }
-.pred-row strong { min-width:84px; }
-.connexio-img { height:92px; width:auto; flex-shrink:0; border-radius:6px; }
-.lab-table td.food, .data-table td.food { font-weight:700; white-space:nowrap; }
-.data-table td.exemple { font-size:12px; color:var(--muted); font-style:italic; }
-.data-table th { vertical-align:top; }
-.lab-table .fill-cell { min-height:30px; }
-
-.raona-box { border:2px solid var(--purple-light); border-radius:12px; padding:0; margin:9px 0; overflow:hidden; background:#fff; }
-.raona-cap { background:var(--purple-ink); color:#fff; font-size:12px; font-weight:900; letter-spacing:.05em; text-transform:uppercase; padding:5px 12px; }
-.raona-cap .ur-in { color:#e6e0ff; }
-.raona-pas { padding:5px 12px; border-bottom:1px dashed var(--rule); }
-.raona-pas:last-child { border-bottom:none; }
-.raona-pas-lab { font-size:11px; font-weight:900; color:var(--purple-ink); letter-spacing:.06em; text-transform:uppercase; }
-.raona-pas-lab [lang="ar"] { font-size:11px; text-transform:none; font-weight:400; }
-.raona-pas .frase-completar { margin:0; }
-
-.chain-ur { justify-content:flex-start; }
-.chain-ur .chain-chip { font-family:'Noto Naskh Arabic',serif; font-size:11.5px; font-weight:400; line-height:1.9; background:#eef7f4; border-color:#a9d6cc; color:#21574d; }
-.nut-caps { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; font-size:11.5px; line-height:1.3; margin-top:3px; }
-.nut-caps [lang="ar"] { font-size:10.5px; color:#21574d; line-height:1.9; }
-.dfig img { max-height:150px; }
-.banc { display:flex; flex-wrap:wrap; gap:5px; align-items:center; font-size:13px; margin:4px 0 2px; }
-.banc-lab { font-weight:900; color:var(--purple-ink); font-size:12px; }
-
-.etiq-grid { display:grid; grid-template-columns:260px 1fr; gap:14px; align-items:start; margin:4px 0 6px; }
-.etiq-grid .nutri-label { margin:0; }
-.ingr { border:2px solid #333; border-radius:4px; background:#fff; }
-.ingr-h { background:#333; color:#fff; font-weight:700; text-align:center; padding:3px; letter-spacing:.04em; font-size:13px; }
-.ingr p { font-size:13.5px; line-height:1.7; padding:5px 9px; }
-.etiq-table { width:auto; min-width:60%; margin:2px 0 4px; }
-.etiq-table td { padding:3px 10px; }
-
-.idea-clau { background:linear-gradient(135deg,#3a2d6e 0%,#5a4aa0 100%); color:#fff; border-radius:10px; padding:8px 14px 5px; margin:10px 0 6px; }
-.idea-lab { font-size:12px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:#ffe7a8; }
-.idea-clau p { font-size:14.5px; line-height:1.5; }
-.idea-clau .ur { background:rgba(255,255,255,.12); color:#fff; border-right-color:#ffe7a8; }
-.tasca-box .ur { margin-top:3px; }
-.tasca-box .fill-cell { min-height:74px; }
-.draw-box .draw-area { min-height:300px; }
-.wline { min-height:30px; }
-.card .ur { margin:3px 0 4px; }
-.producte { display:flex; align-items:center; gap:12px; border:2px solid #b07a3a; background:#fdf3e6; border-radius:10px; padding:7px 12px; margin:0 0 8px; }
-.galetes { position:relative; width:78px; height:58px; flex-shrink:0; }
-.galeta { position:absolute; left:0; top:4px; width:50px; height:50px; border-radius:50%; border:2px solid #a8702f;
-  background:radial-gradient(circle at 30% 32%, #4a2814 0 4px, transparent 5px), radial-gradient(circle at 66% 38%, #4a2814 0 4px, transparent 5px),
-  radial-gradient(circle at 44% 70%, #4a2814 0 4px, transparent 5px), radial-gradient(circle at 74% 70%, #4a2814 0 3px, transparent 4px), #dba664; }
-.galeta.g2 { left:26px; top:0; }
-.producte-nom { font-size:16px; font-weight:900; color:#7a4a1c; line-height:1.15; }
-.producte-ur { font-size:13px; color:#21574d; line-height:1.9; }
-.producte-def { font-size:12px; color:var(--muted); }
-@media print { .producte, .galeta { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
-@media print { .idea-clau { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
-
-/* Full de teoria per estudiar a casa (sempre comença en pàgina nova) */
-.teo-com { background:var(--teal-tint); border:1.5px solid var(--teal); border-radius:8px; padding:6px 12px 3px; margin:4px 0 8px; }
-.teo-com p { font-size:13.5px; line-height:1.45; }
-.teo-card { border:2px solid var(--rule-dark); border-top-width:6px; border-radius:10px; background:#fff; padding:5px 12px 3px; margin:0 0 7px; }
-.teo-card p { font-size:13.5px; line-height:1.45; }
-.teo-h { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:16px; font-weight:900; color:var(--ink); margin-bottom:3px; }
-.teo-n { width:24px; height:24px; border-radius:50%; background:var(--purple-ink); color:#fff; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-.teo-ur-t { font-family:'Noto Naskh Arabic',serif; font-size:13px; color:#21574d; line-height:1.8; text-align:right; margin-top:-4px; }
-.c-eq { border-color:#8f7fd6; } .c-hid { border-color:#d9b64a; } .c-gre { border-color:#6aa9d6; } .c-pro { border-color:#7fbf6a; }
-.c-mic { border-color:#3a9e8c; } .c-fer { border-color:#d44a6c; } .c-iod { border-color:#c8960a; }
-.eq { display:flex; align-items:center; justify-content:center; gap:7px; margin:4px 0 6px; }
-.eq-box { text-align:center; }
-.eq-chip { display:inline-block; border-radius:8px; padding:4px 10px; font-weight:900; font-size:14.5px; margin:2px 0; }
-.eq-chip.glu { background:var(--yellow-tint); border:2px solid #d9b64a; color:#7a5a00; }
-.eq-chip.oxi { background:#e6f1fa; border:2px solid #6aa9d6; color:#1d5a85; }
-.eq-chip.atp { background:#eaf4ec; border:2px solid var(--green); color:#2c6b39; display:block; }
-.eq-chip.res { background:#f3f1f6; border:2px dashed #b9b3c4; color:var(--muted); font-size:12.5px; display:block; }
-.eq-src { font-size:11px; color:var(--muted); line-height:1.25; }
-.eq-ur { font-family:'Noto Naskh Arabic',serif; font-size:11px; color:#21574d; line-height:1.8; }
-.eq-op { font-size:24px; font-weight:900; color:var(--purple-ink); }
-.eq-mito img { height:70px; display:block; margin:0 auto; }
-.teo-fig { text-align:center; margin:0 0 6px; }
-.teo-fig img { max-width:100%; max-height:150px; border-radius:8px; border:1px solid var(--rule); }
-.teo-grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 9px; }
-.teo-grid3 .teo-card { margin:0; }
-.teo-grid3 .teo-card p { font-size:13px; }
-.mic-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-.mic-grid p { font-size:13px; }
-.rbc { display:inline-block; width:12px; height:12px; border-radius:50%; background:radial-gradient(circle,#b8203f 0 30%,#d94a64 31%); vertical-align:-1px; margin-right:2px; }
-.c-iod .tube .glass { height:84px; }
-.c-iod .tcap { font-size:11px; }
-.iod-grid { display:grid; grid-template-columns:200px 1fr; gap:12px; align-items:center; }
-.repas { border:2px dashed var(--purple-light); border-radius:10px; padding:7px 12px 5px; margin:4px 0 6px; background:#fbfaff; display:grid; grid-template-columns:1fr 1fr; column-gap:16px; }
-.repas > .repas-h, .repas > .pista { grid-column:1 / -1; }
-.repas-h { font-size:15px; font-weight:900; color:var(--purple-ink); }
-.repas-item { display:flex; gap:9px; align-items:flex-start; font-size:13.5px; line-height:1.3; padding:2px 0; border-bottom:1px dotted var(--rule); }
-.repas-item:nth-last-child(-n+2) { border-bottom:none; }
-.repas-item .meta-oa-check { flex-shrink:0; margin-top:2px; }
-.repas-ur { font-family:'Noto Naskh Arabic',serif; font-size:12px; color:#21574d; line-height:1.85; text-align:right; }
-@media print { .teo-card, .eq-chip, .rbc, .teo-n { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
-
-/* ── Genèric acollida (S3/S4/S5) ── */
-.header-ur { text-align:left; }
-.ht-ur, .cap-ur, .opt-ur { display:block; font-family:'Noto Naskh Arabic',serif; direction:rtl; unicode-bidi:isolate;
-  color:#21574d; font-weight:400; text-transform:none; letter-spacing:0; }
-.ht-ur { font-size:11px; line-height:1.9; text-align:right; }
-td .ht-ur { text-align:left; }
-.blank { display:inline-block; border:1px solid var(--rule); border-bottom:1.5px solid #C8C2DD; border-radius:3px 3px 0 0; vertical-align:bottom; margin:0 3px; min-height:1.45em; line-height:1.5; padding:0 5px; background:#fff; outline:none; }
-.blank-s { min-width:60px; } .blank-m { min-width:110px; } .blank-l { min-width:140px; } .blank-xl { min-width:260px; }
-.frase-completar { font-size:13.5px; line-height:2.3; margin-bottom:4px; }
-.circ-row { font-size:14px; line-height:2; }
-.compte { background:#fff8e0; border:1.5px solid #c8960a; border-radius:8px; padding:6px 12px 4px; margin:6px 0 8px; }
-.compte p { font-size:14px; line-height:1.45; }
-.fig-wrap { position:relative; display:block; min-width:0; }
-.fig-wrap img { width:100%; display:block; border:1px solid var(--rule); border-radius:6px; }
-.cad-marc .chain-chip { background:#fff; }
-.card .ur, .previ-box .ur { margin:3px 0 4px; }
-.chip .ur-in { font-size:.92em; line-height:1.5; }
-.card-label .ur-in, .llegir-lab .ur-in, .stitle .ur-in, .meta-open-label .ur-in, .epist-title .ur-in { display:inline-block; }
-@media print { .blank { background:transparent; } }
-/* ── S6 ── */
-.glos-emo { height:50px; display:flex; align-items:center; justify-content:center; font-size:38px; line-height:1;
-  font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif; }
-.card .glos { margin-top:4px; }
-.card .pista { line-height:1.85; }
-.copia-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px 18px; margin-top:4px; }
-.copia { display:flex; align-items:center; gap:10px; }
-.copia-ur { font-family:'Noto Naskh Arabic',serif; font-size:15px; line-height:1.9; color:#21574d; min-width:70px; text-align:right; unicode-bidi:isolate; }
-.copia .blank { flex:1; min-height:1.8em; }
-.apar { display:grid; grid-template-columns:230px 1fr; gap:6px 18px; align-items:start; margin:4px 0 6px; }
-.apar-w { font-size:14.5px; font-weight:700; line-height:2.5; }
-.apar-w .blank { min-width:38px; margin-left:0; }
-.apar-d { font-size:13.5px; line-height:1.3; padding:2px 0 3px; border-bottom:1px dotted var(--rule-dark); }
-.apar-d:last-child { border-bottom:none; }
-.previ-acoll .draw-area { min-height:210px; }
-.reaccio .fill-cell { min-height:24px; }
-.hor-t .fill-cell { min-height:42px; }
-.hor-t tr.ex td { background:var(--green-tint) !important; }
-.vies-t .fill-cell { min-height:30px; }
-.ronyo-acoll { display:grid; grid-template-columns:235px 1fr; gap:14px; align-items:start; margin:4px 0 8px; }
-.lleg { font-size:14px; line-height:1.35; padding:3px 0; border-bottom:1px dotted var(--rule-dark); }
-.lleg .ht-ur { text-align:right; }
-.ronyo-acoll .pista { margin-top:7px; }
-.meta-oa-box > .ur { margin:0 0 4px 22px; }
-.tasca-box .fill-cell { min-height:26px !important; height:auto !important; }
-.tasca-box .data-table td { padding:3px 6px; }
-/* compactació: la Nastaliq ocupa molt; sense retallar-la */
-.ur { line-height:1.82 !important; }
-.card .ur, .previ-box .ur { margin:1px 0 2px; }
-.card { padding-top:7px; padding-bottom:6px; }
-.mt8 { margin-top:5px !important; }
-.glos-emo { height:36px; font-size:28px; }
-.previ-acoll .draw-area { min-height:130px; }
-.reaccio .fill-cell { min-height:20px; }
-.hor-t .fill-cell { min-height:30px; }
-.vies-t .fill-cell { min-height:24px; }
-.epist-box .wline { min-height:64px !important; height:auto !important; }
-.g1-wrap img { max-height:300px; width:auto; margin:0 auto; display:block; }
-
-.ur { font-size:13px; line-height:1.6; padding:2px 10px 3px; }
-.ur-in { font-size:.85em; }
-.glos-ur { font-size:14px; line-height:1.5; }
-.copia-ur { font-size:15px; line-height:1.6; }
-.th-ur, .ht-ur, .cap-ur, .opt-ur { font-size:11.5px; line-height:1.5; }
+.glos-item { border:1.5px solid var(--rule-dark,#ccc); border-radius:8px; padding:5px 5px 4px; text-align:center; break-inside:avoid; }
+.glos-img { height:76px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.glos-img img, .glos-img svg { max-height:74px; max-width:100%; object-fit:contain; }
+.glos-ca { font-size:14.5px; font-weight:900; color:var(--purple-ink,#3a2f6b); line-height:1.15; margin-top:3px; }
+.glos-def { font-size:11px; color:var(--muted,#777); line-height:1.25; }
+.glos-ur { font-size:13px; color:#21574d; line-height:1.65; direction:rtl; }
+.altres { font-size:12.5px; line-height:1.9; margin:6px 0 0; }
+@media print { .ur { background:#f3faf8; } }
 </style>
 </head>
 <body>
 
 <div id="toolbar">
-  <button class="tb-btn" id="btn-undo" onclick="undoDelete()" title="Desfés l'última eliminació (Ctrl+Z)">&#8617; Desfés</button>
-  <button class="tb-btn" onclick="document.execCommand('bold')" title="Negreta">&#119809; Negreta</button>
+  <button class="tb-btn" id="btn-undo" onclick="undoDelete()" title="Desfés l'última eliminació (Ctrl+Z)">↩ Desfés</button>
+  <button class="tb-btn" onclick="document.execCommand('bold')" title="Negreta">𝐁 Negreta</button>
   <button class="tb-btn" onclick="addWlineToolbar()" title="Afegeix una línia d'escriptura (o prem Enter dins d'una línia)">＋ Línia</button>
   <button class="tb-btn" onclick="insertSpacer()" title="Insereix un espai en blanc">＋ Espai</button>
   <button class="tb-btn" onclick="window.print()" title="Imprimeix">🖨️ Imprimeix</button>
   <button class="tb-btn tb-desa" onclick="desaFitxa()" title="Desa els canvis al fitxer (Ctrl+S)">💾 Desa</button>
-  <span class="tb-title">Fitxa Sessió 6 · El sistema de control i l'equilibri intern · Acollida (àrab) · IE Temple</span>
+  <span class="tb-title">Fitxa Sessió 6 · Qui dona les ordres? · IE Temple</span>
 </div>
 
 <div class="page-wrap">
 <div id="doc">
 
+<!-- ══ CAPÇALERA ══ -->
 <div class="header-band deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="header-emoji-box">🫘</div>
+  <div class="header-emoji-box">🧠</div>
   <div class="header-center">
     <div class="header-sa" contenteditable="true">El nostre cos en marxa · Sessió 6 de 7</div>
-    <div class="header-title" contenteditable="true">El sistema de control i l'equilibri intern</div>
-    <div class="header-subtitle" contenteditable="true">Qui mana al cos quan tu no hi penses? I on va tot el que no necessita?</div>
+    <div class="header-title" contenteditable="true">Qui dona les ordres?</div>
+    <div class="header-subtitle" contenteditable="true">El sistema nerviós: el mapa, el circuit d'una ordre i l'accelerador i el fre</div>
   </div>
   <div class="header-right">
     <div class="logo-box"><img src="../../logo_bio_geo_temple.png" alt="IE Temple" onerror="this.style.display='none'"></div>
@@ -503,6 +307,7 @@ td .ht-ur { text-align:left; }
   </div>
 </div>
 
+<!-- ══ STRIP NIVELL ══ -->
 <div class="nivell-strip deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
   <span class="badge deletable" contenteditable="true">Amb suport visual<div class="del-btn" onclick="deleteEl(this)">✕</div></span>
@@ -511,329 +316,122 @@ td .ht-ur { text-align:left; }
   <div class="nom-field deletable">Data: <span class="input-span data-span" contenteditable="true"></span><span class="nivell-badge-small" title="Versió C acollida — àrab">C·ar</span><div class="del-btn" onclick="deleteEl(this)">✕</div></div>
 </div>
 
-<div class="guia-box deletable">
-  <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="guia-title" contenteditable="true">🧭 Com funciona aquesta fitxa</div>
-  <div class="ur" dir="rtl" lang="ar" contenteditable="true">كيف تعمل هذه الورقة</div>
-  <div class="guia-grid">
-    <div class="guia-pas"><div class="guia-n">1</div><div><p contenteditable="true">Llegeix primer el text en <strong>català</strong>.</p><div class="ur" dir="rtl" lang="ar" contenteditable="true">اقرأ أولًا النص باللغة الكتالونية.</div></div></div>
-    <div class="guia-pas"><div class="guia-n">2</div><div><p contenteditable="true">La caixa verda en <strong>àrab</strong> et diu <strong>què has de fer</strong>.</p><div class="ur" dir="rtl" lang="ar" contenteditable="true">في المربع الأخضر تجد ما عليك أن تفعله.</div></div></div>
-    <div class="guia-pas"><div class="guia-n">3</div><div><p contenteditable="true">Escriu sempre en <strong>català</strong>. Si no saps una paraula, busca-la a <strong>Paraules d'avui</strong>, a l'apartat 0.</p><div class="ur" dir="rtl" lang="ar" contenteditable="true">اكتب دائمًا بالكتالونية. إذا لم تعرف كلمة، ابحث عنها في «كلمات اليوم» في الجزء 0.</div></div></div>
-    <div class="guia-pas"><div class="guia-n">4</div><div><p contenteditable="true">Si no saps la resposta, mira el <strong>banc de paraules</strong> de l'activitat.</p><div class="ur" dir="rtl" lang="ar" contenteditable="true">إذا لم تعرف الجواب، انظر إلى بنك الكلمات في النشاط.</div></div></div>
-  </div>
-</div>
-
+<!-- ══ OA ══ -->
 <div class="oa-box deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
   <div class="oa-title" contenteditable="true">🎯 Objectius d'aprenentatge d'avui</div>
   <ul class="oa-list">
-    <li><span contenteditable="true">Sé que els nervis porten l'ordre molt de pressa (mil·lisegons) i que les hormones van per la sang i triguen més (minuts).</span></li>
-    <li><span contenteditable="true">Sé nomenar dues hormones i dir què fan: l'adrenalina i l'ADH.</span></li>
-    <li><span contenteditable="true">Sé que el ronyó filtra la sang i fabrica l'orina, i sé el camí: ronyó → urèter → bufeta.</span></li>
-    <li><span contenteditable="true">Sé que els pulmons treuen el CO₂ i que el ronyó treu la urea, les sals i l'aigua que sobren.</span></li>
-    <li><span contenteditable="true">Sé explicar per quina raó, si bec poca aigua, la meva orina és més fosca (l'ADH).</span></li>
+    <li contenteditable="true">Sé que l'encèfal i la medul·la són el SNC i que els nervis són el SNP.<div class="ur" dir="rtl" lang="ar" contenteditable="true">أعرف أن encèfal و medul·la هما SNC، وأن nervis هي SNP.</div></li>
+    <li contenteditable="true">Sé ordenar el camí d'un reflex: receptor → nervi → medul·la → nervi → múscul.<div class="ur" dir="rtl" lang="ar" contenteditable="true">أستطيع ترتيب طريق الـ reflex خطوة بخطوة.</div></li>
+    <li contenteditable="true">Sé que el simpàtic accelera i el parasimpàtic frena.<div class="ur" dir="rtl" lang="ar" contenteditable="true">أعرف أن simpàtic يسرّع الجسم وأن parasimpàtic يبطئه.</div></li>
+    <li contenteditable="true">Sé dir qui mana quan la Mercè corre i quan descansa.<div class="ur" dir="rtl" lang="ar" contenteditable="true">أستطيع أن أقول من يتحكّم عندما تركض Mercè وعندما ترتاح.</div></li>
   </ul>
 </div>
+<div class="guia-box deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="guia-title">🧭 Com funciona aquesta fitxa</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">كيف تعمل هذه الورقة</div><div class="guia-grid"><div class="guia-pas"><div class="guia-n">1</div><div><p>Llegeix primer el text en <b>català</b>.</p><div class="ur" dir="rtl" lang="ar" contenteditable="true">اقرأ أولًا النص باللغة الكتالونية.</div></div></div><div class="guia-pas"><div class="guia-n">2</div><div><p>La franja verda en <b>àrab</b> et diu <b>què has de fer</b>.</p><div class="ur" dir="rtl" lang="ar" contenteditable="true">في الشريط الأخضر تجد ما عليك أن تفعله.</div></div></div><div class="guia-pas"><div class="guia-n">3</div><div><p>Escriu sempre en <b>català</b>. Si no saps una paraula, busca-la a <b>Paraules d'avui</b>.</p><div class="ur" dir="rtl" lang="ar" contenteditable="true">اكتب دائمًا بالكتالونية. إذا لم تعرف كلمة، ابحث عنها في «كلمات اليوم».</div></div></div><div class="guia-pas"><div class="guia-n">4</div><div><p>Quan tries una resposta, escriu sempre <b>per quina raó</b>.</p><div class="ur" dir="rtl" lang="ar" contenteditable="true">عندما تختار إجابة، اكتب دائمًا لماذا.</div></div></div></div></div><div class="glos-box deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="guia-title">📖 Paraules d'avui <span class="ur-in" dir="rtl" lang="ar">كلمات اليوم</span></div><div class="glos"><div class="glos-item"><div class="glos-img"><img src="../S2-digestiu/img/ico_cervell.png" alt=""></div><div class="glos-ca">encèfal</div><div class="glos-def">cervell i cerebel</div><div class="glos-ur" dir="rtl" lang="ar">الدماغ</div></div><div class="glos-item"><div class="glos-img"><img src="../imatges-cientifiques/s6_arc_reflex.svg" alt=""></div><div class="glos-ca">medul·la espinal</div><div class="glos-def">dins l'esquena</div><div class="glos-ur" dir="rtl" lang="ar">النخاع الشوكي</div></div><div class="glos-item"><div class="glos-img"><img src="../imatges-cientifiques/s6_neurona_etiquetada.jpg.png" alt=""></div><div class="glos-ca">nervi</div><div class="glos-def">cable que porta missatges</div><div class="glos-ur" dir="rtl" lang="ar">العصب</div></div><div class="glos-item"><div class="glos-img"><img src="../S2-digestiu/img/ico_muscul.png" alt=""></div><div class="glos-ca">múscul</div><div class="glos-def">fa el moviment</div><div class="glos-ur" dir="rtl" lang="ar">العضلة</div></div><div class="glos-item"><div class="glos-img"><svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="30" fill="#fff8e0" stroke="#c8960a" stroke-width="3"/><path d="M39 10 22 39h12l-4 21 18-30H36z" fill="#e8a21e"/></svg></div><div class="glos-ca">reflex</div><div class="glos-def">resposta ràpida, sense pensar</div><div class="glos-ur" dir="rtl" lang="ar">ردّ فعل سريع دون تفكير</div></div><div class="glos-item"><div class="glos-img"><img src="../S2-digestiu/img/ico_cor.png" alt=""></div><div class="glos-ca">freqüència cardíaca (FC)</div><div class="glos-def">batecs per minut</div><div class="glos-ur" dir="rtl" lang="ar">نبضات القلب في الدقيقة</div></div><div class="glos-item"><div class="glos-img"><svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><rect x="8" y="8" width="54" height="54" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="3"/><path d="M35 52V20M22 33l13-13 13 13" fill="none" stroke="#c0392b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="glos-ca">simpàtic</div><div class="glos-def">l'accelerador</div><div class="glos-ur" dir="rtl" lang="ar">دواسة الوقود: يسرّع الجسم</div></div><div class="glos-item"><div class="glos-img"><svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><rect x="8" y="8" width="54" height="54" rx="12" fill="#eaf5ec" stroke="#3e7c4f" stroke-width="3"/><path d="M35 18v32M22 37l13 13 13-13" fill="none" stroke="#3e7c4f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="glos-ca">parasimpàtic</div><div class="glos-def">el fre</div><div class="glos-ur" dir="rtl" lang="ar">الفرامل: يبطئ الجسم</div></div></div><p class="altres">Altres paraules: <b>voluntari</b> = <span class="ur-in" dir="rtl" lang="ar">إرادي</span> · <b>involuntari</b> = <span class="ur-in" dir="rtl" lang="ar">لا إرادي</span> · <b>ordre</b> = <span class="ur-in" dir="rtl" lang="ar">أمر</span> · <b>ràpid</b> = <span class="ur-in" dir="rtl" lang="ar">سريع</span> · <b>lent</b> = <span class="ur-in" dir="rtl" lang="ar">بطيء</span> · <b>decidir</b> = <span class="ur-in" dir="rtl" lang="ar">يقرّر</span></p></div>
+
 
 <div class="content">
 
-<div class="section deletable">
+<!-- ══ VOCABULARI CLAU ══ -->
+<div class="word-bank deletable" style="margin-top:10px">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n0">0</div><div><div class="stitle" contenteditable="true">Repàs — el cor i la FC de les sessions 4 i 5</div><div class="sdesc" contenteditable="true">Individual · Paraules d'avui i paraules de les sessions 4 i 5</div></div></div>
-  <div class="divider"></div>
-  <div class="card deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">📖 Paraules d'avui <span class="ur-in" dir="rtl" lang="ar">كلمات اليوم</span></div>
-    <div class="glos">
-      <div class="glos-item"><div class="glos-emo">⚡</div><div class="glos-ca" contenteditable="true">nervi</div><div class="glos-def" contenteditable="true">«cable» que porta senyals elèctrics molt de pressa</div></div>
-      <div class="glos-item"><div class="glos-emo">🦶</div><div class="glos-ca" contenteditable="true">reflex</div><div class="glos-def" contenteditable="true">resposta automàtica i molt ràpida, sense pensar-hi</div></div>
-      <div class="glos-item"><div class="glos-emo">🩸</div><div class="glos-ca" contenteditable="true">hormona</div><div class="glos-def" contenteditable="true">missatger que viatja per la <strong>sang</strong></div></div>
-      <div class="glos-item"><div class="glos-emo">🏭</div><div class="glos-ca" contenteditable="true">glàndula</div><div class="glos-def" contenteditable="true">òrgan que <strong>fabrica</strong> una hormona</div></div>
-      <div class="glos-item"><div class="glos-emo">🫘</div><div class="glos-ca" contenteditable="true">ronyó</div><div class="glos-ur" dir="rtl" lang="ar" contenteditable="true">الكلية</div><div class="glos-def" contenteditable="true">filtra la sang i fabrica l'orina</div></div>
-      <div class="glos-item"><div class="glos-emo">🧪</div><div class="glos-ca" contenteditable="true">urea</div><div class="glos-def" contenteditable="true"><strong>residu</strong> que ve de les proteïnes</div></div>
-      <div class="glos-item"><div class="glos-emo">💧</div><div class="glos-ca" contenteditable="true">orina</div><div class="glos-ur" dir="rtl" lang="ar" contenteditable="true">البول</div><div class="glos-def" contenteditable="true">líquid amb els residus que surt del cos</div></div>
-      <div class="glos-item"><div class="glos-emo">🚽</div><div class="glos-ca" contenteditable="true">bufeta</div><div class="glos-ur" dir="rtl" lang="ar" contenteditable="true">المثانة</div><div class="glos-def" contenteditable="true">bossa on s'acumula l'orina</div></div>
-    </div>
-    <p class="pista" contenteditable="true">Altres paraules: <strong>residu</strong> = <span class="ur-in" dir="rtl" lang="ar">الفضلات</span></p>
-  </div>
-  <div class="card orange deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">✏️ Copia la paraula en català <span class="ur-in" dir="rtl" lang="ar">انسخ الكلمة بالكتالونية</span></div>
-    <div class="copia-grid">
-      <div class="copia"><span class="copia-ur" dir="rtl" lang="ar">الكلية</span> <span class="blank blank-l"></span></div>
-      <div class="copia"><span class="copia-ur" dir="rtl" lang="ar">البول</span> <span class="blank blank-l"></span></div>
-      <div class="copia"><span class="copia-ur" style="font-family:inherit;font-weight:700">nervi</span> <span class="blank blank-l"></span></div>
-      <div class="copia"><span class="copia-ur" style="font-family:inherit;font-weight:700">hormona</span> <span class="blank blank-l"></span></div>
-    </div>
-  </div>
-  <div class="card teal deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🔗 Paraules de les sessions 4 i 5: aparella <span class="ur-in" dir="rtl" lang="ar">كلمات الدرسين 4 و5: صِل بين الأزواج</span></div>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">حاول أولًا من الذاكرة. اكتب بجانب كل كلمة الحرف الصحيح. ثم تحقّق بالنظر إلى ورقتي الدرسين 4 و5.</div>
-    <div class="apar">
-      <div class="apar-ws">
-        <div class="apar-w"><span class="blank blank-s"></span> ventricle</div>
-        <div class="apar-w"><span class="blank blank-s"></span> vàlvula</div>
-        <div class="apar-w"><span class="blank blank-s"></span> pols</div>
-        <div class="apar-w"><span class="blank blank-s"></span> freqüència cardíaca (FC)</div>
-        <div class="apar-w"><span class="blank blank-s"></span> oxigen</div>
-      </div>
-      <div class="apar-ds">
-        <div class="apar-d"><strong>A</strong> batecs que fa el cor en 1 minut</div>
-        <div class="apar-d"><strong>B</strong> cavitat de baix del cor, amb molt múscul</div>
-        <div class="apar-d"><strong>C</strong> gas de l'aire que els músculs necessiten</div>
-        <div class="apar-d"><strong>D</strong> porta que s'obre només en un sentit</div>
-        <div class="apar-d"><strong>E</strong> el batec que notes al canell</div>
-      </div>
-    </div>
-    <div class="circ-row" contenteditable="true">La paret més gruixuda és la del ventricle <span class="circ-opt">dret</span> / <span class="circ-opt">esquerre</span>.</div>
-    <p class="frase-completar" contenteditable="false">La meva FCmàx: 220 − <span class="blank blank-m"></span> (la meva edat) = <span class="blank blank-m"></span> bat/min.</p>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">أيّ ventricle جداره أسمك؟ ضع دائرة. ثم احسب أعلى معدل لنبضك: 220 − عمرك.</div>
+  <div class="word-bank-title" contenteditable="true">📖 Vocabulari clau d'avui</div>
+  <div class="chips">
+    <span class="chip" contenteditable="true">SNC = sistema nerviós central: l'encèfal i la medul·la espinal, que decideixen</span>
+    <span class="chip" contenteditable="true">SNP = sistema nerviós perifèric: els nervis, que porten els missatges</span>
+    <span class="chip" contenteditable="true">somàtic = la part del SNP que obeeix la teva voluntat (moure els músculs)</span>
+    <span class="chip" contenteditable="true">autònom = la part del SNP que funciona sola, sense que hi pensis</span>
+    <span class="chip" contenteditable="true">receptor = la part que nota un estímul (calor, llum, un cop)</span>
+    <span class="chip" contenteditable="true">reflex = resposta ràpida i automàtica que fa drecera per la medul·la</span>
+    <span class="chip" contenteditable="true">simpàtic = l'accelerador: prepara el cos per a l'acció</span>
+    <span class="chip" contenteditable="true">parasimpàtic = el fre: fa recuperar i estalviar energia</span>
+    <span class="chip" contenteditable="true">adrenalina = hormona que va per la sang i accelera el cor</span>
   </div>
 </div>
 
 <div class="section deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n1">1</div><div><div class="stitle" contenteditable="true">Tres estacions — com dóna ordres el teu cos</div><div class="sdesc" contenteditable="true">Hipòtesi individual i, després, parelles i grups de 5 · Aneu rotant: A, B i C</div></div></div>
-  <div class="divider"></div>
-  <div class="draw-box previ-acoll deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">✏️ Abans de començar · la teva hipòtesi (3 min)</div>
-    <p style="font-size:13.5px" contenteditable="true">Dibuixa un cos i marca per on creus que surten la urea, les sals i l'aigua que sobren. No es corregeix ara.</p>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">ارسم جسمًا وضع علامة على المكان الذي تظن أن urea والأملاح والماء الزائد تخرج منه. لن يُصحَّح هذا الآن.</div>
-    <div class="draw-area"></div>
-  </div>
-  <div class="previ-box mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="circ-row" contenteditable="true"><strong>①</strong> T'espantes i el cor s'accelera sol. Qui creus que li dóna l'ordre? <span class="circ-opt">el cervell</span> / <span class="circ-opt">els pulmons</span> / <span class="circ-opt">no ho sé</span></div>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">تفزع فيتسارع قلبك من تلقاء نفسه. من تظن أنه يعطيه الأمر؟ ضع دائرة.</div>
-    <div class="circ-row" contenteditable="true"><strong>②</strong> Alguns dies l'orina és molt clara i d'altres molt fosca. Creus que depèn de: <span class="circ-opt">l'aigua que beus</span> / <span class="circ-opt">la roba</span> / <span class="circ-opt">no ho sé</span></div>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">في بعض الأيام يكون البول فاتحًا جدًا وفي أيام أخرى داكنًا جدًا. على أي شيء تظن أن ذلك يعتمد؟ ضع دائرة.</div>
-  </div>
-  <div class="card orange mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">⏱️ Estació A · Quant triga una ordre a fer el viatge? (en parelles, regle de 30 cm) <span class="ur-in" dir="rtl" lang="ar">المحطة A: كم يستغرق الأمر حتى يصل؟</span></div>
-    <p style="font-size:13.5px" contenteditable="true">Qui fa de parella subjecta el regle pel 30 i el deixa caure <strong>sense avisar</strong>. Tu tanques la mà tan de pressa com puguis. Anota <strong>en quin número</strong> l'has agafat.</p>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">يمسك زميلك المسطرة من الرقم 30 ويتركها دون أن ينبّهك. أغلق يدك بأسرع ما يمكن. اكتب الرقم الذي أمسكتها عنده.</div>
-    <table class="data-table" style="margin-top:4px"><thead><tr><th>Distància caiguda<span class="th-ur" dir="rtl" lang="ar">مسافة السقوط</span></th><th>5 cm</th><th>10 cm</th><th>15 cm</th><th>20 cm</th><th>25 cm</th><th>30 cm</th></tr></thead><tbody><tr><td style="font-weight:700;text-align:left">Temps de reacció<span class="ht-ur" dir="rtl" lang="ar">زمن الاستجابة</span></td><td style="text-align:center">101 ms</td><td style="text-align:center">143 ms</td><td style="text-align:center">175 ms</td><td style="text-align:center">202 ms</td><td style="text-align:center">226 ms</td><td style="text-align:center">247 ms</td></tr></tbody></table>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">حوّل بهذا الجدول السنتيمترات إلى ملّي ثانية. إذا كان عددك بين عددين فاختر الأقرب.</div>
-    <table class="data-table reaccio" style="margin-top:5px"><thead><tr><th></th><th>Mà dominant · cm<span class="th-ur" dir="rtl" lang="ar">اليد المسيطرة</span></th><th>Mà dominant · ms</th><th>L'altra mà · cm<span class="th-ur" dir="rtl" lang="ar">اليد الأخرى</span></th><th>L'altra mà · ms</th></tr></thead><tbody><tr><td style="font-weight:700">Prova 1</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr><td style="font-weight:700">Prova 2</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr><td style="font-weight:700">Prova 3</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr><td style="font-weight:700">Prova 4</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr><td style="font-weight:700">Prova 5</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table>
-    <div class="circ-row" contenteditable="true">La meva mà dominant ha estat <span class="circ-opt">més ràpida</span> / <span class="circ-opt">més lenta</span> que l'altra.</div>
-    <div class="circ-row" contenteditable="true">Totes les proves m'han donat el mateix número: <span class="circ-opt">sí</span> / <span class="circ-opt">no</span>. Per això en fem <span class="circ-opt">5</span> / <span class="circ-opt">1</span>.</div>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">ضع دائرة: هل كانت اليد المسيطرة أسرع أم أبطأ؟ هل حصلت على الرقم نفسه في كل المحاولات؟ لهذا السبب، كم محاولة نقوم بها؟</div>
-  </div>
-  <div class="card teal mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🦶 Estació B · L'arc reflex en directe (grups de 5, amb una pilota) <span class="ur-in" dir="rtl" lang="ar">المحطة B: طريق reflex</span></div>
-    <p style="font-size:13.5px" contenteditable="true">Cada persona fa un paper i es passa la pilota en ordre: <strong>receptor</strong> (la pell del peu) · <strong>nervi que puja</strong> · <strong>medul·la espinal</strong> · <strong>nervi que baixa</strong> · <strong>efector</strong> (el múscul que retira el peu).</p>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">يؤدي كل شخص دورًا ويمرّر الكرة بالترتيب: المستقبِل (جلد القدم) · nervi الصاعد · الحبل الشوكي · nervi النازل · المستجيب (العضلة التي تسحب القدم).</div>
-    <p class="frase-completar" contenteditable="false">L'ordre fa aquest camí: <span class="blank blank-m"></span> (el peu) → nervi que puja → <span class="blank blank-m"></span> → nervi que baixa → <span class="blank blank-m"></span> (el múscul).</p>
-    <div class="word-bank" style="margin-top:4px"><div class="word-bank-title" contenteditable="true">Banc de paraules</div><div class="chips"><span class="chip">receptor</span><span class="chip">medul·la espinal</span><span class="chip">efector</span><span class="chip">cervell</span></div></div>
-    <div class="circ-row" contenteditable="true">Si traiem el «cervell» del grup, el reflex <span class="circ-opt">continua funcionant</span> / <span class="circ-opt">s'atura</span>.</div>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">ضع دائرة: إذا أخرجنا «الدماغ» من المجموعة، هل يستمر reflex في العمل أم يتوقف؟</div>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🃏 Estació C · Targetes: qui fabrica cada hormona i què fa (en parelles) <span class="ur-in" dir="rtl" lang="ar">المحطة C: من يصنع كل hormona وماذا يفعل</span></div>
-    <p style="font-size:13.5px" contenteditable="true">Encaixa cada hormona amb la seva glàndula, la situació i l'efecte. Copia el resultat aquí. La primera fila ja està feta: és el model.</p>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">صِل كل hormona بغدته وبالحالة وبالأثر. انسخ النتيجة هنا. الصف الأول نموذج.</div>
-    <table class="data-table hor-t" style="margin-top:5px"><thead><tr><th style="text-align:left">Hormona</th><th>Quina glàndula la fabrica<span class="th-ur" dir="rtl" lang="ar">أي glàndula تصنعه</span></th><th>En quina situació<span class="th-ur" dir="rtl" lang="ar">في أي حالة</span></th><th>Quin efecte té<span class="th-ur" dir="rtl" lang="ar">ما أثره</span></th></tr></thead><tbody><tr class="ex"><td style="text-align:left;font-weight:700">Adrenalina</td><td style="font-size:12px;font-weight:700">glàndula suprarenal</td><td style="font-size:12px;font-weight:700">t'espantes / esprintes<span class="ht-ur" dir="rtl" lang="ar">حين تفزع / تركض بسرعة</span></td><td style="font-size:12px;font-weight:700">puja la FC, obre els bronquis, frena la digestió</td></tr><tr><td style="text-align:left;font-weight:700">Insulina</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr><td style="text-align:left;font-weight:700">ADH</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr><td style="text-align:left;font-weight:700">EPO</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table>
-    <div class="word-bank" style="margin-top:4px"><div class="word-bank-title" contenteditable="true">Banc de paraules</div><div class="chips"><span class="chip">pàncrees</span><span class="chip">hipòfisi (al cervell)</span><span class="chip">ronyó <span class="ur-in" dir="rtl" lang="ar">الكلية</span></span><span class="chip">acabes de dinar <span class="ur-in" dir="rtl" lang="ar">بعد تناول الطعام مباشرة</span></span><span class="chip">fa calor i no beus <span class="ur-in" dir="rtl" lang="ar">الجو حار ولا تشرب ماءً</span></span><span class="chip">vius a la muntanya, amb poc O₂ <span class="ur-in" dir="rtl" lang="ar">تعيش في الجبل، oxigen قليل</span></span><span class="chip">fa entrar la glucosa a les cèl·lules</span><span class="chip">mana al ronyó retenir aigua</span><span class="chip">mana fabricar més eritròcits</span></div></div>
-  </div>
+  <div class="section-header"><div class="snum n0">0</div><div><div class="stitle" contenteditable="true">Recollim els deures</div><div class="sdesc" contenteditable="true">Individual · Les dades de la sessió 5</div></div></div>
+  <div class="divider"></div><div class="ur" dir="rtl" lang="ar" contenteditable="true">بيانات الدرس 5: نبضاتك الثلاث FC في الراحة.</div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">↺ Recollim els deures: treu les teves <b>3 FC en repòs</b> (matí 1, 2 i 3) i calcula'n la mitjana. Les necessitaràs al dossier de l'informe. Si no les tens, a la S7 faràs servir les dades de reserva (la Berta).</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">اكتب نبضاتك الثلاث FC في الراحة (الصباح 1 و2 و3) ومتوسطها. إذا لم تكن لديك، ستستخدم في S7 بيانات Berta.</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Matí 1</th><th contenteditable="true">Matí 2</th><th contenteditable="true">Matí 3</th><th contenteditable="true">Mitjana</th></tr></thead><tbody><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table></div>
 </div>
 
 <div class="section deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n2">2</div><div><div class="stitle" contenteditable="true">Dues vies de control: el nervi i l'hormona</div><div class="sdesc" contenteditable="true">Explicació + treball individual · Una és ràpida; l'altra, duradora</div></div></div>
-  <div class="divider"></div>
-  <div class="llegir deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="llegir-lab" contenteditable="true">📖 Per llegir: dues maneres de donar una ordre</div>
-    <p contenteditable="true">⚡ Pels <strong>nervis</strong>: com un cable elèctric. Va molt de pressa: <strong>mil·lisegons</strong>. L'ordre arriba i s'acaba de seguida.</p>
-    <p contenteditable="true">🩸 Per les <strong>hormones</strong>: missatgers que viatgen per la <strong>sang</strong>. Triguen més (<strong>segons o minuts</strong>), però l'efecte <strong>dura molt</strong>.</p>
-    <p contenteditable="true">Quan t'espantes, primer arriba l'ordre pel <strong>nervi</strong> (el cor s'accelera de cop). Després arriba l'<strong>adrenalina</strong> per la sang i et manté accelerat una bona estona.</p>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">📊 Compara les dues vies <span class="ur-in" dir="rtl" lang="ar">قارن بين الطريقين</span></div>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">أكمل الجدول من بنك الكلمات. الخانة الأولى نموذج.</div>
-    <table class="data-table vies-t" style="margin-top:5px"><thead><tr><th></th><th>Via NERVIOSA<span class="th-ur" dir="rtl" lang="ar">طريق nervi</span></th><th>Via HORMONAL<span class="th-ur" dir="rtl" lang="ar">طريق hormona</span></th></tr></thead><tbody><tr><td style="text-align:left;font-weight:700">Per on viatja<span class="ht-ur" dir="rtl" lang="ar">من أين ينتقل</span></td><td style="text-align:center;font-weight:700">pel nervi (elèctric)</td><td style="text-align:center"><div class="fill-cell" contenteditable="true"></div></td></tr><tr><td style="text-align:left;font-weight:700">Quant triga<span class="ht-ur" dir="rtl" lang="ar">كم يستغرق</span></td><td style="text-align:center"><div class="fill-cell" contenteditable="true"></div></td><td style="text-align:center"><div class="fill-cell" contenteditable="true"></div></td></tr><tr><td style="text-align:left;font-weight:700">Un exemple<span class="ht-ur" dir="rtl" lang="ar">مثال</span></td><td style="text-align:center"><div class="fill-cell" contenteditable="true"></div></td><td style="text-align:center"><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table>
-    <div class="word-bank" style="margin-top:4px"><div class="word-bank-title" contenteditable="true">Banc de paraules</div><div class="chips"><span class="chip">per la sang <span class="ur-in" dir="rtl" lang="ar">عبر الدم</span></span><span class="chip">mil·lisegons <span class="ur-in" dir="rtl" lang="ar">ملّي ثانية</span></span><span class="chip">minuts <span class="ur-in" dir="rtl" lang="ar">دقائق</span></span><span class="chip">retirar el peu d'una xinxeta <span class="ur-in" dir="rtl" lang="ar">سحب القدم عند وخز الدبوس</span></span><span class="chip">l'adrenalina quan t'espantes</span></div></div>
-    <div class="circ-row" contenteditable="true">Quan t'espantes, el primer que arriba al cor és l'ordre <span class="circ-opt">pel nervi</span> / <span class="circ-opt">per l'hormona</span>, perquè és <span class="circ-opt">més ràpida</span> / <span class="circ-opt">més lenta</span>.</div>
-    <div class="circ-row" contenteditable="true">Després arriba l'<strong>adrenalina</strong> per la sang, i fa que el cor es quedi accelerat <span class="circ-opt">una bona estona</span> / <span class="circ-opt">només un instant</span>.</div>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">ضع دائرة: عندما تفزع، أي أمر يصل إلى القلب أولًا، ولماذا؟ ثم كم يبقي adrenalina القلب متسارعًا؟</div>
-  </div>
+  <div class="section-header"><div class="snum n1">1</div><div><div class="stitle" contenteditable="true">El mapa del sistema nerviós</div><div class="sdesc" contenteditable="true">Individual · SNC i SNP · somàtic i autònom</div></div></div>
+  <div class="divider"></div><div class="ur" dir="rtl" lang="ar" contenteditable="true">خريطة الجهاز العصبي: المركز (SNC) والأسلاك (SNP).</div>
+  <div class="info-box deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="info-label" contenteditable="true">📖 Per llegir — La xarxa que dona les ordres</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">الجهاز العصبي مثل شبكة: مركز يقرّر (SNC) وأسلاك تحمل الرسائل (SNP). بعض الأسلاك تطيع إرادتك، والباقي يعمل وحده دون أن تفكّر.</div><div class="chain"><span class="chain-chip">🧠 SNC decideix</span><span class="chain-arrow">→</span><span class="chain-chip">〰️ SNP porta el missatge</span><span class="chain-arrow">→</span><span class="chain-chip">💪 somàtic: voluntari</span><span class="chain-arrow">→</span><span class="chain-chip">❤️ autònom: sol</span></div><p contenteditable="true">El sistema nerviós és com una xarxa amb una <strong>central que decideix</strong> (el <strong>SNC</strong>: l'encèfal i la medul·la espinal) i uns <strong>cables que porten els missatges</strong> (el <strong>SNP</strong>: els nervis). Una part dels cables obeeix la teva voluntat (<strong>somàtic</strong>); l'altra funciona sola, sense que hi pensis (<strong>autònom</strong>): el cor, la pupil·la, la digestió.</p></div>
+  <div class="word-bank deletable" style="margin-top:6px;margin-bottom:6px"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="word-bank-title" contenteditable="true">Paraules per triar (en sobren 4)</div><div class="chips"><span class="chip" contenteditable="true">nervis</span><span class="chip" contenteditable="true">parasimpàtic</span><span class="chip" contenteditable="true">receptor</span><span class="chip" contenteditable="true">SNC</span><span class="chip" contenteditable="true">encèfal</span><span class="chip" contenteditable="true">somàtic (voluntari)</span><span class="chip" contenteditable="true">adrenalina</span><span class="chip" contenteditable="true">SNP</span><span class="chip" contenteditable="true">medul·la espinal</span><span class="chip" contenteditable="true">cor</span><span class="chip" contenteditable="true">autònom (involuntari)</span><span class="chip" contenteditable="true">sistema nerviós</span><span class="chip" contenteditable="true">neurona</span><span class="chip" contenteditable="true">simpàtic</span></div></div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">① Completa el mapa: escriu dins de cada casella (1 a 7) i al costat de cada número del cos (8 a 10) el nom que hi va.</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">أكمل الخريطة: اكتب الاسم داخل كل خانة (1 إلى 7) وبجانب كل رقم في الجسم (8 إلى 10). استعن ببنك الكلمات.</div>  <figure class="deletable" style="position:relative;margin:8px 0;text-align:center"><div class="del-btn" onclick="deleteEl(this)">✕</div><img src="../imatges-cientifiques/s6_mapa_sistema_nervios_buit.svg" alt="" style="max-height:330px;max-width:100%;border:1px solid var(--rule);border-radius:10px;background:#fff" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div style="display:none;padding:24px;border:1px dashed #bbb;border-radius:10px;color:#888;font-size:11px">🖼️ Figura. El mapa del sistema nerviós, per completar.</div><figcaption contenteditable="true" style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4">Figura. El mapa del sistema nerviós, per completar.</figcaption></figure>
+</div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">② Classifica cada cas. Encercla a quina part pertany i si el controles tu.</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">ضع علامة لكل حالة: هل هي SNC أم SNP؟ هل تتحكّم بها بإرادتك (sí / no)؟</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Cas</th><th contenteditable="true">SNC o SNP?<span class="th-ur" dir="rtl" lang="ar">SNC أم SNP؟</span></th><th contenteditable="true">Ho controlo jo?<span class="th-ur" dir="rtl" lang="ar">هل أتحكّم أنا؟</span></th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">L'encèfal decideix agafar el llapis<span class="th-ur" dir="rtl" lang="ar">encèfal يقرّر أن يأخذ القلم</span></td><td contenteditable="true"><span class="circ-opt">SNC</span> / <span class="circ-opt">SNP</span></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">El nervi que mou els dits de la mà<span class="th-ur" dir="rtl" lang="ar">nervi الذي يحرّك أصابع اليد</span></td><td contenteditable="true"><span class="circ-opt">SNC</span> / <span class="circ-opt">SNP</span></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">La medul·la espinal retira el peu d'una xinxeta<span class="th-ur" dir="rtl" lang="ar">medul·la espinal تسحب القدم عن دبّوس</span></td><td contenteditable="true"><span class="circ-opt">SNC</span> / <span class="circ-opt">SNP</span></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">El nervi que accelera el cor quan t'espantes<span class="th-ur" dir="rtl" lang="ar">nervi الذي يسرّع القلب عندما تخاف</span></td><td contenteditable="true"><span class="circ-opt">SNC</span> / <span class="circ-opt">SNP</span></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">El nervi que tanca la pupil·la amb molta llum<span class="th-ur" dir="rtl" lang="ar">nervi الذي يُضيّق pupil·la عند الضوء القوي</span></td><td contenteditable="true"><span class="circ-opt">SNC</span> / <span class="circ-opt">SNP</span></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr></tbody></table></div>
+  <div class="card rose mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">③ Un esquiador es trenca un nervi del braç. Pot <b>voler</b> moure la mà? Pot <b>moure-la</b>?</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">متزلّج انقطع nervi في ذراعه. هل يستطيع أن يريد تحريك يده؟ هل يستطيع تحريكها؟ اشرح ذلك بـ SNC و SNP وأكمل الجملة في الأسفل.</div><p class="frase-completar" contenteditable="false" style="margin-top:6px">Pot voler moure-la perquè el <span class="blank blank-m"></span> funciona. No la pot moure perquè el <span class="blank blank-m"></span> que porta l'ordre està trencat.</p><div class="wline" contenteditable="true"></div></div>
 </div>
 
 <div class="section deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n3">3</div><div><div class="stitle" contenteditable="true">El sistema excretor: el ronyó et manté net per dins</div><div class="sdesc" contenteditable="true">Explicació + treball individual · De la sang amb residus a l'orina</div></div></div>
-  <div class="divider"></div>
-  <div class="ronyo-acoll deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="fig-wrap"><img src="../imatges-cientifiques/s6_ronyo_marcadors.png" alt="Esquema del ronyó amb cinc marcadors numerats: sang que entra amb residus, ronyó, sang filtrada que surt, urèter i bufeta" onerror="this.style.display='none'"></div>
-    <div>
-      <div class="card-label" contenteditable="true">🔢 Llegenda del dibuix</div>
-      <div class="lleg"><strong>①</strong> sang que ARRIBA, amb residus (els puntets foscos són la urea)</div>
-      <div class="lleg"><strong>②</strong> ronyó<span class="ht-ur" dir="rtl" lang="ar">الكلية</span></div>
-      <div class="lleg"><strong>③</strong> sang que SURT, ja filtrada</div>
-      <div class="lleg"><strong>④</strong> urèter</div>
-      <div class="lleg"><strong>⑤</strong> bufeta<span class="ht-ur" dir="rtl" lang="ar">المثانة</span></div>
-      <p class="pista" contenteditable="true">Al dibuix hi ha un ronyó, però en tens <strong>dos</strong>, un a cada costat de la columna.</p>
-    </div>
-  </div>
-  <div class="compte deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <p contenteditable="true">⚠️ <strong>Compte:</strong> aquí «sang neta» vol dir <strong>sense urea</strong>, no amb oxigen. Per això al dibuix les dues canonades són vermelles.</p>
-  </div>
-  <div class="llegir deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="llegir-lab" contenteditable="true">📖 Per llegir: de la cèl·lula a l'orina</div>
-    <div class="chain"><span class="chain-chip">🧫 Les cèl·lules treballen</span><span class="chain-arrow">→</span><span class="chain-chip">🧪 Fan residus (urea)</span><span class="chain-arrow">→</span><span class="chain-chip">🩸 Van a la sang</span><span class="chain-arrow">→</span><span class="chain-chip">🫘 El ronyó els filtra</span><span class="chain-arrow">→</span><span class="chain-chip">💧 Surten amb l'orina</span></div>
-    <p contenteditable="true">Les cèl·lules, quan treballen, fan <strong>residus</strong>. El més important és la <strong>urea</strong>. La urea va a la <strong>sang</strong>. Si s'acumula, és un verí. El <strong>ronyó</strong> neteja la sang i fa l'<strong>orina</strong>. L'orina baixa per l'<strong>urèter</strong> i s'acumula a la <strong>bufeta</strong>. Quan la bufeta és plena, vas al lavabo.</p>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">✍️ Posa els noms al recorregut (mira els números del dibuix i la llegenda) <span class="ur-in" dir="rtl" lang="ar">اكتب الأسماء على الطريق</span></div>
-    <p class="frase-completar" contenteditable="false">La sang amb residus entra al <span class="blank blank-m"></span>, que la filtra. La sang filtrada torna al cos i el que sobra forma l'<span class="blank blank-m"></span>.</p>
-    <p class="frase-completar" contenteditable="false">L'orina surt del ronyó per un tub, el <span class="blank blank-m"></span>, i s'acumula a la <span class="blank blank-m"></span>.</p>
-    <div class="word-bank" style="margin-top:4px"><div class="word-bank-title" contenteditable="true">Banc de paraules</div><div class="chips"><span class="chip">ronyó</span><span class="chip">orina</span><span class="chip">urèter</span><span class="chip">bufeta</span><span class="chip">pulmó</span><span class="chip">uretra</span></div></div>
-  </div>
-  <div class="llegir deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="llegir-lab" contenteditable="true">📖 Per llegir: dues portes de sortida</div>
-    <p contenteditable="true">🫁 Els <strong>pulmons</strong> treuen el <strong>CO₂</strong> (un gas). 🫘 El <strong>ronyó</strong> treu la <strong>urea</strong>, les <strong>sals</strong> i l'<strong>aigua</strong> que sobren (un líquid: l'orina).</p>
-  </div>
-  <div class="card rose mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">Classifica: per quina porta surt cada residu? <span class="ur-in" dir="rtl" lang="ar">من أي باب يخرج كل نوع من الفضلات؟</span></div>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">اكتب كل نوع من الفضلات في عموده.</div>
-    <table class="data-table vies-t" style="margin-top:4px"><thead><tr><th>🫁 Surt pels PULMONS<span class="th-ur" dir="rtl" lang="ar">يخرج من الرئتين</span></th><th>🫘 Surt pel RONYÓ<span class="th-ur" dir="rtl" lang="ar">يخرج من الكلية</span></th></tr></thead><tbody><tr><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table>
-    <div class="word-bank" style="margin-top:4px"><div class="word-bank-title" contenteditable="true">Banc de paraules</div><div class="chips"><span class="chip">CO₂</span><span class="chip">urea</span><span class="chip">sals <span class="ur-in" dir="rtl" lang="ar">الأملاح</span></span><span class="chip">aigua que sobra <span class="ur-in" dir="rtl" lang="ar">الماء الزائد</span></span></div></div>
-  </div>
-  <div class="g1-wrap mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="milimetrat-title" style="background:#6b5a8a"><span contenteditable="true">Les hormones missatgeres del ronyó</span><span style="font-size:11px;opacity:.8" contenteditable="true">esquema didàctic</span></div>
-    <img src="../imatges-cientifiques/s6_hormones_etiquetada.png" alt="Les dues hormones del ronyó: l'ADH fa que l'aigua torni a la sang i l'EPO fa que dins de l'os es fabriquin glòbuls vermells nous" style="width:100%;max-width:560px;display:block;margin:0 auto" onerror="this.style.display='none'">
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🔢 Com llegir el dibuix</div>
-    <p style="font-size:13.5px" contenteditable="true"><strong>Esquerra (ADH):</strong> el cervell envia el senyal de l'ADH al ronyó → el ronyó <strong>no deixa marxar</strong> l'aigua i la torna a la sang → surt poca orina.</p>
-    <p style="font-size:13.5px" contenteditable="true"><strong>Dreta (EPO):</strong> el ronyó envia el senyal de l'EPO a l'interior de l'os, la <strong>medul·la òssia</strong> → allà es fabriquen <strong>eritròcits</strong> nous → van a la sang.</p>
-  </div>
-  <div class="llegir deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="llegir-lab" contenteditable="true">📖 Per llegir: per quina raó l'orina canvia de color</div>
-    <p contenteditable="true">Quan beus <strong>poca</strong> aigua, l'<strong>ADH</strong> mana al ronyó que <strong>retingui aigua</strong>. Llavors fas <strong>poca orina</strong> i és <strong>més fosca</strong>. Quan beus <strong>molt</strong>, passa el contrari: molta orina i ben clara.</p>
-  </div>
-  <div class="card mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">💧 Dos gots d'orina: encercla i completa <span class="ur-in" dir="rtl" lang="ar">كأسان من البول: ضع دائرة وأكمل</span></div>
-    <p style="font-size:13.5px" contenteditable="true">La Júlia ha begut 2 litres d'aigua. El Pau no ha begut res des del matí i ha jugat a bàsquet.</p>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">شربت جوليا لترين من الماء. ولم يشرب باو شيئًا منذ الصباح ولعب كرة السلة.</div>
-    <div class="circ-row" contenteditable="true">L'orina fosca i escassa és la <span class="circ-opt">de la Júlia</span> / <span class="circ-opt">del Pau</span>.</div>
-    <div class="circ-row" contenteditable="true">Aquesta persona té <span class="circ-opt">molta</span> / <span class="circ-opt">poca</span> ADH a la sang, i per això el seu ronyó <span class="circ-opt">reté</span> / <span class="circ-opt">deixa marxar</span> l'aigua.</div>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">ضع دائرة: من بوله داكن وقليل؟ هل ADH في دم هذا الشخص كثير أم قليل؟ هل تحبس كليته الماء أم تتركه يذهب؟</div>
-    <p class="frase-completar" contenteditable="false">Si el Pau ara beu un litre d'aigua, la seva ADH <span class="blank blank-m"></span> i la seva orina es tornarà <span class="blank blank-m"></span>.</p>
-    <div class="word-bank" style="margin-top:4px"><div class="word-bank-title" contenteditable="true">Banc de paraules</div><div class="chips"><span class="chip">baixarà <span class="ur-in" dir="rtl" lang="ar">سينخفض</span></span><span class="chip">pujarà <span class="ur-in" dir="rtl" lang="ar">سيرتفع</span></span><span class="chip">més clara <span class="ur-in" dir="rtl" lang="ar">أفتح</span></span><span class="chip">més fosca <span class="ur-in" dir="rtl" lang="ar">أغمق</span></span></div></div>
-  </div>
-  <div class="card rose mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🩸 El ronyó i els glòbuls vermells: completa <span class="ur-in" dir="rtl" lang="ar">الكلية و eritròcits: أكمل</span></div>
-    <p class="frase-completar" contenteditable="false">El ronyó també fabrica una hormona, l'<span class="blank blank-s"></span>, que mana fabricar <span class="blank blank-m"></span> (glòbuls vermells) dins de l'os.</p>
-    <p class="frase-completar" contenteditable="false">Per això una persona amb el ronyó malalt pot tenir <span class="blank blank-m"></span>, encara que mengi prou <span class="blank blank-s"></span>.</p>
-    <div class="word-bank" style="margin-top:4px"><div class="word-bank-title" contenteditable="true">Banc de paraules</div><div class="chips"><span class="chip">EPO</span><span class="chip">ADH</span><span class="chip">eritròcits</span><span class="chip">anèmia</span><span class="chip">ferro <span class="ur-in" dir="rtl" lang="ar">الحديد</span></span></div></div>
-  </div>
+  <div class="section-header"><div class="snum n2">2</div><div><div class="stitle" contenteditable="true">El circuit d'una ordre</div><div class="sdesc" contenteditable="true">En grups · 3 estacions rotatives + posada en comú</div></div></div>
+  <div class="divider"></div><div class="ur" dir="rtl" lang="ar" contenteditable="true">طريق الأمر: 3 محطات، ثم نتحدّث معًا.</div>
+  <div class="info-box deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="info-label" contenteditable="true">📖 Per llegir — 3 estacions, 10 min cadascuna</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">3 محطات، 10 دقائق لكل واحدة. اقرؤوا بطاقة كل محطة واتبعوها. في E1 (المسطرة) لا يوجد معلّم: البطاقة تشرح كل شيء.</div><p contenteditable="true">Seguiu la <strong>targeta</strong> de cada estació i anoteu-hi els resultats aquí. L'<strong>E1 (regle)</strong> no té docent: la targeta us ho explica tot. A l'E2 i l'E3 hi ha un docent.</p></div>
+  <div class="card teal mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">④ <b>E1 · Agafa el regle.</b> Anota on l'agafes (cm). Després passa la mitjana a ms amb la taula de la targeta.</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">E1: التقط المسطرة. اكتب أين التقطتها (cm). ثم حوّل المتوسط إلى ms بجدول البطاقة.</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true"></th><th contenteditable="true">1</th><th contenteditable="true">2</th><th contenteditable="true">3</th><th contenteditable="true">4</th><th contenteditable="true">5</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">Mà dominant<span class="th-ur" dir="rtl" lang="ar">اليد التي تكتب بها</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Mà no dominant<span class="th-ur" dir="rtl" lang="ar">اليد الأخرى</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table><p class="frase-completar" contenteditable="false" style="margin-top:6px">Mitjana dominant: <span class="blank blank-s"></span> cm → <span class="blank blank-s"></span> ms &nbsp;·&nbsp; no dominant: <span class="blank blank-s"></span> cm → <span class="blank blank-s"></span> ms</p></div>
+  <div class="card teal mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑤ <b>E2 · La cadena humana.</b> Anota els temps de la classe.</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">E2: السلسلة البشرية. اكتب أوقات الصف.</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Ronda</th><th contenteditable="true">Persones a la cadena<span class="th-ur" dir="rtl" lang="ar">الأشخاص في السلسلة</span></th><th contenteditable="true">Temps (s)</th><th contenteditable="true">Per on passa el missatge<span class="th-ur" dir="rtl" lang="ar">من أين تمرّ الرسالة</span></th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">1 · Via voluntària</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">per l'<b>encèfal</b></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">2 · Reflex</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">només per la <b>medul·la</b></td></tr></tbody></table></div>
+  <div class="card teal mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑥ <b>E3 · Reflexos reals.</b> Què ha passat? L'has pogut aturar?</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">E3: reflexos حقيقية. ماذا حدث؟ هل استطعت إيقافه؟</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Reflex</th><th contenteditable="true">Què he observat<span class="th-ur" dir="rtl" lang="ar">ماذا لاحظت</span></th><th contenteditable="true">L'he pogut aturar?<span class="th-ur" dir="rtl" lang="ar">هل استطعت إيقافه؟</span></th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">Genoll (cop sota la ròtula)<span class="th-ur" dir="rtl" lang="ar">الركبة (ضربة خفيفة تحت الرضفة)</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Pupil·la (de fosc a llum)<span class="th-ur" dir="rtl" lang="ar">بؤبؤ العين (من الظلام إلى الضوء)</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true"><span class="circ-opt">sí</span> / <span class="circ-opt">no</span></td></tr></tbody></table></div>
+  <figure class="deletable" style="position:relative;margin:8px 0;text-align:center"><div class="del-btn" onclick="deleteEl(this)">✕</div><img src="../imatges-cientifiques/s6_circuit_ordre.svg" alt="" style="max-height:155px;max-width:100%;border:1px solid var(--rule);border-radius:10px;background:#fff" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div style="display:none;padding:24px;border:1px dashed #bbb;border-radius:10px;color:#888;font-size:11px">🖼️ Figura. El circuit d'una ordre. A: via voluntària (passa per l'encèfal). B: reflex (fa drecera per la medul·la).</div><figcaption contenteditable="true" style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4">Figura. El circuit d'una ordre. A: via voluntària (passa per l'encèfal). B: reflex (fa drecera per la medul·la).</figcaption></figure>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑦ Ordena el circuit de la mà que es retira del foc. Busca'l al dibuix (camí B) i escriu 1, 2, 3, 4 i 5 a la casella de cada pas.</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">رتّب طريق اليد التي تبتعد عن النار (من 1 إلى 5).</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Ordre</th><th contenteditable="true">Pas del circuit</th></tr></thead><tbody><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">el múscul del braç es contrau i retira la mà<span class="th-ur" dir="rtl" lang="ar">عضلة الذراع تنقبض وتُبعد اليد</span></td></tr><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">el nervi sensitiu porta el senyal<span class="th-ur" dir="rtl" lang="ar">nervi الحسّي يحمل الإشارة</span></td></tr><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">el receptor de la pell nota la calor<span class="th-ur" dir="rtl" lang="ar">receptor الجلد يحسّ بالحرارة</span></td></tr><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">el nervi motor porta l'ordre<span class="th-ur" dir="rtl" lang="ar">nervi الحركي يحمل الأمر</span></td></tr><tr class="deletable"><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true">la medul·la espinal decideix (sense passar per l'encèfal)<span class="th-ur" dir="rtl" lang="ar">medul·la espinal تقرّر (دون المرور بـ encèfal)</span></td></tr></tbody></table></div>
+  <div class="card rose mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑧ Per quina raó la ronda 2 de l'E2 i el reflex del foc són <b>més ràpids</b>?</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">لماذا الجولة 2 في E2 و reflex النار أسرع؟ استخدم بياناتك وأكمل الجملة.</div><p class="frase-completar" contenteditable="false" style="margin-top:6px">El reflex és més ràpid perquè el camí és més <span class="blank blank-m"></span>: no passa per l'<span class="blank blank-m"></span>, només per la <span class="blank blank-m"></span>.</p><div class="wline" contenteditable="true"></div></div>
 </div>
 
 <div class="section deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="section-header"><div class="snum n4">4</div><div><div class="stitle" contenteditable="true">Integració: com es manté estable el medi intern</div><div class="sdesc" contenteditable="true">Síntesi · Tanquem el cas del corredor</div></div></div>
-  <div class="divider"></div>
-  <div class="card deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🔁 El cos s'autoregula: completa el cercle</div>
-    <p class="frase-completar" contenteditable="false">1r · Bec <span class="blank blank-s"></span> aigua &nbsp;→&nbsp; 2n · puja l'<span class="blank blank-s"></span> &nbsp;→&nbsp; 3r · el ronyó <span class="blank blank-m"></span> aigua &nbsp;→&nbsp; 4t · l'aigua de la sang torna a estar <span class="blank blank-s"></span>.</p>
-    <div class="word-bank" style="margin-top:4px"><div class="word-bank-title" contenteditable="true">Banc de paraules</div><div class="chips"><span class="chip">poca <span class="ur-in" dir="rtl" lang="ar">قليل</span></span><span class="chip">ADH</span><span class="chip">reté <span class="ur-in" dir="rtl" lang="ar">تحبس</span></span><span class="chip">bé</span></div></div>
-    <div class="circ-row" contenteditable="true">Quan l'aigua ja torna a estar bé, el cos <span class="circ-opt">deixa de fabricar</span> / <span class="circ-opt">fabrica encara més</span> ADH.</div>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">عندما يعود الماء إلى حاله الجيد، هل يتوقف الجسم عن صنع ADH أم يصنع المزيد؟ ضع دائرة. حفظ داخل الجسم مستقرًا بهذه الطريقة يسمى «homeòstasi».</div>
-  </div>
-  <div class="card teal mt8 deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div class="card-label" contenteditable="true">🕵️ Tanquem el cas del Marc Fontana, pas a pas <span class="ur-in" dir="rtl" lang="ar">أكمل قضية مارك فونتانا</span></div>
-    <p class="pista" contenteditable="true">Dues dades de l'analítica del Marc (entre parèntesis, el rang normal): <strong>urea 34 mg/dL</strong> (15–45) · <strong>creatinina 0,9 mg/dL</strong> (0,7–1,3).</p>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">نتيجتان من تحليل دم مارك. بين القوسين الحدّ الطبيعي.</div>
-    <p style="font-size:13.5px;font-weight:800;color:var(--purple-ink)" contenteditable="true">👁️ OBSERVO <span class="ur-in" dir="rtl" lang="ar">أُلاحظ</span></p>
-    <div class="circ-row" contenteditable="true">Els residus que filtra el ronyó (urea i creatinina) al Marc són <span class="circ-opt">normals</span> / <span class="circ-opt">alts</span>.</div>
-    <p style="font-size:13.5px;font-weight:800;color:var(--purple-ink);margin-top:5px" contenteditable="true">🔗 CONNECTO <span class="ur-in" dir="rtl" lang="ar">أربط</span></p>
-    <div class="circ-row" contenteditable="true">Un ronyó que no filtra <span class="circ-opt">acumularia</span> / <span class="circ-opt">no acumularia</span> urea a la sang, i també fabricaria <span class="circ-opt">poca</span> / <span class="circ-opt">molta</span> EPO.</div>
-    <div class="ur" dir="rtl" lang="ar" contenteditable="true">ضع دائرة: هل urea و creatinina عند مارك طبيعيان أم مرتفعان؟ هل تُراكم الكلية التي لا تصفّي urea في الدم أم لا؟ وهل تصنع EPO قليلًا أم كثيرًا؟</div>
-    <p style="font-size:13.5px;font-weight:800;color:var(--purple-ink);margin-top:5px" contenteditable="true">✅ DEDUEIXO <span class="ur-in" dir="rtl" lang="ar">أستنتج</span></p>
-    <p class="frase-completar" contenteditable="false">El ronyó del Marc està <span class="blank blank-m"></span>. La seva anèmia ve de la falta de <span class="blank blank-m"></span>.</p>
-    <div class="word-bank" style="margin-top:4px"><div class="word-bank-title" contenteditable="true">Banc de paraules</div><div class="chips"><span class="chip">sa <span class="ur-in" dir="rtl" lang="ar">سليمة</span></span><span class="chip">malalt <span class="ur-in" dir="rtl" lang="ar">مريضة</span></span><span class="chip">ferro <span class="ur-in" dir="rtl" lang="ar">الحديد</span></span><span class="chip">aigua <span class="ur-in" dir="rtl" lang="ar">الماء</span></span></div></div>
-  </div>
-  <div class="epist-box deletable">
-    <div class="del-btn" onclick="deleteEl(this)">✕</div>
-    <div style="font-size:22px;flex-shrink:0">🔬</div>
-    <div style="flex:1">
-      <div class="epist-title" contenteditable="true">Pensa-hi: l'EPO dels ciclistes <span class="ur-in" dir="rtl" lang="ar">فكّر: EPO عند راكبي الدراجات</span></div>
-      <div class="epist-text" contenteditable="true">Alguns esportistes fan trampes injectant-se EPO. <strong>Encercla:</strong> amb més EPO tindrien <span class="circ-opt">més glòbuls vermells</span> / <span class="circ-opt">menys glòbuls vermells</span>, i així portarien <span class="circ-opt">més oxigen</span> / <span class="circ-opt">menys oxigen</span> als músculs.</div>
-      <div class="ur" dir="rtl" lang="ar" contenteditable="true">يغش بعض الرياضيين بحقن EPO. ضع دائرة: هل يعطي EPO الكثير eritròcits أكثر أم أقل؟ وهل يصل إلى العضلات oxigen أكثر أم أقل؟</div>
-      <p style="font-size:13.5px;margin-top:4px" contenteditable="true">Acaba la frase: «Els donava avantatge perquè amb més oxigen els músculs poden…»</p>
-      <div class="ur" dir="rtl" lang="ar" contenteditable="true">أكمل الجملة بالكتالونية: «كان ذلك يمنحهم أفضلية لأنه مع oxigen أكثر تستطيع العضلات…»</div>
-      <div class="wline" contenteditable="true"></div>
-    </div>
-  </div>
+  <div class="section-header"><div class="snum n3">3</div><div><div class="stitle" contenteditable="true">Accelerador i fre</div><div class="sdesc" contenteditable="true">Individual · El sistema nerviós autònom: simpàtic i parasimpàtic</div></div></div>
+  <div class="divider"></div><div class="ur" dir="rtl" lang="ar" contenteditable="true">دواسة الوقود والفرامل: simpàtic و parasimpàtic.</div>
+  <div class="info-box deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="info-label" contenteditable="true">📖 Per llegir — Accelerador i fre</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">للجهاز العصبي الذاتي جزءان يعملان على الأعضاء نفسها بشكل معاكس: simpàtic يجهّز الجسم للحركة (دواسة الوقود)، و parasimpàtic يساعده على الراحة والتعافي (الفرامل).</div><div class="chain"><span class="chain-chip">😨 perill</span><span class="chain-arrow">→</span><span class="chain-chip">⚡ simpàtic</span><span class="chain-arrow">→</span><span class="chain-chip">❤️ cor ↑ · pupil·la ↑</span><span class="chain-arrow">→</span><span class="chain-chip">😌 calma</span><span class="chain-arrow">→</span><span class="chain-chip">🛑 parasimpàtic</span><span class="chain-arrow">→</span><span class="chain-chip">❤️ cor ↓ · digestió ↑</span></div><p contenteditable="true">El sistema nerviós <strong>autònom</strong> té dues parts que treballen sobre els <strong>mateixos òrgans</strong> en sentit contrari: el <strong>simpàtic</strong> prepara per a l'acció (com un accelerador) i el <strong>parasimpàtic</strong> fa recuperar i estalviar (com un fre). A més, el simpàtic fa alliberar <strong>adrenalina</strong>: és una hormona, va per la sang i el seu efecte dura més que el del nervi.</p></div>
+  <figure class="deletable" style="position:relative;margin:8px 0;text-align:center"><div class="del-btn" onclick="deleteEl(this)">✕</div><img src="../imatges-cientifiques/s6_accelerador_fre_sna.svg" alt="" style="max-height:180px;max-width:100%;border:1px solid var(--rule);border-radius:10px;background:#fff" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div style="display:none;padding:24px;border:1px dashed #bbb;border-radius:10px;color:#888;font-size:11px">🖼️ Figura. Esquerra: el simpàtic (accelerador). Dreta: el parasimpàtic (fre). Mateix número = mateix òrgan.</div><figcaption contenteditable="true" style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4">Figura. Esquerra: el simpàtic (accelerador). Dreta: el parasimpàtic (fre). Mateix número = mateix òrgan.</figcaption></figure>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑨ Completa la taula mirant el dibuix: què fa cada part a cada òrgan?</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">أكمل الجدول وأنت تنظر إلى الرسم: ماذا يفعل simpàtic وماذا يفعل parasimpàtic في كل عضو.</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Òrgan<span class="th-ur" dir="rtl" lang="ar">العضو</span></th><th contenteditable="true">SIMPÀTIC (accelerador)</th><th contenteditable="true">PARASIMPÀTIC (fre)</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">Cor</td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Pupil·la<span class="th-ur" dir="rtl" lang="ar">بؤبؤ العين</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Bronquis<span class="th-ur" dir="rtl" lang="ar">القصبات</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Digestió<span class="th-ur" dir="rtl" lang="ar">الهضم</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Fetge (glucosa)<span class="th-ur" dir="rtl" lang="ar">الكبد (الغلوكوز)</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table></div>
+  <figure class="deletable" style="position:relative;margin:8px 0;text-align:center"><div class="del-btn" onclick="deleteEl(this)">✕</div><img src="../imatges-cientifiques/s6_merce_fases.svg" alt="" style="max-height:145px;max-width:100%;border:1px solid var(--rule);border-radius:10px;background:#fff" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div style="display:none;padding:24px;border:1px dashed #bbb;border-radius:10px;color:#888;font-size:11px">🖼️ Figura. La FC de la Mercè, de 10 minuts abans de la sortida fins a 20 minuts després d'arribar. 4 fases.</div><figcaption contenteditable="true" style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4">Figura. La FC de la Mercè, de 10 minuts abans de la sortida fins a 20 minuts després d'arribar. 4 fases.</figcaption></figure>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑩ Per a cada fase: qui domina? Escriu a la gràfica, damunt de cada fase, <b>S</b> (simpàtic) o <b>P</b> (parasimpàtic).</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">لكل مرحلة: من المسيطر؟ اكتب فوق كل مرحلة في الرسم البياني S (simpàtic) أو P (parasimpàtic).</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Fase<span class="th-ur" dir="rtl" lang="ar">المرحلة</span></th><th contenteditable="true">Què fa la FC<span class="th-ur" dir="rtl" lang="ar">ماذا تفعل FC</span></th><th contenteditable="true">Domina…</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">1 · Repòs<span class="th-ur" dir="rtl" lang="ar">الراحة</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true"><span class="circ-opt">simpàtic</span> / <span class="circ-opt">parasimpàtic</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">2 · Abans de sortir<span class="th-ur" dir="rtl" lang="ar">قبل الانطلاق</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true"><span class="circ-opt">simpàtic</span> / <span class="circ-opt">parasimpàtic</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">3 · Cursa<span class="th-ur" dir="rtl" lang="ar">السباق</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true"><span class="circ-opt">simpàtic</span> / <span class="circ-opt">parasimpàtic</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">4 · Recuperació<span class="th-ur" dir="rtl" lang="ar">التعافي</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td contenteditable="true"><span class="circ-opt">simpàtic</span> / <span class="circ-opt">parasimpàtic</span></td></tr></tbody></table></div>
+  <div class="card rose mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑪ <b>L'enigma de la Mercè.</b> A la fase 2 encara no corre i la FC ja puja. I a la fase 4 baixa a poc a poc.</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">لغز Mercè: في المرحلة 2 لا تركض بعد لكن FC ترتفع. لماذا؟ ولماذا تنخفض FC في المرحلة 4 ببطء وليس فجأة؟ أكمل الجمل في الأسفل.</div><p class="frase-completar" contenteditable="false" style="margin-top:6px">Fase 2: el cervell sap que començarà a córrer i el <span class="blank blank-m"></span> ja accelera el cor.</p><p class="frase-completar" contenteditable="false" style="margin-top:6px">Fase 4: l'<span class="blank blank-m"></span> és una hormona: va per la sang i tarda a marxar.</p><div class="wline" contenteditable="true"></div></div>
+  <div class="card mt8 deletable"><div class="del-btn" onclick="deleteEl(this)">✕</div><div class="card-label" contenteditable="true">⑫ Qui mana? Encercla S (simpàtic) o P (parasimpàtic).</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">من يتحكّم؟ اكتب S (simpàtic) أو P (parasimpàtic).</div><table class="data-table" style="margin-top:6px"><thead><tr><th contenteditable="true">Situació<span class="th-ur" dir="rtl" lang="ar">الموقف</span></th><th contenteditable="true">S / P</th></tr></thead><tbody><tr class="deletable"><td style="font-weight:700" contenteditable="true">Et persegueix un gos<span class="th-ur" dir="rtl" lang="ar">كلب يطاردك</span></td><td contenteditable="true"><span class="circ-opt">S</span> / <span class="circ-opt">P</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Fas la migdiada després de dinar<span class="th-ur" dir="rtl" lang="ar">تأخذ قيلولة بعد الغداء</span></td><td contenteditable="true"><span class="circ-opt">S</span> / <span class="circ-opt">P</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Surts a la pissarra i et suen les mans<span class="th-ur" dir="rtl" lang="ar">تخرج إلى السبّورة وتتعرّق يداك</span></td><td contenteditable="true"><span class="circ-opt">S</span> / <span class="circ-opt">P</span></td></tr><tr class="deletable"><td style="font-weight:700" contenteditable="true">Respires a poc a poc abans de dormir<span class="th-ur" dir="rtl" lang="ar">تتنفّس ببطء قبل النوم</span></td><td contenteditable="true"><span class="circ-opt">S</span> / <span class="circ-opt">P</span></td></tr></tbody></table></div>
 </div>
 
 <div class="meta-oa-box deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="meta-oa-title" contenteditable="true">🎯 Torna als objectius del principi: marca el que has après avui <span class="ur-in" dir="rtl" lang="ar">عد إلى أهداف البداية: ضع علامة على ما تعلمته اليوم</span></div>
-  <div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Sé que els nervis porten l'ordre molt de pressa (mil·lisegons) i que les hormones van per la sang i triguen més (minuts).</div></div>
-  <div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Sé nomenar dues hormones i dir què fan: l'adrenalina i l'ADH.</div></div>
-  <div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Sé que el ronyó filtra la sang i fabrica l'orina, i sé el camí: ronyó → urèter → bufeta.</div></div>
-  <div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Sé que els pulmons treuen el CO₂ i que el ronyó treu la urea, les sals i l'aigua que sobren.</div></div>
-  <div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Sé explicar per quina raó, si bec poca aigua, la meva orina és més fosca (l'ADH).</div></div>
+  <div class="meta-oa-title" contenteditable="true">🎯 Posada en comú i metacognició — Torna als objectius del principi i marca el que has après avui:</div>
+<div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Sé que l'encèfal i la medul·la són el SNC i que els nervis són el SNP.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Sé ordenar el camí d'un reflex: receptor → nervi → medul·la → nervi → múscul.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Sé que el simpàtic accelera i el parasimpàtic frena.</div></div><div class="meta-oa-item"><div class="meta-oa-check"></div><div class="meta-oa-text" contenteditable="true">Sé dir qui mana quan la Mercè corre i quan descansa.</div></div>
   <div class="meta-open">
-    <div class="meta-open-label" contenteditable="true">🪞 Mira el teu dibuix de l'apartat 1. Era encertat? En què m'equivocava? <span class="ur-in" dir="rtl" lang="ar">انظر إلى رسمك في الجزء 1. هل كان صحيحًا؟ أين أخطأت؟</span></div>
-    <div class="wline" contenteditable="true"></div>
-    <div class="meta-open-label" style="margin-top:5px" contenteditable="true">❓ Encara em pregunto… <span class="ur-in" dir="rtl" lang="ar">ما زلت أتساءل…</span></div>
-    <div class="wline" contenteditable="true"></div>
+    <div class="meta-open-label" contenteditable="true">🪞 Quina estació m'ha ajudat més a entendre el circuit d'una ordre? Per quina raó?</div>
+<div class="wline" contenteditable="true"></div>
+    <div class="meta-open-label" style="margin-top:6px" contenteditable="true">❓ Encara em pregunto…</div>
+<div class="wline" contenteditable="true"></div>
   </div>
-  <p class="small" contenteditable="true">Després fas el <strong>full de sortida</strong> en paper (8 min).</p>
-  <div class="ur" dir="rtl" lang="ar" contenteditable="true">بعد ذلك ستملأ الورقة الأخيرة على الورق (8 دقائق).</div>
 </div>
 
 <div class="tasca-box deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="card-label" contenteditable="true">📚 Tasca per a casa: el teu ronyó en acció (1 dia) <span class="ur-in" dir="rtl" lang="ar">واجب منزلي: كليتك أثناء العمل (يوم واحد)</span></div>
-  <p style="font-size:14px;font-weight:700;color:var(--purple-ink)" contenteditable="true">📖 Llegeix la lectura de la Sessió 7. A l'inici de la propera sessió faràs el formulari de comprensió (Google Forms).</p>
-  <div class="ur" dir="rtl" lang="ar" contenteditable="true">اقرأ lectura الدرس 7. في بداية الدرس القادم ستملأ استمارة الفهم (Google Forms).</div>
-  <p style="font-size:14px;font-weight:700;color:var(--purple-ink)" contenteditable="true">Durant un dia, apunta quants gots d'aigua beus i de quin color és la teva orina.</p>
-  <div class="ur" dir="rtl" lang="ar" contenteditable="true">سجّل خلال يوم واحد عدد أكواب الماء التي تشربها ولون بولك.</div>
-  <table class="data-table" style="margin-top:5px"><thead><tr><th>Moment del dia<span class="th-ur" dir="rtl" lang="ar">وقت اليوم</span></th><th>Gots d'aigua des de l'anterior<span class="th-ur" dir="rtl" lang="ar">أكواب الماء منذ المرة السابقة</span></th><th>Color de l'orina (clara / mitjana / fosca)<span class="th-ur" dir="rtl" lang="ar">لون البول (فاتح / متوسط / داكن)</span></th></tr></thead><tbody><tr><td style="font-weight:700">Al llevar-te<span class="ht-ur" dir="rtl" lang="ar">عند الاستيقاظ</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr><td style="font-weight:700">Migdia<span class="ht-ur" dir="rtl" lang="ar">الظهر</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr><td style="font-weight:700">Tarda<span class="ht-ur" dir="rtl" lang="ar">بعد الظهر</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr><tr><td style="font-weight:700">Abans de dormir<span class="ht-ur" dir="rtl" lang="ar">قبل النوم</span></td><td><div class="fill-cell" contenteditable="true"></div></td><td><div class="fill-cell" contenteditable="true"></div></td></tr></tbody></table>
-  <p style="font-size:13.5px;font-weight:700;color:var(--purple-ink);margin-top:7px" contenteditable="true">Quina conclusió en treus? Quan beus pocs gots, de quin color és l'orina?</p>
-  <div class="ur" dir="rtl" lang="ar" contenteditable="true">ماذا تستنتج؟ عندما تشرب أكوابًا قليلة، كيف يكون لون البول؟ اكتب بالكتالونية.</div>
-  <div class="wline" contenteditable="true"></div>
-  <div class="wline" contenteditable="true"></div>
-  <p class="small mt8" contenteditable="true">⚠️ <strong>Porta aquesta fitxa a la Sessió 7</strong>, i també les dades de freqüència cardíaca en repòs dels 3 matins.</p>
-  <div class="ur" dir="rtl" lang="ar" contenteditable="true">أحضر هذه الورقة إلى الدرس 7، ومعها أعداد نبضك في حالة الراحة في ثلاثة صباحات.</div>
+  <div class="card-label" contenteditable="true">📚 Tasca per a casa — prepara la Sessió 7</div><div class="ur" dir="rtl" lang="ar" contenteditable="true">قبل الدرس 7: أكمل الـ dossier في البيت. في S7 ستراجعه مع زميل 10 دقائق، ثم تكتب وحدك تقريرًا عن حالة جديدة. أحضر نبضاتك الثلاث FC وكل أوراق SA2.</div>
+  <p style="font-size:12px;font-weight:700;color:var(--purple-ink);margin-top:4px" contenteditable="true">📒 Fes a casa el <strong>dossier «Entrenament per a l'informe»</strong> (el reps avui). S'hi practiquen els 5 passos de l'informe amb casos de tota la unitat i hi ha la lectura del sistema excretor.</p>
+  <p style="font-size:12px;font-weight:700;color:var(--purple-ink);margin-top:4px" contenteditable="true">A la <strong>Sessió 7</strong>, els primers <strong>10 min</strong> revisareu el dossier en parelles. Després faràs, sol o sola, l'informe d'un <strong>cas nou</strong> que no has vist mai. Podràs fer servir el dossier.</p>
+  <p class="small mt8" contenteditable="true">⚠️ Porta les teves <strong>3 FC en repòs</strong> i totes les fitxes de la SA2.</p>
+
 </div>
 
 <div class="footer deletable">
   <div class="del-btn" onclick="deleteEl(this)">✕</div>
-  <div class="footer-l" contenteditable="true">IE Temple · Biologia i Geologia 3r ESO · El nostre cos en marxa · Sessió 6 · Versió C acollida (àrab)</div>
+  <div class="footer-l" contenteditable="true">IE Temple · Biologia i Geologia 3r ESO · El nostre cos en marxa · Sessió 6 · Versió C</div>
   <div class="footer-r" contenteditable="true">Biologia i Geologia · 3r ESO</div>
 </div>
 
 </div><!-- /content -->
-
 </div><!-- /doc -->
 <div id="sheets"></div>
 </div><!-- /page-wrap -->
 
 <script>
+/* ════════════════════════════════════════════════════════════
+   PAGINADOR A4 REAL — cada full es veu a pantalla tal com s'imprimirà.
+   FLOW = llista ordenada dels blocs de primer nivell (la font lògica).
+   Tota operació (esborrar, moure, espai, línia) muta FLOW i repagina.
+   ════════════════════════════════════════════════════════════ */
 const SHEET_H = 1123;
 const FOOT_H  = 26;
 const BODY_MAX = SHEET_H - FOOT_H - 10;
@@ -892,6 +490,7 @@ function repaginate(){
     kids.sort(function(a,b){ return a._ord - b._ord; });
     kids.forEach(function(k){ o.insertBefore(k, mc); });
   });
+  FLOW = FLOW.filter(b=>b);
   FLOW.forEach(b=>{ if(b.parentNode) b.parentNode.removeChild(b); });
   host.innerHTML='';
   let body=null;
@@ -902,7 +501,6 @@ function repaginate(){
     foot.innerHTML='<span>IE Temple · Biologia i Geologia 3r ESO</span><span class="foot-pg"></span>';
     sheet.appendChild(body); sheet.appendChild(foot); host.appendChild(sheet);
   }
-  FLOW = FLOW.filter(b=>b);
   function _flowKids(sec){ return Array.prototype.slice.call(sec.children).filter(function(c){ return !c.classList.contains('del-btn') && !c.classList.contains('move-ctrl'); }); }
   function _contentKids(sec){ return _flowKids(sec).filter(function(k){ return !k.classList.contains('section-header') && !k.classList.contains('divider'); }); }
   function trySplitSection(sec){
@@ -937,7 +535,6 @@ function repaginate(){
   newSheet();
   for(let i=0;i<FLOW.length;i++){
     const blk=FLOW[i];
-    if(blk.classList.contains('nova-pagina') && body.children.length) newSheet();
     if(blk.classList.contains('spacer-block')){
       blk.style.height='auto'; body.appendChild(blk);
       const used = body.scrollHeight - blk.offsetHeight;
@@ -1072,9 +669,9 @@ function makeEditable(){
   const sels=[
     '.oa-title','.stitle','.sdesc','.card-label','.word-bank-title','.chip',
     '.previ-box p','.connexio-text','.epist-text','.epist-title',
-    '.data-table th','.tasca-box p',
-    '.meta-oa-title','.meta-open-label','.pista',
-    '.milimetrat-title span',
+    '.data-table th','.fc-table th','.hint-cell','.tasca-box p',
+    '.meta-oa-title','.meta-open-label','.pista','.fc-calc-box p',
+    '.g1-title span','.g2-title span','.g2-item span','.milimetrat-title span',
     '.footer-l','.footer-r','.card p','.section p','.previ-box strong',
     '.card ol li','.draw-box p','.info-box p','.info-label','.chain-chip','.circ-row'
   ].join(',');
@@ -1084,6 +681,7 @@ function makeEditable(){
     if(el.querySelector('.fill-cell,.wline,.input-span,.chk-sq,.yes-no,.yn-opt,.blank,.del-btn,.move-ctrl,img,table,svg')) return;
     el.setAttribute('contenteditable','true');
   });
+  /* els .blank també són editables (espais per completar) */
   document.querySelectorAll('.blank').forEach(b=>b.setAttribute('contenteditable','true'));
 }
 

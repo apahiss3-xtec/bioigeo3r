@@ -1,152 +1,142 @@
+// 30/11/2026: S6 redissenyada. Abans eren 4 apartats (estacions, nervi/hormona,
+// excretor, homeòstasi) i no hi cabia. Ara només 3, centrats en el sistema
+// nerviós i pensats per a l'informe de la S7: (1) el mapa SNC/SNP, (2) el
+// circuit d'una ordre (3 estacions; E1 sense docent) i (3) accelerador i fre
+// (simpàtic/parasimpàtic, app_sna). L'excretor passa a la lectura del dossier
+// de deures (dossier_informe_s7, apartat 5).
 export const sa2s6 = {
   id: "s6", saId: "sa2",
-  title: "El sistema de control i l'equilibri intern",
+  title: "Qui dona les ordres?",
   sessionNumber: 6, biome: "sa2", duration: "2h",
   guiaPerApartats: true,
   engageImage: "/images/sa2-s6-neuronal.jpg",
   flippedReading: "Les dues vies de control del cos: els nervis (elèctrics, mil·lisegons) i les hormones (per la sang, minuts). Idea clau: una via és ràpida i breu; l'altra, lenta i duradora.",
 
-  // Repte oral curt: "l'enigma del control" — pregunta oberta deixada penjada fins a l'apartat 2.
-  engageChallenge: "Quan l'àrbitre va xiular i la Mercè va sortir a córrer, la seva FC JA pujava ABANS d'agafar ritme. Per quina raó? Ningú li ha dit conscientment al cor que bategui més ràpid. (És una pregunta oberta: la resoldràs a l'apartat 2.)",
-  engageQuestion: "Has mesurat la FC en repòs 3 matins. Posem-la en comú: hi ha molta variabilitat a la classe. Per quina raó? (Edat, estrès, son, temperatura...) I quin sistema creus que controla el cor, el pols i els reflexos?",
+  engageChallenge: "Un minut abans de la sortida, la Mercè encara no corre i la seva FC ja és de 90 bat/min (en repòs en té 65). Ningú li ha dit conscientment al cor que bategui més ràpid. Qui ha donat l'ordre? (És una pregunta oberta: la resoldràs a l'apartat 3.)",
+  engageQuestion: "Toques una olla calenta i retires la mà. Primer retires la mà o primer notes que crema? Qui ha donat l'ordre de retirar-la?",
 
-  // ── OBJECTIUS D'APRENENTATGE PER NIVELL (A/B/C) ──────────
+  // Han de coincidir amb els OA impresos a la fitxa (SA2-cos-huma/S6-neuronal-excretor/build_fitxes_s6_v3.py → OA).
+  // 30/11/2026: fitxes refetes amb l'estructura de les fitxes SA2 (com la S5); la v2 és a SA2-cos-huma/_arxiu/.
   levelObjectives: {
     A: [
-      "Argumento per quina raó la via nerviosa i la via hormonal no són redundants sinó complementàries (velocitat contra durada).",
-      "Critico la mesura del temps de reacció identificant variable independent, dependent, control i rèpliques, i dic quin resultat refutaria la meva hipòtesi.",
-      "Explico el ronyó com a filtre selectiu (filtració + reabsorció) i argumento què li passaria al medi intern si deixés de filtrar.",
-      "Integro pulmons i ronyó com un sistema coordinat d'eliminació i ho lligo a la respiració cel·lular (unitat de la cèl·lula, SA1).",
-      "Comparo DUES analítiques diferents i argumento amb dades per quina raó el problema del Marc Fontana és el ferro i no el ronyó."
+      "Classifico estructures i accions en SNC/SNP i somàtic/autònom, i argumento per quina raó la medul·la és SNC.",
+      "Explico el circuit d'una ordre i justifico amb les meves dades per quina raó el reflex és més ràpid.",
+      "Explico les 4 fases de la FC de la Mercè amb el simpàtic, el parasimpàtic i l'adrenalina.",
+      "Prediu efectes d'un simpàtic sempre actiu (estrès crònic) sobre diversos òrgans."
     ],
     B: [
-      "Distingeixo la via nerviosa (elèctrica, mil·lisegons) de la via hormonal (per la sang, minuts) amb un exemple de cadascuna.",
-      "Explico per quina raó la freqüència cardíaca de la Mercè ja pujava ABANS d'arrencar (nervi simpàtic i adrenalina).",
-      "Descric com el ronyó filtra la sang i forma l'orina (ronyó → urèter → bufeta) i per quina raó és un filtre selectiu.",
-      "Relaciono les dues portes de sortida dels residus: els pulmons (CO₂) i el ronyó (urea, sals i aigua).",
-      "Interpreto la urea i la creatinina d'una analítica i connecto l'EPO que fabrica el ronyó amb l'anèmia."
+      "Distingeixo el SNC (decideix) del SNP (porta els missatges) i el somàtic (voluntari) de l'autònom (sol).",
+      "Ordeno els 5 passos d'una ordre i explico per quina raó el reflex és més ràpid.",
+      "Comparo el simpàtic (accelerador) i el parasimpàtic (fre) en 5 òrgans.",
+      "Explico per quina raó la FC de la Mercè puja abans de sortir i baixa a poc a poc."
     ],
     C: [
-      "Sé que els nervis porten l'ordre molt de pressa (mil·lisegons) i que les hormones van per la sang i triguen més (minuts).",
-      "Sé nomenar dues hormones i dir què fan: l'adrenalina i l'ADH.",
-      "Sé que el ronyó filtra la sang i fabrica l'orina, i sé el camí: ronyó → urèter → bufeta.",
-      "Sé que els pulmons treuen el CO₂ i que el ronyó treu la urea, les sals i l'aigua que sobren.",
-      "Sé explicar per quina raó, si bec poca aigua, la meva orina és més fosca (l'ADH)."
+      "Sé que l'encèfal i la medul·la són el SNC i que els nervis són el SNP.",
+      "Sé ordenar el camí d'un reflex: receptor → nervi → medul·la → nervi → múscul.",
+      "Sé que el simpàtic accelera i el parasimpàtic frena.",
+      "Sé dir qui mana quan la Mercè corre i quan descansa."
     ]
   },
 
-  // ── BASTIMENT/REPTE PER APARTAT ──────────────────────────
   apartatExtras: {
-    "1": {
-      scaffold: "Estació A (regle de 30 cm): anota les 5 distàncies de la mà dominant i les 5 de l'altra a la taula de la fitxa i passa-les a mil·lisegons amb la taula de conversió (5 cm → 101 ms · 10 → 143 · 15 → 175 · 20 → 202 · 25 → 226 · 30 → 247).",
-      challenge: "El temps que has mesurat inclou 5 passos: (1) receptor, (2) via nerviosa que puja, (3) processament, (4) via que baixa, (5) contracció del múscul. Quin creus que en consumeix més? Proposa una mesura que ho pogués aïllar."
+    "2": {
+      scaffold: "E1 (regle): passa la mitjana de cm a ms amb la taula de la targeta (5 cm → 101 ms · 10 → 143 · 15 → 175 · 20 → 202 · 25 → 226 · 30 → 247).",
+      challenge: "El temps de l'E1 inclou 5 passos. Quin creus que en consumeix més? Per quina raó la 5a prova sol sortir més ràpida que la 1a: és el nervi o és el cervell?"
+    },
+    "3": {
+      challenge: "Una persona viu amb estrès cada dia i el simpàtic està sempre una mica encès. Prediu què passaria amb la seva digestió, la seva FC en repòs i el seu son."
     }
   },
 
-  // ── APARTAT 0 · REPÀS (la hipòtesi antiga és ara a l'inici de l'apartat 1) ──
-  repas: {
-    startPoint: "Tanca les fitxes de les sessions 4 i 5 i prova de recordar: el cor per dins i les gràfiques G1 i G2.",
-    prompts: [
-      { text: "Sessió 4. Quin ventricle té la paret més gruixuda? Per quina raó?" },
-      { text: "Sessió 5. Com calcules la teva FCmàx? A partir de quin percentatge d'aquesta FCmàx entres a la zona anaeròbica?" },
-      { text: "Gràfica G1. La FC de la Mercè puja de pressa però baixa a poc a poc. Per quina raó el cor no torna al repòs de cop en creuar la meta?" },
-      { text: "Gràfica G2. Qui té la FC en repòs més baixa, l'esportista d'elit o la persona sedentària? Per quina raó?" }
-    ],
-    note: "Primer de memòria. Després comprova-ho a les teves fitxes de les sessions 4 i 5."
-  },
-
-  // 28/09/2026: cau l'estació D (mini-investigació sobre els residus amb
-  // l'analítica del Marc). La sessió anava a 35' i el cas ja es treballa a
-  // fons a la S3, apartat 3. La fitxa i el generador també l'han perduda.
   exploreActivity: {
-    what: "3 estacions analògiques: (A) test de temps de reacció amb un regle, (B) simulació d'un arc reflex en grup, (C) targetes d'aparellar hormona-glàndula-efecte",
-    who: { mode: "parelles+grup5", label: "Parelles (A i C) i grups de 5 (B, arc reflex)" },
-    time: 25,
-    note: "Part A: compara la teva mà dominant amb la no dominant i les 5 repeticions entre elles."
+    what: "3 estacions de 10 min (apartat 2): E1 temps de reacció amb un regle (sense docent, amb targeta), E2 cadena humana voluntària contra reflex, E3 reflexos reals (genoll i pupil·la)",
+    who: { mode: "grups", label: "3 grups que roten cada 10 min (E1 en parelles dins del grup)" },
+    time: 30,
+    note: "E1 no té docent: la targeta ho explica tot. Els dos docents porten l'E2 i l'E3."
   },
   exploreInstructions: [
-    "Estació A — Temps de reacció (parelles): regle de 30 cm. Un deixa caure el regle sense avisar i l'altre tanca la mà. Mesura la distància de caiguda i converteix-la en temps. 5 proves per mà.",
-    "La 5a prova, ha sortit més ràpida que la 1a? Proposa'n una explicació. La mà dominant, és més ràpida que l'altra?",
-    "Estació B — Arc reflex (grups de 5): receptor (peu), nervi aferent, medul·la espinal, nervi eferent, múscul. Passeu-vos una pilota en ordre. Traieu el «cervell» de la cadena: el reflex continua. Per quina raó?",
-    "Estació C — Targetes d'hormones (parelles): adrenalina, insulina, ADH i EPO. Fes coincidir cada hormona amb la seva glàndula, la situació i l'efecte."
+    "E1 · Temps de reacció (sense docent): seguiu la targeta. Un deixa caure el regle sense avisar i l'altre l'agafa. 5 proves amb cada mà; passeu la mitjana a ms.",
+    "E2 · Cadena humana: ronda 1 passant el missatge per l'«encèfal» (via voluntària); ronda 2 només per la «medul·la» (reflex). Cronometreu les dues.",
+    "E3 · Reflexos reals: reflex del genoll i de la pupil·la. Proveu d'aturar-los. Ho podeu fer?",
+    "Posada en comú (5 min): el circuit d'una ordre i per quina raó el reflex és més ràpid."
   ],
-  exploreDuration: "25 min",
-  exploreMaterials: ["Regle 30 cm (parelles)", "Pilota o tap (arc reflex)", "Targetes hormones (impreses)"],
+  exploreDuration: "35 min",
+  exploreMaterials: ["Regle de 30 cm (un per parella, E1)", "Cronòmetre (E2)", "Martell de reflexos o vora de la mà i llanterna (E3)", "Targetes d'estació impreses"],
 
   theoryPoints: [
-    { id: "t1", apartat: "2", heading: "==Sistema nerviós==: la via ràpida", text: "==SN simpàtic==: el mode d'alerta. Augmenta la ==FC|o==, dilata els bronquis i frena la digestió. Actua en ==mil·lisegons|g== perquè l'ordre viatja com un senyal elèctric pels nervis.", type: "concept", video: "/animacions/sa2-s6-t1.mp4" },
-    { id: "t2", images: [{"src":"images/sa2-fotos/s6-t2.jpg","caption":"Les glàndules del sistema endocrí: cadascuna aboca les seves hormones a la sang.","credit":"US Government · Public domain · Wikimedia Commons"}], apartat: "2", heading: "==Sistema endocrí==: la via lenta però duradora", text: "==Adrenalina|o== (glàndula suprarenal): puja la glucosa i la FC. Fa efecte als ==30 segons|o== perquè viatja per la sang. ==Insulina|g== (pàncrees): fa entrar la glucosa a les cèl·lules. ==EPO|b== (ronyó): estimula la producció d'eritròcits; hi tornaràs a l'apartat 4.", type: "concept" },
-    { id: "t5", images: [{"src":"images/sa2-fotos/s6-t5.jpg","caption":"La neurona: el missatge nerviós hi viatja en mil·lisegons, molt més ràpid que una hormona.","credit":"Sanu N · CC BY-SA 4.0 · Wikimedia Commons"}], apartat: "2", heading: "Rapidesa: ==nervis== contra ==hormones==", text: "==Nervis|b==: ==mil·lisegons|g== (via elèctrica). ==Hormones|o==: de ==30 segons a minuts|o== (via sang). Per quina raó les hormones van més tard: han de viatjar per la ==circulació==. Però els seus ==efectes duren molt més|g==.", type: "synthesis" },
-    { id: "t3", apartat: "3", heading: "==Sistema excretor==: treure el que sobra", text: "Les cèl·lules que treballen produeixen residus: ==CO₂|r== (surt pels ==pulmons|b==), ==urea i sals|o== (surten pels ==ronyons|g== com a orina). El ronyó filtra la sang i manté constant el medi intern (==homeòstasi==). L'==ADH|p== (hormona) controla quanta aigua reté el ronyó.", type: "concept", video: "/animacions/sa2-s6-t3.mp4" },
-    { id: "t4", images: [{"src":"images/sa2-fotos/s6-t4.jpg","caption":"Un ronyó (aquí de vedella, molt semblant al nostre): és on es fabrica l'EPO que fa produir glòbuls vermells.","credit":"Wagner Souza e Silva · CC BY-SA 4.0 · Wikimedia Commons"}], apartat: "3", heading: "Connexió amb l'enigma: ==EPO== i anèmia", text: "El ==ronyó|g== fabrica ==EPO==, que ordena als ossos fabricar ==eritròcits|r==. Per tant, un problema de ronyó també pot causar ==anèmia|r==. La ==creatinina== i la ==urea== de la sang diuen si el ronyó filtra bé. A l'apartat 4 decidiràs tu què li passa al Marc Fontana.", type: "keyequation", badge: "🔗 Enigma 2 — tercera pista" },
-    { id: "t6", images: [{"src":"images/sa2-fotos/s6-t6.jpg","caption":"Regulació de la glucosa a la sang: si puja, la insulina la fa baixar; si baixa, el glucagó la fa pujar.","credit":"Christinelmiller · CC0 · Wikimedia Commons"}], apartat: "4", heading: "L'==homeòstasi== és un bucle", text: "Pensa en un termòstat: fa fred → s'encén la calefacció → la casa s'escalfa → el termòstat ho nota i ==s'apaga sol|g==. El cos treballa igual: un canvi al medi intern engega una resposta, i l'efecte d'aquesta resposta ==apaga el senyal== que l'havia engegada.", type: "synthesis" }
+    { id: "t1", apartat: "1", heading: "==SNC== decideix, ==SNP== porta els missatges", text: "El ==SNC|p== és l'==encèfal== i la ==medul·la espinal==: rep la informació i decideix. El ==SNP|b== són els ==nervis==: porten els missatges del cos al SNC i les ordres del SNC als músculs i òrgans. La medul·la és fora del crani però és SNC, perquè també ==decideix|g== (els reflexos).", type: "concept" },
+    { id: "t2", apartat: "1", heading: "==Somàtic== (voluntari) i ==autònom== (sol)", text: "Dins del SNP hi ha dues parts. El ==somàtic|o== mou els músculs que tu controles (agafar el llapis). L'==autònom|g== treballa sol, sense que hi pensis: el cor, la pupil·la, la digestió. Tots dos són nervis: el que els separa és ==si obeeixen la teva voluntat==.", type: "synthesis" },
+    { id: "t3", images: [{"src":"images/sa2-fotos/s6-t5.jpg","caption":"La neurona: el missatge nerviós hi viatja en mil·lisegons.","credit":"Sanu N · CC BY-SA 4.0 · Wikimedia Commons"}], apartat: "2", heading: "El circuit d'una ordre en ==5 passos==", text: "==Receptor|b== (nota) → ==nervi sensitiu|b== (porta el senyal) → ==SNC|p== (decideix) → ==nervi motor|o== (porta l'ordre) → ==múscul|r== (obeeix). En un ==acte voluntari== el senyal puja fins a l'==encèfal==. En un ==reflex|g== fa drecera per la ==medul·la==: el camí és més curt i per això és més ràpid. L'encèfal se n'assabenta ==després==: per això notes el dolor quan ja has retirat la mà.", type: "concept" },
+    { id: "t4", apartat: "3", heading: "==Simpàtic==: l'accelerador", text: "Prepara el cos per a l'acció: ==accelera el cor|r==, dilata la pupil·la i els bronquis, ==frena la digestió== i fa que el fetge alliberi ==glucosa|o==. A més, ordena a la glàndula suprarenal alliberar ==adrenalina|o==, una hormona que va per la sang i ==tarda a marxar==.", type: "concept" },
+    { id: "t5", apartat: "3", heading: "==Parasimpàtic==: el fre", text: "Treballa sobre els ==mateixos òrgans|g== en sentit contrari: alenteix el cor, tanca la pupil·la, estreny els bronquis i ==activa la digestió==. És el sistema de la recuperació i l'estalvi (la migdiada després de dinar).", type: "concept" },
+    { id: "t6", images: [{"src":"images/sa2-fotos/s7-t2.jpg","caption":"Línia d'arribada: el cor s'adapta a l'esforç i després es recupera.","credit":"John Marino · CC0 · Wikimedia Commons"}], apartat: "3", heading: "L'enigma de la Mercè, resolt", text: "==Abans de sortir|r==, el cervell sap que començarà a córrer i el ==simpàtic== ja accelera el cor. Durant la ==cursa== domina el simpàtic. En ==arribar|g==, el parasimpàtic frena, però la FC baixa a ==poc a poc==: l'==adrenalina|o== és una hormona i triga minuts a desaparèixer de la sang.", type: "keyequation", badge: "🔗 Enigma 1 — peça clau per a l'informe" }
   ],
 
   graphicResources: [
-    { id: "Fig.1", apartat: "2", title: "La neurona", src: "/images/sa2-neurona.png", caption: "Les parts d'una neurona. Segueix amb el dit el camí del senyal elèctric, de les dendrites fins a l'extrem de l'axó.", note: "Dendrites (reben el senyal), soma, axó amb mielina (el condueix ràpid) i sinapsi (el passa a la neurona següent). La via elèctrica de mil·lisegons." },
-    { id: "Fig.2", apartat: "2", title: "La sinapsi: com es comuniquen les neurones", src: "/images/sa2-sinapsi.png", caption: "El punt on una neurona passa el missatge a la següent. Fixa't que no es toquen: hi ha un espai entre totes dues.", note: "La neurona presinàptica allibera neurotransmissors que travessen l'espai sinàptic fins a la postsinàptica. El pas químic del missatge." },
-    { id: "Fig.3", apartat: "3", before: true, title: "El ronyó com a filtre de la sang", src: "/images/sa2-s6-ronyo-marcadors.png", caption: "Cinc números sobre el camí de la sang i de l'orina, sense noms: és el dibuix de la teva fitxa. Els puntets són la urea; mira on n'hi ha i on ja no.", note: "① sang que arriba amb residus (els puntets són la urea) · ② ronyó · ③ sang ja filtrada · ④ urèter · ⑤ bufeta. Compte: aquí «neta» vol dir sense urea, no amb oxigen." },
-    { id: "Fig.4", apartat: "3", title: "La nefrona, de més a prop", src: "/images/sa2-s6-nefrona-a.png", caption: "Una ampliació de la unitat que filtra dins del ronyó, amb cinc números. És el dibuix que treballa la versió A; a les altres versions et pot servir per veure el filtre de més a prop.", note: "Només surt a la fitxa A (filtració i reabsorció numerades)." },
-    { id: "Fig.5", apartat: "3", title: "Les dues hormones del ronyó", src: "/images/sa2-s6-hormones-etiquetada.png", caption: "Dos esquemes, un per a cada hormona. Segueix cada fletxa i digues qui dóna l'ordre i qui l'obeeix.", note: "Esquerra (ADH): el cervell mana al ronyó retenir aigua i l'aigua torna a la sang. Dreta (EPO): el ronyó mana a la medul·la òssia fabricar eritròcits nous. Va després de la teoria perquè els rètols donen la resposta." }
+    { id: "Fig.1", apartat: "1", before: true, title: "El mapa del sistema nerviós", src: "/images/s6_mapa_sistema_nervios_buit.svg", caption: "És el dibuix de la teva fitxa: escriu el nom dins de cada casella (1 a 7) i al costat de cada número del cos (8 a 10).", note: "Sistema nerviós → SNC (encèfal i medul·la) i SNP (nervis) → somàtic (voluntari) i autònom (involuntari)." },
+    { id: "Fig.2", apartat: "1", title: "El mapa, complet", src: "/images/s6_mapa_sistema_nervios.svg", caption: "Comprova-hi el teu mapa. Compte: la medul·la és SNC encara que sigui fora del crani.", note: "Va després de la teoria perquè dona les respostes de la pregunta 1." },
+    { id: "Fig.3", apartat: "2", title: "El circuit d'una ordre", src: "/images/s6_circuit_ordre.svg", caption: "A: via voluntària (passa per l'encèfal, com al regle de l'E1). B: reflex (fa drecera per la medul·la, com al foc). Compta quants passos té cada camí.", note: "Es projecta a la posada en comú, després de les estacions." },
+    { id: "Fig.4", apartat: "3", title: "Accelerador i fre", src: "/images/s6_accelerador_fre_sna.svg", caption: "Esquerra: el simpàtic (accelerador). Dreta: el parasimpàtic (fre). Mateix número = mateix òrgan. Busca què fa cada costat al cor, a la pupil·la i a l'estómac.", note: "És el dibuix de la fitxa C. Les versions A i B fan la taula amb l'app «Accelerador i fre»." },
+    { id: "Fig.5", apartat: "3", before: true, title: "La FC de la Mercè en 4 fases", src: "/images/s6_merce_fases.svg", caption: "De 10 minuts abans de la sortida fins a 20 minuts després d'arribar. Escriu damunt de cada fase S si domina el simpàtic o P si domina el parasimpàtic.", note: "La mateixa cursa de la gràfica G1, retallada en 4 fases." }
   ],
+
+  appSrc: "/apps/app_sna.html",
+  appApartat: "3",
+  appNote: "Accelerador i fre: mou el control entre simpàtic i parasimpàtic i mira què passa al cor, la pupil·la, els bronquis, la digestió i el fetge. Fes-la servir per omplir la taula de la pregunta 9.",
 
   fitxaUrl: { A: "/fitxes/sa2-s6-fitxa-A.html", B: "/fitxes/sa2-s6-fitxa-B.html", C: "/fitxes/sa2-s6-fitxa-C.html" }, teoriaPdfUrl: "/teoria/sa2-s6-teoria.pdf",
 
   sessionMaterials: [
+    { id: "targetesEstacions", title: "Targetes de les 3 estacions (i full de rotació per al docent)", url: "/fitxes/sa2-s6-targetes-estacions.html", who: "docents: imprimir i plastificar; l'E1 funciona sense docent" },
+    { id: "dossierA", title: "Dossier «Entrenament per a l'informe» · A", url: "/fitxes/sa2-s7-dossier-A.html", who: "deures per a la S7 (versió A)" },
+    { id: "dossierB", title: "Dossier «Entrenament per a l'informe» · B", url: "/fitxes/sa2-s7-dossier-B.html", who: "deures per a la S7 (versió B)" },
+    { id: "dossierC", title: "Dossier «Entrenament per a l'informe» · C", url: "/fitxes/sa2-s7-dossier-C.html", who: "deures per a la S7 (versió C)" },
     { id: "fitxaAcollidaUR", title: "Fitxa de la sessió · acollida (urdú)", url: "/fitxes/sa2-s6-fitxa-acollida-UR.html", who: "alumnat d'acollida: mateixos apartats que la classe" },
     { id: "fitxaAcollidaAR", title: "Fitxa de la sessió · acollida (àrab)", url: "/fitxes/sa2-s6-fitxa-acollida-AR.html", who: "alumnat d'acollida: mateixos apartats que la classe" },
-    { id: "sortida", title: "Exit tiquet (versions A i B)", url: "/fitxes/sa2-s6-exit-ticket.html", who: "per al final de la sessió" },
-    { id: "sortidaC", title: "Exit tiquet (versió C)", url: "/fitxes/sa2-s6-exit-ticket-C.html", who: "per al final de la sessió" },
-    { id: "labVirtual", title: "Laboratori virtual (si has faltat a la pràctica)", url: "/labs/sa2/lab_s6_control.html", who: "per fer a casa si no vas poder fer la pràctica" }
+    { id: "dossierAcollidaUR", title: "Dossier «Entrenament per a l'informe» · acollida (urdú)", url: "/fitxes/sa2-s7-dossier-acollida-UR.html", who: "deures per a la S7 (alumnat d'acollida)" },
+    { id: "dossierAcollidaAR", title: "Dossier «Entrenament per a l'informe» · acollida (àrab)", url: "/fitxes/sa2-s7-dossier-acollida-AR.html", who: "deures per a la S7 (alumnat d'acollida)" },
+    { id: "sortida", title: "Full de sortida (versions A i B)", url: "/fitxes/sa2-s6-exit-ticket.html", who: "per al final de la sessió" },
+    { id: "sortidaC", title: "Full de sortida (versió C)", url: "/fitxes/sa2-s6-exit-ticket-C.html", who: "per al final de la sessió" },
+    { id: "labVirtual", title: "Laboratori virtual (si has faltat a la pràctica)", url: "/labs/sa2/lab_s6_control.html", who: "per fer a casa si no vas poder fer les estacions" }
   ],
 
   fitxaGuide: {
-    fitxaName: "Fitxa Sessió 6 — El sistema de control i l'equilibri intern",
+    fitxaName: "Fitxa Sessió 6 — Qui dona les ordres?",
     steps: [
       { apartat: "—", title: "Formulari de comprensió de la lectura", time: "5 min", phase: "engage", instruction: "Abans de començar la fitxa, fes el formulari de comprensió (Google Forms) de la lectura de la sessió 6 que havies de llegir a casa.", hints: [] },
-      { apartat: "0", title: "Repàs — el cor i la FC de les sessions 4 i 5", time: "8 min", phase: "engage", instruction: "Sol/a i amb les fitxes tancades, respon les preguntes de l'apartat 0. Després obre les fitxes de les sessions 4 i 5, comprova-ho i corregeix el que calgui.", hints: [] },
-      { apartat: "1", title: "Tres estacions — com dóna ordres el teu cos", time: "25 min", phase: "explore", explora: true, instruction: "Primer, sol/a i en 3 minuts: dibuixa la teva hipòtesi (per on surten els residus líquids) i respon les dues preguntes. No es corregeix: la compararàs al final. Després rota per les 3 estacions i omple-les a la fitxa. A: temps de reacció amb regle (5 proves per mà a les versions B i C, 3 a la A; de cm a ms). B: arc reflex en grup. C: targetes d'hormones.", hints: [
-        "Estació A: anota TOTES les distàncies sense arrodonir — la variabilitat és la dada interessant.",
-        "Estació C: llegeix primer la columna EFECTE; després decideix la glàndula i la situació."
+      { apartat: "↺", title: "Recollim els deures: les teves 3 FC en repòs", time: "5 min", phase: "engage", instruction: "Copia a la fitxa les teves 3 FC en repòs i calcula'n la mitjana. Les necessitaràs al dossier de l'informe. Si no les tens, faràs servir les dades de reserva (la Berta).", hints: [] },
+      { apartat: "1", title: "El mapa del sistema nerviós", time: "20 min", phase: "explica", instruction: "Completa el mapa (7 caselles i 3 parts del cos), classifica els 5 casos (SNC o SNP? ho controlo jo?) i resol el cas de l'esquiador.", hints: [
+        "SNC = qui decideix. SNP = els cables que porten els missatges.",
+        "L'esquiador: si el nervi és trencat, l'ordre surt del cervell però no arriba a la mà."
       ] },
-      { apartat: "2", title: "Dues vies de control: el nervi i l'hormona", time: "20 min", phase: "explica", instruction: "Llegeix la teoria, omple la taula comparativa (per on viatja, quant triga, quant dura, exemple) i respon la pregunta de la Mercè.", hints: [
-        "Via elèctrica pel nervi contra via química per la sang: quin recorregut és més curt?",
-        "La FC de la Mercè pujava ABANS d'arrencar: mira els temps de la teva taula i digues quina de les dues vies ho pot haver començat."
+      { apartat: "2", title: "El circuit d'una ordre", time: "35 min", phase: "explore", explora: true, instruction: "3 estacions de 10 min, seguint la targeta de cada una: E1 regle (sense docent), E2 cadena humana, E3 reflexos reals. Anota les dades a la fitxa. Després, a la posada en comú, ordena el circuit del foc i explica per quina raó el reflex és més ràpid.", hints: [
+        "E1: anota TOTES les distàncies, sense arrodonir.",
+        "Compara les dues rondes de l'E2: per on passava el missatge en cadascuna?"
       ] },
-      { apartat: "3", title: "El sistema excretor: el ronyó et manté net per dins", time: "30 min", phase: "explica", instruction: "Escriu el nom de cada número del dibuix i comprova-ho amb la llegenda. Explica per quina raó el ronyó és un filtre selectiu i connecta pulmons i ronyó. Després llegeix el dibuix de les hormones, resol els casos de la Júlia i el Pau i completa la cadena de l'EPO fins al cansament.", hints: [
-        "Un residu és un gas i els altres van dissolts a la sang. Per on pot sortir cadascun?",
-        "Compte: aquí «sang neta» vol dir sense urea, no amb oxigen.",
-        "ADH: en fabriques més quan beus molt o quan beus poc? Per quina raó?"
+      { apartat: "3", title: "Accelerador i fre", time: "30 min", phase: "elabora", instruction: "Omple la taula simpàtic/parasimpàtic (A i B amb l'app de sota; C amb el dibuix de la fitxa). Després marca amb S o P les 4 fases de la FC de la Mercè, resol el seu enigma i digues qui mana en 4 situacions.", hints: [
+        "Simpàtic = prepara per fugir o competir. Parasimpàtic = recuperar i fer la digestió.",
+        "Per quina raó la FC baixa a poc a poc? L'adrenalina és un nervi o una hormona?"
       ] },
-      { apartat: "4", title: "Integració: com es manté estable el medi intern", time: "15 min", phase: "elabora", instruction: "Completa el bucle de l'aigua i digues quin sistema de l'apartat 2 fa servir. Tanca el cas del Marc Fontana amb dues dades de la seva analítica i respon la reflexió sobre l'EPO i el dopatge.", hints: [
-        "Homeòstasi = mantenir estable el medi intern. Fixa't que l'efecte del bucle apaga la causa que l'havia engegat.",
-        "L'analítica del Marc és a la teva fitxa de la sessió 3, apartat 3. Tria dues dades que estiguin fora del rang.",
-        "Si hagués estat el ronyó, quin valor de l'analítica hauria canviat? Busca'l al vocabulari del principi de la fitxa."
-      ] },
-      { apartat: "—", title: "Torna als objectius i full de sortida", time: "8 min", phase: "elabora", instruction: "Marca a la fitxa els objectius que has après, compara el teu dibuix de l'apartat 1 amb el que saps ara i anota què encara et preguntes. Després fes el full de sortida en paper.", hints: [] }
+      { apartat: "—", title: "Torna als objectius i full de sortida", time: "10 min", phase: "elabora", instruction: "Marca a la fitxa els objectius que ja saps fer. Després fes el full de sortida en paper, individual. Abans de marxar, recull el dossier dels deures.", hints: [] }
     ]
   },
   exitTicketType: "paper",
   exitTicketQuestions: [
-    { id: "q1", type: "multiple", text: "Posa en ordre de velocitat: hormona / nervi / reflex", options: ["Reflex (ms) < Nervi voluntari (ms-seg) < Hormona (seg-min)", "Hormona < Nervi < Reflex", "Tots tres actuen a la mateixa velocitat", "Nervi < Reflex < Hormona"], correct: 0 },
-    { id: "q2", type: "open", text: "Per quina raó l'adrenalina inhibeix la digestió durant l'exercici físic intens? Usa el concepte de 'prioritat de recursos'.", hint: "El cos no pot donar molta sang als músculs i a l'intestí alhora. Si està fugint o competint, quin dels dos prioritza?" },
-    { id: "q3", type: "open", text: "Per quina raó l'orina és més fosca quan beus poca aigua? Connecta-ho amb l'ADH i el ronyó.", hint: "Quan en falta, l'ADH ordena al ronyó retenir aigua. Si retens aigua, l'orina queda més diluïda o més concentrada?" }
+    { id: "q1", type: "open", text: "Toques una olla calenta: la mà es retira i després notes el dolor. Escriu els 5 passos del circuit. Per quina raó la mà es mou abans del dolor?", hint: "receptor → nervi sensitiu → medul·la → nervi motor → múscul. L'encèfal se n'assabenta…" },
+    { id: "q2", type: "open", text: "En Pol diu: «Els nervis que acceleren el cor són voluntaris, perquè són nervis.» Corregeix-lo amb SNP, somàtic i autònom.", hint: "Tots els nervis són SNP. Però n'hi ha que obeeixen la voluntat i n'hi ha que…" },
+    { id: "q3", type: "open", text: "1 min abans de la sortida, la Mercè ja té 90 bat/min (repòs: 65). Qui ho fa i per quina raó? Per quina raó en arribar no torna a 65 de cop?", hint: "El cervell sap que començarà a córrer. L'adrenalina és una hormona: va per la sang i…" }
   ],
   homework: {
-    readingNext: {
-      session: 7,
-      text: "Llegeix la lectura de la Sessió 7. A l'inici de la propera sessió faràs el formulari de comprensió (Google Forms).",
-      pdfUrl: "/lectures/sa2-s7-lectura.pdf",
-      easyUrl: "/lectures/sa2-s7-lectura-FACIL.pdf",
-    }, description: "Durant un dia, anota a la fitxa quants gots d'aigua beus i de quin color és la teva orina (4 moments). A més, NO t'oblidis les dades de FC en repòs dels 3 matins de la sessió passada: són NECESSÀRIES per a la Sessió 7." },
+    description: "Dossier «Entrenament per a l'informe» (el reps avui, unes 1 h 30 min a casa, repartida en uns quants dies). Hi practiques els 5 passos de l'informe amb casos de tota la unitat (el Marc, en Nil, les teves dades) i hi ha la lectura del sistema excretor. A la S7, els primers 10 min el revisareu en parelles; després faràs sol o sola l'informe d'un cas nou i el podràs consultar.",
+    note: "Porta a la S7 el dossier fet, les teves 3 FC en repòs i totes les fitxes de la SA2."
+  },
   recoveryInstructions: [
-    "Apartat 0: fes el repàs de memòria i comprova-ho amb les teves fitxes de les sessions 4 i 5",
-    "Apartat 1: dibuixa la teva hipòtesi i respon les dues preguntes. Després fes el test de temps de reacció a casa: que algú et deixi caure un regle de 30 cm sense avisar; anota on l'agafes, 5 vegades amb cada mà",
-    "Apartat 1: fes la pràctica al laboratori virtual (botó de sota) i copia el resum a la fitxa",
-    "Apartats 2, 3 i 4: llegeix la teoria de cada apartat en aquesta pàgina i omple la fitxa en el mateix ordre",
-    "Torna als objectius i compara la teva hipòtesi de l'apartat 1 amb el que saps ara",
-    "Recorda: necessites les dades de FC en repòs dels 3 matins per a la Sessió 7"
+    "Apartat 1: llegeix la teoria d'aquest apartat i completa el mapa i els casos de la fitxa",
+    "Apartat 2: fes el test del regle a casa (que algú te'l deixi caure sense avisar, 5 vegades amb cada mà) o fes la pràctica al laboratori virtual (botó de sota)",
+    "Apartat 2: mira el dibuix del circuit i ordena els 5 passos del reflex del foc",
+    "Apartat 3: fes servir l'app «Accelerador i fre» per omplir la taula i marca amb S o P les 4 fases de la gràfica de la Mercè",
+    "Recull el dossier dels deures: el necessites per a la S7"
   ],
   recoveryLinks: [{ label: "Laboratori virtual de la pràctica", url: "/labs/sa2/lab_s6_control.html", icon: "🧪" }],
-  oaLinks: ["OA4"], competencies: ["CE1", "CE2", "CE3", "CE4"]
+  oaLinks: ["OA3", "OA4"], competencies: ["CE1", "CE2", "CE3", "CE4"]
 }

@@ -4,7 +4,7 @@ export const sa3s4 = {
   sessionNumber: 4, biome: "sa3", duration: "2h",
   engageImage: "/images/sa3-s4-farmacs.jpg",
 
-  engageQuestion: "La teva mare et dóna un antibiòtic perquè tens grip. El teu pare et diu que no el prenguis. Qui té raó? I per quina raó costa tant deixar una addicció: és només qüestió de «voluntat»?",
+  engageQuestion: "La teva mare et dona un antibiòtic perquè tens grip. El teu pare et diu que no el prenguis. Qui té raó? I per quina raó costa tant deixar una addicció: és només qüestió de «voluntat»?",
   engageContext: "Avui passaràs per les estacions de medicaments, dissenyaràs un assaig per saber si un fàrmac funciona de debò i entraràs a la sinapsi per veure què hi fa una droga. Acabaràs planificant amb el teu grup la campanya que presentareu a la S5.",
 
   // NO es renderitza al web: guió del docent (logística, temps,

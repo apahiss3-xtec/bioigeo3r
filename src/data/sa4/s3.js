@@ -120,7 +120,7 @@ export const sa4s3 = {
     "Fitxa de la teva versió, amb la graella de casos i la figura F1"
   ],
 
-  // Material físic que la sessió dóna per existent (comprovació transversal 'ah').
+  // Material físic que la sessió dona per existent (comprovació transversal 'ah').
   sessionMaterials: [
     { id: "M1", title: "Targetes de casos (8 casos retallables)", url: "/fitxes/sa4-s3-targetes-casos.html", who: "un joc per grup de 3-4" },
     { id: "M2", title: "Cartell: acord d'aula + pauta d'argumentació", url: "/fitxes/sa4-s3-cartell-acord.html", who: "es penja a l'aula i queda visible tota la sessió" },
@@ -142,7 +142,7 @@ export const sa4s3 = {
       id: "t2",
       apartat: "2",
       heading: "La ciència ==descriu==; la societat ==decideix==",
-      text: "La ciència dóna una ==definició biològica== d'embrió: l'estadi que va del ==zigot== fins a la ==vuitena setmana==; a partir d'aquí se'n diu ==fetus==. El que la ciència ==SÍ que pot dir|g==: quantes cèl·lules hi ha el cinquè dia, quan es tanca el tub neural, quan comença a bategar el cor. Tot això es pot ==mirar i comprovar==. El que la ciència ==NO pot dir|r==: ==quan comença a haver-hi una «persona»==, ni si l'avortament és acceptable o no ho és. «Persona» ==no és cap mesura biològica|o==: és una ==valoració==, i és de cada persona i de la societat, que ho debat i ho decideix ==amb lleis, no amb un microscopi==. Aquí ningú no et dirà què has de pensar: el que s'aprèn és a reconèixer ==quin tipus de pregunta|g== tens al davant.",
+      text: "La ciència dona una ==definició biològica== d'embrió: l'estadi que va del ==zigot== fins a la ==vuitena setmana==; a partir d'aquí se'n diu ==fetus==. El que la ciència ==SÍ que pot dir|g==: quantes cèl·lules hi ha el cinquè dia, quan es tanca el tub neural, quan comença a bategar el cor. Tot això es pot ==mirar i comprovar==. El que la ciència ==NO pot dir|r==: ==quan comença a haver-hi una «persona»==, ni si l'avortament és acceptable o no ho és. «Persona» ==no és cap mesura biològica|o==: és una ==valoració==, i és de cada persona i de la societat, que ho debat i ho decideix ==amb lleis, no amb un microscopi==. Aquí ningú no et dirà què has de pensar: el que s'aprèn és a reconèixer ==quin tipus de pregunta|g== tens al davant.",
       type: "concept",
       image: "/images/sa4-s3-frontera-ciencia-valors.svg",
       imageCaption: "La fletxa taronja va en un sol sentit: les dades entren al debat i el fan millor, però no el decideixen. No hi ha cap fletxa de tornada."

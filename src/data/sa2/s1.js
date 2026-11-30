@@ -26,7 +26,7 @@ export const sa2s1 = {
       "Identifico els 4 macronutrients (hidrats, greixos, proteïnes, vitamines/minerals) i la seva funció principal al cos.",
       "Explico la cadena glucosa → mitocondri → ATP i per quina raó mengem hidrats com a combustible ràpid.",
       "Relaciono el ferro amb la hemoglobina i la hemoglobina amb el transport d'O₂.",
-      "Interpreto el resultat del test de lugol i explico per quina raó dóna fals negatiu amb la fructosa."
+      "Interpreto el resultat del test de lugol i explico per quina raó dona fals negatiu amb la fructosa."
     ],
     C: [
       "Nomeno 3 nutrients i associo cada un a un aliment concret.",
@@ -39,7 +39,7 @@ export const sa2s1 = {
   // ── BASTIMENT/REPTE PER APARTAT ──────────────────────────
   apartatExtras: {
     "1": {
-      scaffold: "Completa la taula: si el lugol canvia a blau-negre → hi ha ______. Si NO canvia → no hi ha ______. La poma dóna negatiu: el test del iode detecta el ______, i el sucre de la poma és un altre tipus d'hidrat.",
+      scaffold: "Completa la taula: si el lugol canvia a blau-negre → hi ha ______. Si NO canvia → no hi ha ______. La poma dona negatiu: el test del iode detecta el ______, i el sucre de la poma és un altre tipus d'hidrat.",
       challenge: "Dissenya un test diferent del del iode per detectar greixos sense paper de cuina. Defineix: (a) control positiu, (b) control negatiu, (c) variable que mesuraràs. Quines limitacions tindria el teu test?"
     },
     "2": {
@@ -139,7 +139,7 @@ export const sa2s1 = {
       { apartat: "0", title: "Idees prèvies — i dos misteris a la paret", time: "10 min", phase: "engage", instruction: "Sol o sola, omple l'apartat 0: quins nutrients coneixes, quina diferència hi ha entre un nutrient i un aliment, dibuixa què li passa a un tros de pa dins el cos i escriu la teva predicció. Després llegeix qui és la Mercè. No es corregeix ara.", hints: [] },
       { apartat: "1", title: "Laboratori — què s'amaga dins els aliments", time: "35 min", phase: "explore", explora: true, instruction: "En grups de 4, escriu la hipòtesi i la predicció de cada aliment. Durant els tests, omple la taula de l'apartat 1: què observes amb el iode i amb el paper. Al final, respon el «Pensa-hi» de la poma.", hints: [
         "Anota la teva hipòtesi ABANS de fer cada test: després compara-la amb el resultat.",
-        "Si un aliment dóna un resultat que no esperaves, no l'esborris: aquest és el cas interessant per pensar-hi.",
+        "Si un aliment dona un resultat que no esperaves, no l'esborris: aquest és el cas interessant per pensar-hi.",
         "Per a la poma, pregunta't què detecta exactament aquest test."
       ] },
       { apartat: "2", title: "Els cinc nutrients i per a què serveixen", time: "25 min", phase: "explica", instruction: "Amb el professor o la professora, llegeix «Per què mengem?» i omple la taula de l'apartat 2: funció, exemple d'aliment i funció a la cèl·lula de cada nutrient.", hints: [
@@ -149,7 +149,7 @@ export const sa2s1 = {
       { apartat: "3", title: "Detectius d'etiquetes", time: "25 min", phase: "elabora", instruction: "En grup, analitza l'etiqueta que t'ha tocat i omple la taula de l'apartat 3. Al final, decideix quin seria un bon combustible per a la Mercè i per quina raó.", hints: [
         "Mira sempre la columna «per 100 g»: així pots comparar productes diferents.",
         "«Dels quals» forma part de la línia de sobre: no ho sumis com si fos un nutrient nou.",
-        "Per calcular el % d'energia: 1 g d'hidrats dóna 4 kcal i 1 g de greix, 9 kcal.",
+        "Per calcular el % d'energia: 1 g d'hidrats dona 4 kcal i 1 g de greix, 9 kcal.",
         "Per al combustible de la Mercè, pensa què necessiten els seus músculs durant una cursa de 10 km."
       ] }
     ]
@@ -158,7 +158,7 @@ export const sa2s1 = {
   exitTicketType: "paper",
   exitTicketQuestions: [
     { id: "q1", type: "open", text: "La Mercè corre 10 km. Explica per quina raó necessita sobretot hidrats durant la cursa. Usa la connexió glucosa → mitocondri → ATP.", hint: "Estructura: comença per «Quan la Mercè corre, els seus músculs…» i acaba dient què obté la cèl·lula al final." },
-    { id: "q2", type: "open", text: "El test del iode dóna negatiu amb la poma. Significa que no té hidrats? Explica per quina raó sí o per quina raó no.", hint: "Estructura: digues primer què detecta el test i després què té la poma. La resposta és «sí» o «no» + una raó." },
+    { id: "q2", type: "open", text: "El test del iode dona negatiu amb la poma. Significa que no té hidrats? Explica per quina raó sí o per quina raó no.", hint: "Estructura: digues primer què detecta el test i després què té la poma. La resposta és «sí» o «no» + una raó." },
     { id: "q3", type: "multiple", text: "Quin és el nutrient que fabrica la membrana cel·lular?", options: ["Greixos (fosfolípids)", "Hidrats de carboni", "Proteïnes", "Vitamines"], correct: 0 }
   ],
 

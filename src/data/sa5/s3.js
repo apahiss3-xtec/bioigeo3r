@@ -53,7 +53,7 @@ export const sa5s3 = {
       },
       {
         kind: "write",
-        text: "Quina diferència creus que hi ha entre un mineral i una roca? Dóna un exemple de cadascun i explica com els reconeixeries.",
+        text: "Quina diferència creus que hi ha entre un mineral i una roca? Dona un exemple de cadascun i explica com els reconeixeries.",
         starter: "Un mineral és... Per exemple... Una roca és... Per exemple..."
       },
       {

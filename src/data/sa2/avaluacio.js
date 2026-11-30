@@ -185,7 +185,7 @@ export const sa2Avaluacio = {
         correct: 0,
         feedback: {
           correct: "Molt bé. Combina combustible ràpid (la glucosa dels hidrats) i combustible dens per a esforç llarg (els greixos): just el que demana una jornada d'escalada.",
-          wrong: "Repassa els nutrients de S1: quin dóna energia ràpida i quin en dóna molta però a poc a poc? Per a una jornada llarga interessen tots dos."
+          wrong: "Repassa els nutrients de S1: quin dona energia ràpida i quin en dona molta però a poc a poc? Per a una jornada llarga interessen tots dos."
         }
       }
     ]

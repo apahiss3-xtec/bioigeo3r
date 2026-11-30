@@ -43,7 +43,7 @@ export const sa1s1 = {
   apartatExtras: {
     "1": {
       challenge:
-        "El mitocondri té el seu PROPI ADN, diferent del del nucli. Quina pista et dóna això sobre el seu origen? Connecta-ho amb la idea de Lynn Margulis."
+        "El mitocondri té el seu PROPI ADN, diferent del del nucli. Quina pista et dona això sobre el seu origen? Connecta-ho amb la idea de Lynn Margulis."
     },
     "2": {
       scaffold:

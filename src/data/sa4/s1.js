@@ -105,7 +105,7 @@ export const sa4s1 = {
     "Fitxa de la teva versió, amb la pregunta investigadora i l'espai per dibuixar l'arbre"
   ],
 
-  // Material físic que la sessió dóna per existent (comprovació transversal 'ah').
+  // Material físic que la sessió dona per existent (comprovació transversal 'ah').
   sessionMaterials: [
     { id: "M1", title: "Targetes del cladograma (10 espècies + 9 caràcters)", url: "/fitxes/sa4-s1-targetes-cladograma.html", who: "1 joc per grup de 4" },
     { id: "M3", title: "Full de sortida (versions A i B)", url: "/fitxes/sa4-s1-full-sortida.html", who: "es reparteix als últims 7 minuts" },
@@ -135,7 +135,7 @@ export const sa4s1 = {
       id: "t3",
       apartat: "2",
       heading: "La ==ciència canvia==: classificacions provisionals",
-      text: "Els dos casos que us han fet dubtar amb les targetes es resolen aquí. (a) La ==serp== no té quatre extremitats, però els seus avantpassats sí que en tenien: les va ==perdre|o==, i algunes serps encara conserven un trosset d'os de la pelvis. Un caràcter que es perd pot enganyar si només mires la forma del cos. (b) ==Goril·la o ximpanzé?== Amb les targetes queden ==empatats|o==; el desempat el dóna l'==ADN|p==. Quan es va poder llegir l'ADN, molts arbres construïts només amb morfologia ==van canviar|o==. No és que abans estiguessin 'malament': és que la ciència ==millora amb proves noves|g==.",
+      text: "Els dos casos que us han fet dubtar amb les targetes es resolen aquí. (a) La ==serp== no té quatre extremitats, però els seus avantpassats sí que en tenien: les va ==perdre|o==, i algunes serps encara conserven un trosset d'os de la pelvis. Un caràcter que es perd pot enganyar si només mires la forma del cos. (b) ==Goril·la o ximpanzé?== Amb les targetes queden ==empatats|o==; el desempat el dona l'==ADN|p==. Quan es va poder llegir l'ADN, molts arbres construïts només amb morfologia ==van canviar|o==. No és que abans estiguessin 'malament': és que la ciència ==millora amb proves noves|g==.",
       type: "epistemic",
       badge: "🔬 Reflexió científica"
     }
@@ -182,7 +182,7 @@ export const sa4s1 = {
   exitTicketType: "paper",
   exitTicketNote: "El full de sortida va en un FULL A PART (no és dins la fitxa), es fa individualment i sense ajuda els últims 7 minuts, i es recull. Porta les mateixes tres preguntes a les tres versions; la versió C les té bastides (amb els mateixos quatre passos OBSERVO→EM PREGUNTO→CONNECTO→DEDUEIXO que la fitxa) i la versió A hi afegeix una quarta pregunta. NO hi ha cap pregunta sobre el contingut de la bústia: el full porta el nom i es recull, i la bústia és anònima.",
   exitTicketQuestions: [
-    { id: "q1", type: "open", text: "Dóna dos caràcters que compartim amb un ximpanzé i un que ens diferencia. Per quina raó l'humà és un animal?", hint: "Pensa en els caràcters de les targetes que compartim amb la resta d'animals i que el pi no té. (Compte: les tres funcions vitals no serveixen per a aquesta pregunta — també les fa el pi.)" },
+    { id: "q1", type: "open", text: "Dona dos caràcters que compartim amb un ximpanzé i un que ens diferencia. Per quina raó l'humà és un animal?", hint: "Pensa en els caràcters de les targetes que compartim amb la resta d'animals i que el pi no té. (Compte: les tres funcions vitals no serveixen per a aquesta pregunta — també les fa el pi.)" },
     { id: "q2", type: "open", text: "Uns científics llegeixen l'ADN d'un animal que avui hem col·locat molt lluny de nosaltres i descobreixen que és un parent proper. Què li passa a l'arbre que has fet avui? Vol dir que l'has fet malament?", hint: "Pensa en què va passar amb la serp i amb l'empat goril·la/ximpanzé." },
     { id: "q3", type: "open", text: "De dues preguntes-model impreses al full («per quina raó surten grans a la cara a la nostra edat?» i «a quina edat és millor tenir la primera parella?»), quina pot respondre la ciència i quina no? Com ho has decidit?", hint: "Pregunta't si es podria comprovar amb una dada o un experiment." }
   ],

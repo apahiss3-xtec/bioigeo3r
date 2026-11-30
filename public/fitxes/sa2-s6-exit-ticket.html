@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exit Ticket · SA2 · Sessió 6 · El sistema de control i l'equilibri intern</title>
+<title>Exit Ticket · SA2 · Sessió 6 · Qui dona les ordres?</title>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -81,9 +81,6 @@ span[contenteditable]{display:inline-block;}
 .q-tag.real{color:var(--orange);border-color:var(--orange);}
 .q-tag.repte{color:var(--yellow-ink);border-color:var(--yellow);}
 .q-hint{font-size:9px;color:var(--muted);font-style:italic;margin:0 0 2px 27px;line-height:1.3;}
-.opt-list{margin:1px 0 2px 27px;display:flex;flex-direction:column;gap:2px;}
-.opt{display:flex;gap:6px;align-items:flex-start;font-size:10.5px;line-height:1.3;}
-.opt .box{flex:0 0 13px;width:13px;height:13px;border:1.5px solid var(--purple-light);border-radius:3px;margin-top:1px;}
 .cut-line{display:flex;align-items:center;justify-content:center;gap:10px;margin:7px 0;}
 .cut-line::before,.cut-line::after{content:"";flex:1;border-top:2px dashed #b0a4d8;}
 .cut-line span{font-family:'Inter',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
@@ -131,81 +128,70 @@ span[contenteditable]{display:inline-block;}
       <div class="eh-main">
 
         <div class="eh-top">
-          <span class="t-title" contenteditable="true">El sistema de control i l'equilibri intern</span>
-          <span class="t-sa" contenteditable="true">SA2 · Sessió 6 de 7 · El sistema de control i l'equilibri intern</span>
-          <span class="t-note" contenteditable="true">l'únic full que recullo · versions A i B</span>
+          <span class="t-title" contenteditable="true">Qui dona les ordres?</span>
+          <span class="t-sa" contenteditable="true">SA2 · Sessió 6 de 7 · El sistema nerviós</span>
+          <span class="t-note" contenteditable="true">l'únic full que recullo</span>
         </div>
 
         <div class="id-bar deletable">
           <div class="del-btn" onclick="deleteEl(this)">✕</div>
           <span class="lbl">Nom:</span><span class="input-span" contenteditable="true"></span>
           <span class="lbl">Data:</span><span class="input-span data-span" contenteditable="true"></span>
-          <span class="aval">avaluació: <span class="scale-mini">NA · AS · AN · AE</span></span>
+          <span class="aval">avaluació: <span class="scale-mini">NA · AS · AN · AE</span> &nbsp;·&nbsp; versió A / B</span>
         </div>
 
-        <div class="crit-bar"><span class="ck">📐 Criteri avaluat</span><b contenteditable="true">1.2 · 5.3</b></div>
+        <div class="crit-bar"><span class="ck">📐 Criteris avaluats</span><b contenteditable="true">1.2 · 3.1 · 3.5</b></div>
 
         <div class="exit-body">
 
-          <!-- ── DUA: paraules clau (costat) + definicions en CATALÀ ── -->
           <div class="voc-box deletable">
             <div class="del-btn" onclick="deleteEl(this)">✕</div>
             <div class="voc-keys">
               <span class="vk-title">🧰 Paraules</span>
-              <span class="chip">reflex</span>
-              <span class="chip">hormona</span>
-              <span class="chip">adrenalina</span>
-              <span class="chip">ADH</span>
+              <span class="chip">SNC</span>
+              <span class="chip">SNP</span>
+              <span class="chip">somàtic / autònom</span>
+              <span class="chip">simpàtic</span>
             </div>
             <div class="voc-defs">
               <span class="vd-title">Què volen dir</span>
               <dl class="voc">
-                <dt>reflex</dt><dd>resposta molt ràpida i automàtica dels nervis (mil·lisegons), sense pensar.</dd>
-                <dt>hormona</dt><dd>missatger químic que viatja per la <strong>sang</strong>; és més lent (segons-minuts) però dura més.</dd>
-                <dt>adrenalina</dt><dd>hormona de l'alerta: puja la freqüència cardíaca, envia sang als músculs i <strong>frena la digestió</strong>.</dd>
-                <dt>ADH</dt><dd>hormona que ordena al <strong>ronyó</strong> retenir aigua quan en falta.</dd>
+                <dt>SNC</dt><dd>l'encèfal i la medul·la espinal: <strong>decideixen</strong>.</dd>
+                <dt>SNP</dt><dd>els nervis: <strong>porten</strong> els missatges.</dd>
+                <dt>somàtic / autònom</dt><dd>els nervis que obeeixen la voluntat / els que funcionen <strong>sols</strong>.</dd>
+                <dt>simpàtic</dt><dd>l'accelerador; fa alliberar <strong>adrenalina</strong> (una hormona).</dd>
               </dl>
             </div>
           </div>
 
-          <!-- P1: ordre de velocitat nervi/reflex/hormona (s6.js q1) -->
           <div class="q deletable">
             <div class="del-btn" onclick="deleteEl(this)">✕</div>
             <div class="q-head">
               <div class="q-num">1</div>
-              <div class="q-text"><span contenteditable="true">Marca l'ordre correcte, del <strong>més ràpid</strong> al <strong>més lent</strong>:</span><span class="q-tag">concepte</span></div>
+              <div class="q-text"><span contenteditable="true">Toques una olla calenta: la mà es retira i <strong>després</strong> notes el dolor. Escriu els 5 passos del circuit. Per quina raó la mà es mou abans del dolor?</span><span class="q-tag">aplicació</span></div>
             </div>
-            <div class="opt-list">
-              <div class="opt"><span class="box"></span><span contenteditable="true">Reflex (ms) &lt; Nervi voluntari, quan tu decideixes moure't (ms–seg) &lt; Hormona (seg–min)</span></div>
-              <div class="opt"><span class="box"></span><span contenteditable="true">Hormona &lt; Nervi &lt; Reflex</span></div>
-              <div class="opt"><span class="box"></span><span contenteditable="true">Tots tres actuen a la mateixa velocitat</span></div>
-              <div class="opt"><span class="box"></span><span contenteditable="true">Nervi &lt; Reflex &lt; Hormona</span></div>
-            </div>
+            <div class="q-hint" contenteditable="true">Pregunta 7 de la fitxa i ronda 2 de l'E2: per on passa el missatge del reflex?</div>
+            <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
           </div>
 
-          <!-- P2: adrenalina inhibeix digestió — prioritat de recursos (s6.js q2) -->
           <div class="q deletable">
             <div class="del-btn" onclick="deleteEl(this)">✕</div>
             <div class="q-head">
               <div class="q-num">2</div>
-              <div class="q-text"><span contenteditable="true">Per quina raó l'<strong>adrenalina</strong> atura la <strong>digestió</strong> durant un exercici físic intens? Usa la idea de <strong>«prioritat de recursos»</strong>.</span><span class="q-tag real">vida real</span></div>
+              <div class="q-text"><span contenteditable="true">En Pol diu: «Els nervis que acceleren el cor són voluntaris, perquè són nervis.» Corregeix-lo amb <em>SNP</em>, <em>somàtic</em> i <em>autònom</em>.</span><span class="q-tag">aplicació</span></div>
             </div>
-            <div class="q-hint" contenteditable="true">Pista: la sang que arriba a un òrgan és limitada. Pensa a què li serveix més al cos en aquell moment.</div>
-            <div class="wline" contenteditable="true"></div>
-            <div class="wline" contenteditable="true"></div>
-            <div class="wline" contenteditable="true"></div>
+            <div class="q-hint" contenteditable="true">Tots els nervis són SNP. Però n'hi ha que obeeixen la voluntat i n'hi ha que…</div>
+            <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
           </div>
 
-          <!-- P3: orina fosca — ADH + ronyó (s6.js q3) -->
           <div class="q deletable" style="margin-bottom:2px">
             <div class="del-btn" onclick="deleteEl(this)">✕</div>
             <div class="q-head">
               <div class="q-num">3</div>
-              <div class="q-text"><span contenteditable="true">Per quina raó l'<strong>orina</strong> és més fosca quan beus <strong>poca aigua</strong>? Connecta-ho amb l'<strong>ADH</strong> i el <strong>ronyó</strong>.</span><span class="q-tag real">vida real</span></div>
+              <div class="q-text"><span contenteditable="true">1 min abans de la sortida, la Mercè ja té <strong>90 bat/min</strong> (repòs: 65). Qui ho fa i per quina raó? Per quina raó en arribar no torna a 65 de cop?</span><span class="q-tag real">vida real</span></div>
             </div>
-            <div class="q-hint" contenteditable="true">Pista: si el ronyó es queda l'aigua, què li queda a l'orina?</div>
-            <div class="wline" contenteditable="true"></div>
-            <div class="wline" contenteditable="true"></div>
+            <div class="q-hint" contenteditable="true">El cervell sap que començarà a córrer. L'adrenalina és una hormona: va per la sang i…</div>
+            <div class="wline" contenteditable="true"></div><div class="wline" contenteditable="true"></div>
           </div>
 
         </div><!-- .exit-body -->

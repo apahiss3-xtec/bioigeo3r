@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Full de sortida (C) · SA2 · Sessió 6 · El sistema de control i l'equilibri intern</title>
+<title>Exit Ticket · SA2 · Sessió 6 · Qui dona les ordres?</title>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -81,9 +81,6 @@ span[contenteditable]{display:inline-block;}
 .q-tag.real{color:var(--orange);border-color:var(--orange);}
 .q-tag.repte{color:var(--yellow-ink);border-color:var(--yellow);}
 .q-hint{font-size:9px;color:var(--muted);font-style:italic;margin:0 0 2px 27px;line-height:1.3;}
-.opt-list{margin:1px 0 2px 27px;display:flex;flex-direction:column;gap:2px;}
-.opt{display:flex;gap:6px;align-items:flex-start;font-size:10.5px;line-height:1.3;}
-.opt .box{flex:0 0 13px;width:13px;height:13px;border:1.5px solid var(--purple-light);border-radius:3px;margin-top:1px;}
 .cut-line{display:flex;align-items:center;justify-content:center;gap:10px;margin:7px 0;}
 .cut-line::before,.cut-line::after{content:"";flex:1;border-top:2px dashed #b0a4d8;}
 .cut-line span{font-family:'Inter',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
@@ -98,16 +95,6 @@ span[contenteditable]{display:inline-block;}
   [contenteditable]:hover,[contenteditable]:focus{background:transparent!important;box-shadow:none!important;}
   .wline{background:transparent;}
 }
-
-/* ── nivell C: encerclar, forats i banc de paraules ── */
-.circ-row { font-size:11px; line-height:2.0; margin:3px 0; }
-.circ-opt { display:inline-block; border:1.4px dashed #b9aed6; border-radius:14px; padding:1px 9px; margin:0 2px; background:#fff; }
-.frase-c { font-size:11px; line-height:2.0; margin:4px 0; }
-.blank { display:inline-block; min-width:70px; border-bottom:1.5px solid #C8C2DD; height:15px; vertical-align:bottom; }
-.blank-s { min-width:52px; }
-.wbank { border:1.4px solid #d8cff0; background:#faf8ff; border-radius:8px; padding:5px 8px; margin-top:5px; }
-.wbank .wb-t { font-size:9px; font-weight:900; color:#4a3a78; letter-spacing:.4px; text-transform:uppercase; }
-.wbank .chip { display:inline-block; border:1.2px solid #c9bde8; border-radius:12px; padding:1px 8px; margin:2px 3px 0 0; font-size:10px; background:#fff; }
 
 .crit-bar{display:flex;align-items:baseline;gap:6px;padding:2px 12px;background:#fff;border-bottom:1px solid var(--rule);font-family:'Inter',sans-serif;font-size:8px;color:var(--muted);line-height:1.35;}
 .crit-bar b{font-size:9px;color:var(--purple-ink);letter-spacing:.02em;}
@@ -141,66 +128,73 @@ span[contenteditable]{display:inline-block;}
       <div class="eh-main">
 
         <div class="eh-top">
-          <span class="t-title" contenteditable="true">El sistema de control i l'equilibri intern</span>
-          <span class="t-sa" contenteditable="true">SA2 · Sessió 6 de 7 · El sistema de control i l'equilibri intern</span>
-          <span class="t-note" contenteditable="true">l'únic full que recullo · versió C</span>
+          <span class="t-title" contenteditable="true">Qui dona les ordres?</span>
+          <span class="t-sa" contenteditable="true">SA2 · Sessió 6 de 7 · El sistema nerviós</span>
+          <span class="t-note" contenteditable="true">l'únic full que recullo</span>
         </div>
 
         <div class="id-bar deletable">
           <div class="del-btn" onclick="deleteEl(this)">✕</div>
           <span class="lbl">Nom:</span><span class="input-span" contenteditable="true"></span>
           <span class="lbl">Data:</span><span class="input-span data-span" contenteditable="true"></span>
-          <span class="aval">avaluació: <span class="scale-mini">NA · AS · AN · AE</span></span>
+          <span class="aval">avaluació: <span class="scale-mini">NA · AS · AN · AE</span> &nbsp;·&nbsp; versió C</span>
         </div>
 
-        <div class="crit-bar"><span class="ck">📐 Criteri avaluat</span><b contenteditable="true">1.2 · 5.3</b></div>
+        <div class="crit-bar"><span class="ck">📐 Criteris avaluats</span><b contenteditable="true">1.2 · 3.1 · 3.5</b></div>
 
         <div class="exit-body">
 
-          <!-- ── DUA: paraules clau (costat) + definicions en CATALÀ ── -->
           <div class="voc-box deletable">
             <div class="del-btn" onclick="deleteEl(this)">✕</div>
             <div class="voc-keys">
               <span class="vk-title">🧰 Paraules</span>
-              <span class="chip">reflex</span>
-              <span class="chip">hormona</span>
-              <span class="chip">adrenalina</span>
-              <span class="chip">ADH</span>
+              <span class="chip">SNC</span>
+              <span class="chip">SNP</span>
+              <span class="chip">somàtic / autònom</span>
+              <span class="chip">simpàtic</span>
             </div>
             <div class="voc-defs">
               <span class="vd-title">Què volen dir</span>
               <dl class="voc">
-                <dt>reflex</dt><dd>resposta molt ràpida i automàtica dels nervis (mil·lisegons), sense pensar.</dd>
-                <dt>hormona</dt><dd>missatger químic que viatja per la <strong>sang</strong>; és més lent (segons-minuts) però dura més.</dd>
-                <dt>adrenalina</dt><dd>hormona de l'alerta: puja la freqüència cardíaca, envia sang als músculs i <strong>frena la digestió</strong>.</dd>
-                <dt>ADH</dt><dd>hormona que ordena al <strong>ronyó</strong> retenir aigua quan en falta.</dd>
+                <dt>SNC</dt><dd>l'encèfal i la medul·la espinal: <strong>decideixen</strong>.</dd>
+                <dt>SNP</dt><dd>els nervis: <strong>porten</strong> els missatges.</dd>
+                <dt>somàtic / autònom</dt><dd>els nervis que obeeixen la voluntat / els que funcionen <strong>sols</strong>.</dd>
+                <dt>simpàtic</dt><dd>l'accelerador; fa alliberar <strong>adrenalina</strong> (una hormona).</dd>
               </dl>
             </div>
           </div>
 
-          <!-- P2 (C): adrenalina i digestió, amb bastida -->
           <div class="q deletable">
             <div class="del-btn" onclick="deleteEl(this)">✕</div>
             <div class="q-head">
               <div class="q-num">1</div>
-              <div class="q-text"><span contenteditable="true">Estàs corrent al màxim. L'<strong>adrenalina</strong> frena la <strong>digestió</strong>. Per quina raó?</span><span class="q-tag real">vida real</span></div>
+              <div class="q-text"><span contenteditable="true">Toques una olla calenta i la mà es retira sola. Numera els passos de l'1 al 5.</span><span class="q-tag">aplicació</span></div>
             </div>
-            <div class="circ-row" contenteditable="true">Mentre corres, els <span class="circ-opt">músculs de les cames</span> / <span class="circ-opt">intestins</span> necessiten molta més sang.</div>
-            <div class="circ-row" contenteditable="true">El cos <span class="circ-opt">pot</span> / <span class="circ-opt">no pot</span> enviar molta sang als dos llocs alhora.</div>
-            <div class="frase-c" contenteditable="false">Per això l'adrenalina envia la sang cap als <span class="blank"></span> i la treu de l'<span class="blank"></span>.</div>
-            <div class="wbank"><div class="wb-t">Banc de paraules</div><span class="chip">músculs</span><span class="chip">intestí</span><span class="chip">ronyó</span></div>
+            <div class="q-hint" contenteditable="true">El circuit comença al <strong>receptor</strong> i acaba al <strong>múscul</strong>.</div>
+            <div style="font-size:12.5px;line-height:2.1;margin:4px 0 2px" contenteditable="true"><span style="display:inline-block;min-width:26px;border-bottom:1.5px solid #C8C2DD">&nbsp;</span> el múscul es contrau &nbsp; <span style="display:inline-block;min-width:26px;border-bottom:1.5px solid #C8C2DD">&nbsp;</span> la medul·la decideix &nbsp; <span style="display:inline-block;min-width:26px;border-bottom:1.5px solid #C8C2DD">&nbsp;</span> el receptor nota la calor &nbsp; <span style="display:inline-block;min-width:26px;border-bottom:1.5px solid #C8C2DD">&nbsp;</span> el nervi motor porta l'ordre &nbsp; <span style="display:inline-block;min-width:26px;border-bottom:1.5px solid #C8C2DD">&nbsp;</span> el nervi sensitiu porta el senyal<br>La mà es mou <strong>abans</strong> que notis el dolor perquè el missatge no passa per l'<span style="display:inline-block;border:1.5px dashed #c8bfe8;border-radius:9999px;padding:0 9px;background:#fff">encèfal</span> / <span style="display:inline-block;border:1.5px dashed #c8bfe8;border-radius:9999px;padding:0 9px;background:#fff">medul·la</span>.</div>
+            
           </div>
 
-          <!-- P3 (C): orina fosca — ADH + ronyó, amb bastida -->
-          <div class="q deletable" style="margin-bottom:2px">
+          <div class="q deletable">
             <div class="del-btn" onclick="deleteEl(this)">✕</div>
             <div class="q-head">
               <div class="q-num">2</div>
-              <div class="q-text"><span contenteditable="true">Un dia de calor beus molt poca aigua. Com serà la teva orina?</span><span class="q-tag real">vida real</span></div>
+              <div class="q-text"><span contenteditable="true">En Pol diu: «Els nervis que acceleren el cor són voluntaris.» Té raó? Encercla i completa.</span><span class="q-tag">aplicació</span></div>
             </div>
-            <div class="circ-row" contenteditable="true">La meva orina serà <span class="circ-opt">clara i molta</span> / <span class="circ-opt">fosca i poca</span>.</div>
-            <div class="frase-c" contenteditable="false">Això passa perquè l'<span class="blank blank-s"></span> mana al <span class="blank blank-s"></span> que <span class="blank"></span> l'aigua.</div>
-            <div class="wbank"><div class="wb-t">Banc de paraules</div><span class="chip">ADH</span><span class="chip">EPO</span><span class="chip">ronyó</span><span class="chip">pulmó</span><span class="chip">retingui</span><span class="chip">deixi marxar</span></div>
+            <div class="q-hint" contenteditable="true">Els nervis són <strong>SNP</strong>. Els que mouen els músculs quan vols són <strong>somàtics</strong>.</div>
+            <div style="font-size:12.5px;line-height:2.2;margin:4px 0 2px" contenteditable="true">En Pol <span style="display:inline-block;border:1.5px dashed #c8bfe8;border-radius:9999px;padding:0 9px;background:#fff">té raó</span> / <span style="display:inline-block;border:1.5px dashed #c8bfe8;border-radius:9999px;padding:0 9px;background:#fff">s'equivoca</span>. Els nervis del cor són del sistema <span style="display:inline-block;border:1.5px dashed #c8bfe8;border-radius:9999px;padding:0 9px;background:#fff">somàtic</span> / <span style="display:inline-block;border:1.5px dashed #c8bfe8;border-radius:9999px;padding:0 9px;background:#fff">autònom</span>: funcionen sense que hi pensis.</div>
+            <div class="wline" contenteditable="true"></div>
+          </div>
+
+          <div class="q deletable" style="margin-bottom:2px">
+            <div class="del-btn" onclick="deleteEl(this)">✕</div>
+            <div class="q-head">
+              <div class="q-num">3</div>
+              <div class="q-text"><span contenteditable="true">Un minut abans de la sortida, la Mercè ja té 90 bat/min (en repòs, 65). Encercla i completa.</span><span class="q-tag real">vida real</span></div>
+            </div>
+            <div class="q-hint" contenteditable="true">El cervell <strong>sap</strong> que començarà a córrer.</div>
+            <div style="font-size:12.5px;line-height:2.2;margin:4px 0 2px" contenteditable="true">Ho fa el <span style="display:inline-block;border:1.5px dashed #c8bfe8;border-radius:9999px;padding:0 9px;background:#fff">simpàtic</span> / <span style="display:inline-block;border:1.5px dashed #c8bfe8;border-radius:9999px;padding:0 9px;background:#fff">parasimpàtic</span>. En arribar, la FC baixa a poc a poc perquè l'<span style="display:inline-block;min-width:80px;border-bottom:1.5px solid #C8C2DD">&nbsp;</span> és una hormona i tarda a sortir de la sang.</div>
+            <div class="wline" contenteditable="true"></div>
           </div>
 
         </div><!-- .exit-body -->

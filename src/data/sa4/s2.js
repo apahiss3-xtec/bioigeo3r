@@ -104,7 +104,7 @@ export const sa4s2 = {
     "Fitxa de la teva versió, amb la taula dels quatre intents i les figures F1, F2 i F4"
   ],
 
-  // Material físic que la sessió dóna per existent (comprovació transversal 'ah').
+  // Material físic que la sessió dona per existent (comprovació transversal 'ah').
   sessionMaterials: [
     { id: "M1", title: "Targetes de cromosomes (8 targetes + plantilles de gàmeta i zigot)", url: "/fitxes/sa4-s2-targetes-cromosomes.html", who: "1 joc per parella" },
     { id: "M3", title: "Full de sortida (versions A i B)", url: "/fitxes/sa4-s2-full-sortida.html", who: "es reparteix als últims 7 minuts" },

@@ -36,7 +36,7 @@ export const sa3s1 = {
   // ── BASTIMENT/REPTE PER APARTAT ──────────────────────────
   apartatExtras: {
     "1": {
-      scaffold: "Durant el joc de rols: a la ronda 1 (lliure), anota amb qui interactues (dónes la mà o parles cara a cara). A la ronda 2, anota si portaves 'mascareta' (paper doblat) o no. Al final, compta quantes persones has 'contagiat' si la teva targeta era 'VIRUS': aquest és el teu R₀ personal.",
+      scaffold: "Durant el joc de rols: a la ronda 1 (lliure), anota amb qui interactues (dones la mà o parles cara a cara). A la ronda 2, anota si portaves 'mascareta' (paper doblat) o no. Al final, compta quantes persones has 'contagiat' si la teva targeta era 'VIRUS': aquest és el teu R₀ personal.",
       challenge: "A partir de les dades de la simulació: calcula el R₀ mig de la classe a la ronda 1 i a la ronda 2, i el % de reducció. Compara'l amb el R₀ de la grip real (2–3) i el xarampió (12–18). Per quina raó el R₀ del xarampió és tan alt? Quina intervenció addicional faria que R₀ baixés per sota d'1?"
     },
     "2": {

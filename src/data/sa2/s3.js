@@ -123,7 +123,7 @@ export const sa2s3 = {
       { apartat: "1", title: "Què hi ha dins la sang?", time: "15 min", phase: "explica", instruction: "A l'apartat 1 de la fitxa: escriu la teva hipòtesi (a la versió A, comença per l'esquema del viatge de la sang), identifica les cèl·lules del frotis, contrasta la hipòtesi amb el tub de sang centrifugada i respon la pregunta clau.", hints: [
         "Al frotis, fixa't en la forma de cada cèl·lula i en si té nucli. El glossari de la fitxa t'ajuda amb les paraules de la imatge.",
         "Al tub, la part de dalt (groga) és el plasma; la de baix, les cèl·lules.",
-        "Si la sang és majoritàriament plasma groc, per quina raó la veiem vermella? Pensa quin component li dóna el color."
+        "Si la sang és majoritàriament plasma groc, per quina raó la veiem vermella? Pensa quin component li dona el color."
       ] },
       { apartat: "2", title: "La doble circulació — per quina raó en calen dues?", time: "20 min", phase: "explica", instruction: "A l'apartat 2 de la fitxa: segueix el camí de la sang a l'esquema (a la versió A, compara'l amb el teu i corregeix-lo), respon el «Reflexiona» i compara els tres tipus de vasos.", hints: [
         "Un circuit va als pulmons (a buscar O₂); l'altre, a tot el cos (a repartir-lo). Què passaria amb un de sol?",
@@ -157,7 +157,7 @@ export const sa2s3 = {
     "Omple l'apartat 1 de la fitxa amb el frotis i el tub de sang centrifugada d'aquesta pàgina",
     "Omple l'apartat 2 de la fitxa amb la figura de la doble circulació, la dels vasos i la teoria d'aquest apartat",
     "Omple l'apartat 3 de la fitxa: compara cada valor de l'analítica del Marc amb el seu rang",
-    "Fes l'exit tiquet en paper i dóna'l al docent"
+    "Fes l'exit tiquet en paper i dona'l al docent"
   ],
   oaLinks: ["OA1"], competencies: ["CE1", "CE2", "CE4"]
 }
