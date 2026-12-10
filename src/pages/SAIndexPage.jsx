@@ -228,6 +228,37 @@ export default function SAIndexPage() {
               </span>
             </a>
           )}
+
+          {/* SA2: tota la teoria resumida en un sol PDF (scripts-teoria/generate-resum-sa.mjs) */}
+          {sa.id === 'sa2' && (
+            <a
+              href={asset('/teoria/sa2-resum-teoria.pdf')}
+              target="_blank"
+              rel="noopener"
+              className="card group mt-4 flex items-center gap-5 p-6 hover:border-[var(--biome-accent)] transition-colors"
+            >
+              <span
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl"
+                style={{ background: 'var(--biome)' }}
+              >
+                📕
+              </span>
+              <div className="min-w-0">
+                <p className="font-display font-semibold text-xl group-hover:text-[var(--biome-accent)] transition-colors">
+                  Tota la teoria resumida · PDF
+                </p>
+                <p className="text-sm text-[var(--muted)]">
+                  La teoria de les 7 sessions en un sol document, amb les figures i els enllaços a tots els interactius.
+                </p>
+              </div>
+              <span
+                className="ms-auto font-display font-semibold uppercase tracking-wider text-sm shrink-0"
+                style={{ color: 'var(--biome-accent)' }}
+              >
+                ↓
+              </span>
+            </a>
+          )}
         </div>
       </div>
     </div>

@@ -146,7 +146,7 @@ function textCard (tp, accent, session) {
   </div>`
 }
 
-function buildHtml (session) {
+export function buildHtml (session) {
   session.saLabelShort = session.saId.toUpperCase()
   const accent = SA_ACCENT[session.saId]
   const accentSoft = SA_ACCENT_SOFT[session.saId]
@@ -393,7 +393,10 @@ async function getPdfPageCount (filePath) {
   return matches ? matches.length : '?'
 }
 
-main().catch((err) => {
-  console.error(err)
-  process.exit(1)
-})
+// Només s'executa quan es crida directament (generate-resum-sa.mjs n'importa buildHtml)
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err)
+    process.exit(1)
+  })
+}
