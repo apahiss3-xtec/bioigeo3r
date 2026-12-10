@@ -234,7 +234,7 @@ export default function SessionPage() {
       <SectionTitle>{t('session.guiaTitle')}</SectionTitle>
       <div className="card p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="min-w-0 text-[var(--muted)]">{t('session.guiaIntro')}</p>
+          <p className="min-w-0 text-[var(--muted)]">{t(session.noFitxa ? 'session.guiaIntroSenseFitxa' : 'session.guiaIntro')}</p>
           {fitxaUrl && (
             <a
               href={asset(fitxaUrl)}
@@ -300,7 +300,7 @@ export default function SessionPage() {
           className="mb-6 rounded-xl border-s-4 p-4"
           style={{ borderInlineStartColor: 'var(--biome)', background: 'var(--bg-soft)' }}
         >
-          <p className="kicker mb-1">📝 {t(numerat ? 'session.aLaFitxa' : 'session.queFas')}</p>
+          <p className="kicker mb-1">📝 {t(numerat && !session.noFitxa ? 'session.aLaFitxa' : 'session.queFas')}</p>
           <p>
             <T>{step.instruction}</T>
           </p>

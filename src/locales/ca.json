@@ -58,6 +58,7 @@
     "repteInicial": "Repte inicial",
     "guiaTitle": "La sessió pas a pas",
     "guiaIntro": "Tens la fitxa al davant? Seguim els apartats en ordre. Toca un apartat per anar-hi.",
+    "guiaIntroSenseFitxa": "Avui no hi ha fitxa. Aquests són els dos moments de la sessió: toca-ne un per anar-hi.",
     "aLaFitxa": "A la fitxa",
     "queFas": "Què fas",
     "pasSenseApartat": "Fora de la fitxa",

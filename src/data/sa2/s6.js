@@ -128,7 +128,7 @@ export const sa2s6 = {
     { id: "q3", type: "open", text: "1 min abans de la sortida, la Mercè ja té 90 bat/min (repòs: 65). Qui ho fa i per quina raó? Per quina raó en arribar no torna a 65 de cop?", hint: "El cervell sap que començarà a córrer. L'adrenalina és una hormona: va per la sang i…" }
   ],
   homework: {
-    description: "Dossier «Entrenament per a l'informe» (el reps avui, unes 1 h 30 min a casa, repartida en uns quants dies). Hi practiques els 5 passos de l'informe amb casos de tota la unitat (el Marc, en Nil, les teves dades) i hi ha la lectura del sistema excretor. A la S7, els primers 10 min el revisareu en parelles; després faràs sol o sola l'informe d'un cas nou i el podràs consultar.",
+    description: "Dossier «Entrenament per a l'informe» (el reps avui, unes 1 h 30 min a casa, repartida en uns quants dies). Hi practiques els 5 passos de l'informe amb casos de tota la unitat (el Marc, en Nil, les teves dades) i hi ha la lectura del sistema excretor. A la S7, a la primera hora, faràs sol o sola l'informe d'un cas nou i el podràs consultar. A la segona hora hi ha la prova escrita.",
     note: "Porta a la S7 el dossier fet, les teves 3 FC en repòs i totes les fitxes de la SA2."
   },
   recoveryInstructions: [

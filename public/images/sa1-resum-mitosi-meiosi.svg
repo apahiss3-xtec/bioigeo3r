@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Fira Sans Extra Condensed, Arial Narrow, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d5252"/></marker>
+    <g id="cA"><rect x="-4" y="-17" width="8" height="34" rx="4" fill="#c0392b"/></g>
+    <g id="ca"><rect x="-4" y="-17" width="8" height="34" rx="4" fill="#e8908a"/></g>
+    <g id="cB"><rect x="-4" y="-11" width="8" height="22" rx="4" fill="#2a6fb0"/></g>
+    <g id="cb"><rect x="-4" y="-11" width="8" height="22" rx="4" fill="#8fbbe3"/></g>
+  </defs>
+  <rect width="900" height="470" fill="#fff"/>
+  <line x1="450" y1="20" x2="450" y2="450" stroke="#d8d0d0" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- MITOSI -->
+  <text x="225" y="40" text-anchor="middle" font-size="30" font-weight="700" fill="#2f2828">MITOSI</text>
+  <text x="225" y="66" text-anchor="middle" font-size="17" fill="#5d5252">per créixer, curar ferides i substituir cèl·lules</text>
+  <g transform="translate(225,160)">
+    <circle r="62" fill="#eaf5e4" stroke="#6aa84f" stroke-width="3"/>
+    <use href="#cA" x="-30"/><use href="#ca" x="-12"/><use href="#cB" x="12"/><use href="#cb" x="30"/>
+  </g>
+  <text x="225" y="245" text-anchor="middle" font-size="16" fill="#2f2828">cèl·lula mare · 4 cromosomes</text>
+  <path d="M195,258 L120,312" stroke="#5d5252" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+  <path d="M255,258 L330,312" stroke="#5d5252" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+  <g transform="translate(110,370)">
+    <circle r="50" fill="#eaf5e4" stroke="#6aa84f" stroke-width="3"/>
+    <use href="#cA" x="-24"/><use href="#ca" x="-9"/><use href="#cB" x="9"/><use href="#cb" x="24"/>
+  </g>
+  <g transform="translate(340,370)">
+    <circle r="50" fill="#eaf5e4" stroke="#6aa84f" stroke-width="3"/>
+    <use href="#cA" x="-24"/><use href="#ca" x="-9"/><use href="#cB" x="9"/><use href="#cb" x="24"/>
+  </g>
+  <text x="225" y="448" text-anchor="middle" font-size="17" font-weight="700" fill="#2f2828">2 cèl·lules filles IDÈNTIQUES a la mare (4 cromosomes)</text>
+
+  <!-- MEIOSI -->
+  <text x="675" y="40" text-anchor="middle" font-size="30" font-weight="700" fill="#2f2828">MEIOSI</text>
+  <text x="675" y="66" text-anchor="middle" font-size="17" fill="#5d5252">per fabricar les cèl·lules sexuals</text>
+  <g transform="translate(675,160)">
+    <circle r="62" fill="#fdf0e2" stroke="#d9822b" stroke-width="3"/>
+    <use href="#cA" x="-30"/><use href="#ca" x="-12"/><use href="#cB" x="12"/><use href="#cb" x="30"/>
+  </g>
+  <text x="675" y="245" text-anchor="middle" font-size="16" fill="#2f2828">cèl·lula mare · 4 cromosomes</text>
+  <path d="M640,258 L520,318" stroke="#5d5252" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+  <path d="M660,258 L625,318" stroke="#5d5252" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+  <path d="M690,258 L725,318" stroke="#5d5252" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+  <path d="M710,258 L830,318" stroke="#5d5252" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+  <g transform="translate(510,370)"><circle r="38" fill="#fdf0e2" stroke="#d9822b" stroke-width="3"/><use href="#cA" x="-9"/><use href="#cB" x="9"/></g>
+  <g transform="translate(622,370)"><circle r="38" fill="#fdf0e2" stroke="#d9822b" stroke-width="3"/><use href="#cA" x="-9"/><use href="#cb" x="9"/></g>
+  <g transform="translate(734,370)"><circle r="38" fill="#fdf0e2" stroke="#d9822b" stroke-width="3"/><use href="#ca" x="-9"/><use href="#cB" x="9"/></g>
+  <g transform="translate(846,370)"><circle r="38" fill="#fdf0e2" stroke="#d9822b" stroke-width="3"/><use href="#ca" x="-9"/><use href="#cb" x="9"/></g>
+  <text x="675" y="436" text-anchor="middle" font-size="17" font-weight="700" fill="#2f2828">4 cèl·lules sexuals amb la MEITAT (2 cromosomes),</text>
+  <text x="675" y="458" text-anchor="middle" font-size="17" font-weight="700" fill="#2f2828">i diferents entre elles</text>
+</svg>

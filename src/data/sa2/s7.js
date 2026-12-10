@@ -1,5 +1,5 @@
 // 10/12/2026: S7 replantejada. NO és una sessió ordinària: no hi ha fitxa ni
-// exit tiquet. 1a HORA (60') = INFORME INDIVIDUAL d'un cas sorpresa (en Roger),
+// exit tiquet. 1a HORA (60') = INFORME INDIVIDUAL d'un cas sorpresa,
 // redactat a la plantilla pas a pas (Google Doc, còpia per alumne a Classroom).
 // 2a HORA (55' + 5' marge) = PROVA ESCRITA, que avalua el que l'informe no pot
 // veure: nutrients i digestió, sang, respiració, cor i circulació, sistema

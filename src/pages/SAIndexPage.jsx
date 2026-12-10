@@ -229,10 +229,10 @@ export default function SAIndexPage() {
             </a>
           )}
 
-          {/* SA2: tota la teoria resumida en un sol PDF (scripts-teoria/generate-resum-sa.mjs) */}
-          {sa.id === 'sa2' && (
+          {/* SA1 i SA2: tota la teoria resumida en un sol PDF (scripts-teoria/generate-resum-sa.mjs) */}
+          {(sa.id === 'sa1' || sa.id === 'sa2') && (
             <a
-              href={asset('/teoria/sa2-resum-teoria.pdf')}
+              href={asset(`/teoria/${sa.id}-resum-teoria.pdf`)}
               target="_blank"
               rel="noopener"
               className="card group mt-4 flex items-center gap-5 p-6 hover:border-[var(--biome-accent)] transition-colors"
