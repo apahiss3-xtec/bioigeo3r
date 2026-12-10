@@ -95,7 +95,7 @@ export const sa2s6 = {
     { id: "fitxaAcollidaAR", title: "Fitxa de la sessió · acollida (àrab)", url: "/fitxes/sa2-s6-fitxa-acollida-AR.html", who: "alumnat d'acollida: mateixos apartats que la classe" },
     { id: "dossierAcollidaUR", title: "Dossier «Entrenament per a l'informe» · acollida (urdú)", url: "/fitxes/sa2-s7-dossier-acollida-UR.html", who: "deures per a la S7 (alumnat d'acollida)" },
     { id: "dossierAcollidaAR", title: "Dossier «Entrenament per a l'informe» · acollida (àrab)", url: "/fitxes/sa2-s7-dossier-acollida-AR.html", who: "deures per a la S7 (alumnat d'acollida)" },
-    { id: "entrenamentApp", title: "Interactiu «Entrenament per a l'informe» (A/B · C · ajuda en urdú)", url: "/apps/app_entrenament_informe.html", who: "acompanya el dossier de deures: explicacions i preguntes que es corregeixen soles" },
+    { id: "entrenamentApp", title: "Interactiu «Entrenament per a l'informe» (A/B · C · ajuda en urdú i àrab)", url: "/apps/app_entrenament_informe.html", who: "acompanya el dossier de deures: explicacions i preguntes que es corregeixen soles" },
     { id: "sortida", title: "Full de sortida (versions A i B)", url: "/fitxes/sa2-s6-exit-ticket.html", who: "per al final de la sessió" },
     { id: "sortidaC", title: "Full de sortida (versió C)", url: "/fitxes/sa2-s6-exit-ticket-C.html", who: "per al final de la sessió" },
     { id: "labVirtual", title: "Laboratori virtual (si has faltat a la pràctica)", url: "/labs/sa2/lab_s6_control.html", who: "per fer a casa si no vas poder fer les estacions" }

@@ -52,7 +52,7 @@ export const sa2s7 = {
     { id: "dossierC", title: "Dossier «Entrenament per a l'informe» · C", url: "/fitxes/sa2-s7-dossier-C.html", who: "el pots consultar mentre fas l'informe" },
     { id: "dossierAcollidaUR", title: "Dossier «Entrenament per a l'informe» · acollida (urdú)", url: "/fitxes/sa2-s7-dossier-acollida-UR.html", who: "el pots consultar mentre fas l'informe" },
     { id: "dossierAcollidaAR", title: "Dossier «Entrenament per a l'informe» · acollida (àrab)", url: "/fitxes/sa2-s7-dossier-acollida-AR.html", who: "el pots consultar mentre fas l'informe" },
-    { id: "entrenamentApp", title: "Interactiu «Entrenament per a l'informe» (A/B · C · ajuda en urdú)", url: "/apps/app_entrenament_informe.html", who: "a casa, al costat del dossier de paper: explicacions i preguntes que es corregeixen soles" },
+    { id: "entrenamentApp", title: "Interactiu «Entrenament per a l'informe» (A/B · C · ajuda en urdú i àrab)", url: "/apps/app_entrenament_informe.html", who: "a casa, al costat del dossier de paper: explicacions i preguntes que es corregeixen soles" },
     { id: "rubrica", title: "Rúbrica de l'informe individual", url: "/fitxes/sa2-s7-rubrica-informe.html", who: "llegeix-la abans de començar l'informe: és la que farem servir per avaluar-lo" }
   ],
 

@@ -217,7 +217,7 @@ export default function SAIndexPage() {
                   Entrenament per a l'informe · interactiu
                 </p>
                 <p className="text-sm text-[var(--muted)]">
-                  Els mateixos apartats que el dossier, amb explicacions interactives i preguntes que es corregeixen soles. Versió A/B i versió C (amb ajuda en urdú).
+                  Els mateixos apartats que el dossier, amb explicacions interactives i preguntes que es corregeixen soles. Versió A/B i versió C (amb ajuda en urdú i en àrab).
                 </p>
               </div>
               <span

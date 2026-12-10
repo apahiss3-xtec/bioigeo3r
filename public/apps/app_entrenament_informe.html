@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entrenament per a l'informe · SA2 · bio i geo 3r ESO · IE Temple</title>
 <!-- 10/12/2026: interactiu que acompanya el dossier «Entrenament per a l'informe» (S6 → S7).
-     Mateixos apartats que el full (build_s7_v3.py · dossier_body). Versió A/B i versió C (+ ajuda en urdú).
+     Mateixos apartats que el full (build_s7_v3.py · dossier_body). Versió A/B i versió C (+ ajuda en urdú o en àrab).
      Font: SA2-cos-huma/S7-informe-corredor/app_entrenament_informe.html → es publica a web/public/apps/. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@400;600;700;900&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@400;600;700;900&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fdfafb;--surface:#fff;--soft:#f6f1fa;--text:#4a3f3f;--muted:#6b5e5e;--purple:#c084fc;--ink:#7c3aed;--biome:#6b4fa0;
   --orange:#e8872e;--rule:rgba(74,63,63,.12);--rule2:rgba(124,58,237,.28);--ok:#3e7c4f;--okbg:#eaf4ec;--ko:#b03a2e;--kobg:#fdf0ee;
@@ -29,6 +29,9 @@ h1{font-size:32px;font-weight:900;color:var(--biome);line-height:1.05}
 .switch button.on{background:var(--ink);color:#fff}
 .urbtn{font:inherit;font-weight:700;border:1.5px solid var(--rule2);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:16px}
 .urbtn.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.langs{display:inline-flex;gap:6px;flex-wrap:wrap}
+.urbtn .n.arf{font-family:'Noto Naskh Arabic',serif;font-size:16px}
+.ur.ar{font-family:'Noto Naskh Arabic',serif;font-size:18px;line-height:1.8;color:#1f4a5b;background:#eef7fa}
 .urbtn .n{font-family:'Noto Nastaliq Urdu',serif;font-size:15px;margin-inline-start:6px}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 12px}
 nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5;border-bottom:1px solid var(--rule)}
@@ -163,7 +166,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
       <button data-ver="AB">A / B<small>fitxa A o B</small></button>
       <button data-ver="C">C<small>més suport</small></button>
     </div>
-    <button class="urbtn" id="urbtn" aria-pressed="false">Ajuda en urdú<span class="n">اردو</span></button>
+    <span class="langs" id="langs"><button class="urbtn" data-lang="ur" aria-pressed="false">Ajuda en urdú<span class="n">اردو</span></button><button class="urbtn" data-lang="ar" aria-pressed="false">Ajuda en àrab<span class="n arf">العربية</span></button></span>
     <span class="score" id="score"></span>
   </div>
   <nav class="tabs" id="tabs" aria-label="Apartats"></nav>
@@ -176,19 +179,19 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
 const LS = 'bg3-sa2-entrenament-';
 const S = {
   v: localStorage.getItem(LS + 'v') === 'C' ? 'C' : 'AB',
-  ur: localStorage.getItem(LS + 'ur') === '1',
+  lang: localStorage.getItem(LS + 'lang') || (localStorage.getItem(LS + 'ur') === '1' ? 'ur' : ''),   // '' · 'ur' · 'ar'
   sec: +(localStorage.getItem(LS + 'sec') || 0),
   ans: JSON.parse(localStorage.getItem(LS + 'ans') || '{}'),   // id → índex triat (MCQ)
   ok: JSON.parse(localStorage.getItem(LS + 'ok') || '{}')       // id → true si resolt bé
 };
 const W = {};   // estat temporal dels widgets d'ordenar
 const save = () => {
-  localStorage.setItem(LS + 'v', S.v); localStorage.setItem(LS + 'ur', S.ur ? '1' : '0');
+  localStorage.setItem(LS + 'v', S.v); localStorage.setItem(LS + 'lang', S.lang);
   localStorage.setItem(LS + 'sec', S.sec); localStorage.setItem(LS + 'ans', JSON.stringify(S.ans));
   localStorage.setItem(LS + 'ok', JSON.stringify(S.ok));
 };
 const C = () => S.v === 'C';
-const U = () => S.v === 'C' && S.ur;
+const U = () => S.v === 'C' && !!S.lang;
 const key = (id) => S.v + ':' + id;
 const shuffle = (a, seed) => {           // barreja determinista (no canvia en re-renderitzar)
   const r = a.map((x, i) => [x, Math.sin((i + 1) * 9301 + seed.length * 49297 + seed.charCodeAt(0)) * 10000 % 1]);
@@ -196,7 +199,14 @@ const shuffle = (a, seed) => {           // barreja determinista (no canvia en r
 };
 
 // ───────────────────────── Helpers de text ─────────────────────────
-const ur = (u, inl) => (U() && u ? `<span class="ur${inl ? ' inl' : ''}" lang="ur" dir="rtl">${u}</span>` : '');
+const AR = {"درست!": "صحيح!", "دوبارہ کوشش کریں۔": "حاول مرة أخرى.", "Dades: میں اکائیوں کے ساتھ عدد پڑھتا ہوں اور انہیں نارمل سے ملاتا ہوں۔": "Dades: أقرأ الأرقام مع الوحدات وأقارنها بالقيمة الطبيعية.", "Resultats: کیا بڑھتا ہے، کیا گھٹتا ہے؟ ابھی میں وجہ نہیں بتاتا۔": "Resultats: ما الذي يرتفع؟ ما الذي ينخفض؟ لا أشرح السبب بعد.", "Explicació: وجہ کیا ہے؟ میں وجوہات کی زنجیر لکھتا ہوں: A → B → C۔": "Explicació: ما السبب؟ أكتب سلسلة الأسباب: A → B → C.", "Hipòtesi i prova: اصل وجہ کیا ہے؟ میں اسے کیسے جانچ سکتا ہوں؟": "Hipòtesi i prova: ما السبب الرئيسي؟ كيف يمكنني التحقق منه؟", "Recomanació: انسان کو کیا کرنا چاہیے؟ ہر مشورہ زنجیر کی ایک کڑی سے جڑا ہو۔": "Recomanació: ماذا يجب أن يفعل الشخص؟ كل نصيحة مرتبطة بحلقة من السلسلة.", "میں نے اکائیوں کے ساتھ 3 عدد لکھے ہیں۔": "كتبتُ 3 أرقام مع الوحدات.", "میں نے بتایا ہے کہ ہر عدد نارمل ہے، زیادہ ہے یا کم۔": "قلتُ إن كان كل رقم طبيعيًا أو مرتفعًا أو منخفضًا.", "نتائج میں میں نے «کیونکہ» نہیں لکھا۔": "في النتائج لم أكتب «لأنّ».", "زنجیر میں 3 یا زیادہ کڑیاں ہیں۔": "في السلسلة 3 حلقات أو أكثر.", "ہر مشورہ زنجیر سے جڑا ہے۔": "كل نصيحة مرتبطة بالسلسلة.", "شروع کرنے سے پہلے": "قبل أن نبدأ", "یہ dossier کس لیے ہے؟ S7 میں آپ اکیلے ایک نئے کیس کی رپورٹ لکھیں گے۔ یہاں آپ ان کیسوں سے مشق کرتے ہیں جو آپ جانتے ہیں۔ کاغذ والا dossier ساتھ رکھیں: سوال وہی ہیں، لیکن یہاں وضاحتیں اور درستیاں ہیں۔": "لماذا هذا الـ dossier؟ في S7 ستكتب وحدك تقريرًا عن حالة جديدة. هنا تتدرّب بحالات تعرفها. ضع الـ dossier الورقي بجانبك: الأسئلة نفسها، لكن هنا توجد شروح وتصحيحات.", "مجھے رپورٹ کے 5 قدم معلوم ہیں: dades، resultats، explicació، hipòtesi اور recomanació۔": "أعرف خطوات التقرير الخمس: dades، resultats، explicació، hipòtesi و recomanació.", "مجھے Marc کی وجوہات کی زنجیر مکمل کرنا آتا ہے۔": "أعرف كيف أُكمل سلسلة أسباب Marc.", "مجھے معلوم ہے کہ ronyó خون کو صاف کرتا ہے اور orina بناتا ہے۔": "أعرف أن الـ ronyó ينظّف الدم ويصنع الـ orina.", "ہر کارڈ کو دبائیں اور مطلب دیکھیں۔": "اضغط على كل بطاقة لترى المعنى.", "رپورٹ": "تقرير", "ڈیٹا، عدد": "معطى، رقم", "وجہ": "سبب", "وجوہات کی زنجیر": "سلسلة الأسباب", "مفروضہ": "فرضية", "مشورہ": "نصيحة", "خون کا ٹیسٹ": "تحليل الدم", "گردہ": "الكُلية", "نارمل / زیادہ / کم": "طبيعي / مرتفع / منخفض", "پیشاب": "البول", "رد کرنا": "استبعاد", "تھکاوٹ": "التعب", "رپورٹ کے 5 قدم": "خطوات التقرير الخمس", "رپورٹ کا ڈھانچہ: 5 قدم، ہمیشہ اسی ترتیب میں۔ ہر قدم کو دبائیں اور مثال دیکھیں۔": "هيكل التقرير: 5 خطوات، دائمًا بهذا الترتيب. اضغط على كل خطوة وشاهد مثالًا.", "5 قدموں کو ترتیب سے رکھیں۔": "رتّب الخطوات الخمس.", "ہر جملہ پڑھیں اور بتائیں کہ وہ کس قدم کا ہے۔": "اقرأ كل جملة وقل إلى أي خطوة تنتمي.", "عدد اور نارمل: یہ Dades ہے۔": "رقم وقيمة طبيعية: هذه Dades.", "دوبارہ سوچیں: کیا عدد ہیں؟ کیا وجہ بتائی ہے؟ کیا مشورہ ہے؟": "فكّر مرة أخرى: هل فيها أرقام؟ هل تقول السبب؟ هل فيها نصيحة؟", "رپورٹ کی چیک لسٹ: لکھنے کے بعد ہر نکتے پر نشان لگائیں۔": "قائمة التحقق للتقرير: بعد الكتابة ضع علامة على كل نقطة.", "حل شدہ مثال: Mercè": "مثال محلول: Mercè", "Mercè کی FC، 10 کلومیٹر کی دوڑ میں۔": "الـ FC عند Mercè خلال سباق 10 كيلومترات.", "رپورٹ کو قدم بہ قدم کھولیں۔ ہر قدم سے پہلے سوچیں کہ آپ کیا لکھتے۔": "افتح التقرير خطوة خطوة. قبل كل خطوة فكّر: ماذا كنتَ ستكتب؟", "آرام: 65۔ دوڑ سے پہلے: 90۔ زیادہ سے زیادہ: 185۔ 15 منٹ بعد: 80 سے کم۔": "في الراحة: 65. قبل السباق: 90. الحد الأقصى: 185. بعد 15 دقيقة: أقل من 80.", "FC دوڑ سے پہلے بڑھ جاتی ہے۔ جلدی بڑھتی ہے اور آہستہ کم ہوتی ہے۔": "الـ FC ترتفع قبل الجري. ترتفع بسرعة وتنخفض ببطء.", "گھبراہٹ → simpàtic → دل تیز چلتا ہے۔ دوڑ → پٹھے کو زیادہ O₂ چاہیے → دل زیادہ خون پمپ کرتا ہے۔": "التوتر → simpàtic → القلب ينبض أسرع. الجري → العضلة تحتاج O₂ أكثر → القلب يضخ دمًا أكثر.", "وجہ گھبراہٹ ہے۔ ثبوت: بغیر گھبراہٹ کے، تربیت میں FC دیکھیں۔": "السبب هو التوتر. الإثبات: نقيس الـ FC في تدريب، بدون توتر.", "دوڑ سے پہلے وارم اپ کریں اور آخر میں چلیں۔": "قم بالإحماء قبل السباق وامشِ في النهاية.", "قدم 1 (Dades) میں کتنے عدد ہیں؟": "كم رقمًا في الخطوة 1 (Dades)؟", "جی ہاں: 65، 90، 185 اور 80۔": "نعم: 65 و90 و185 و80.", "قدم 2 (Resultats) میں کیا «کیونکہ» ہے؟": "هل في الخطوة 2 (Resultats) كلمة «لأنّ»؟", "درست۔ نتائج صرف بیان کرتے ہیں؛ وجہ قدم 3 میں ہے۔": "صحيح. النتائج تصف فقط؛ السبب في الخطوة 3.", "مشق 1: Marc": "تمرين 1: Marc", "Marc، 16 سال، دوڑنے والا۔ وہ دوسروں سے جلدی تھک جاتا ہے اور آرام میں اس کی FC زیادہ ہے۔": "Marc، 16 سنة، عدّاء. يتعب أسرع من الآخرين، والـ FC عنده في الراحة مرتفعة.", "ڈیٹا اور نتائج: ہر قدر کو نارمل سے ملائیں: زیادہ، کم یا نارمل؟": "المعطيات والنتائج: قارن كل قيمة بالطبيعي: مرتفعة أم منخفضة أم طبيعية؟", "نارمل حد سے ملائیں۔": "قارن مع المجال الطبيعي.", "تین قدریں ایک ساتھ کم ہیں، اور دو نارمل ہیں۔ نارمل قدریں بھی ایک اشارہ ہیں!": "ثلاث قيم منخفضة معًا، واثنتان طبيعيتان. القيم الطبيعية أيضًا دليل!", "وضاحت: لوہے (ferro) سے تھکاوٹ تک کی زنجیر مکمل کریں۔": "الشرح: أكمل السلسلة من الحديد (ferro) إلى التعب.", "بہت اچھا! لوہا کم → hemoglobina کم → خون میں O₂ کم → پٹھے میں ATP کم → تھکاوٹ۔ دل تیز دھڑک کر کمی پوری کرنے کی کوشش کرتا ہے۔": "ممتاز! حديد أقل → hemoglobina أقل → O₂ أقل في الدم → ATP أقل في العضلة → تعب. القلب ينبض أسرع ليعوّض النقص.", "نارمل urea اور creatinina کیا بتاتے ہیں؟ کون سی وجہ رد ہوتی ہے؟": "ماذا تقول الـ urea والـ creatinina الطبيعيتان؟ أي سبب نستبعد؟", "کہ مسئلہ گردے (ronyó) کا ہو۔": "أن تكون المشكلة في الكُلية (ronyó).", "جی ہاں۔ urea اور creatinina بتاتے ہیں کہ گردہ ٹھیک صاف کرتا ہے۔": "نعم. الـ urea والـ creatinina تقولان إن الكُلية تنظّف الدم جيدًا.", "کہ اسے خون کی کمی ہو۔": "أن يكون عنده فقر دم.", "کہ وہ تھکا ہوا ہو۔": "أن يكون متعبًا.", "ڈاکٹر کہتا ہے: «لوہا لو»۔ یہ مشورہ زنجیر کی کس کڑی سے جڑا ہے؟": "الطبيب يقول: «خذ الحديد». بأي حلقة من السلسلة ترتبط هذه النصيحة؟", "جی ہاں: زیادہ لوہا → زیادہ hemoglobina → زیادہ O₂۔": "نعم: حديد أكثر → hemoglobina أكثر → O₂ أكثر.", "مشق 2: Nil": "تمرين 2: Nil", "Nil، 14 سال: 6 منٹ آرام، 20 منٹ ہلکی دوڑ، پھر آرام۔": "Nil، 14 سنة: 6 دقائق راحة، 20 دقيقة جري خفيف، ثم راحة.", "ڈیٹا: گراف سے Nil کی قدریں پڑھیں اور لکھیں۔": "المعطيات: اقرأ قيم Nil من الرسم البياني واكتبها.", "کون سا جملہ اچھا نتیجہ (resultat) ہے، «کیونکہ» کے بغیر؟": "أي جملة هي نتيجة (resultat) جيدة، بدون «لأنّ»؟", "جی ہاں: عدد ہیں، موازنہ ہے، اور وجہ نہیں۔": "نعم: فيها أرقام ومقارنة، ولا تقول السبب.", "اس میں «کیونکہ» ہے: یہ نتیجہ نہیں۔": "فيها «لأنّ»: هذه ليست نتيجة.", "اس میں کوئی عدد نہیں۔": "ليس فيها أي رقم.", "مفروضہ: شاید Nil کو Marc کی طرح خون کی کمی ہے۔ خون کے ٹیسٹ میں کیا دیکھیں گے؟": "فرضية: ربما عند Nil فقر دم مثل Marc. ماذا ننظر في تحليل الدم؟", "جی ہاں۔ اگر نارمل ہوں تو یہ مفروضہ غلط ہے۔": "نعم. إذا كانا طبيعيين فهذه الفرضية خاطئة.", "Nil کا خون کا ٹیسٹ نارمل ہے۔ کون سی وجہ باقی رہتی ہے؟": "تحليل دم Nil طبيعي. أي سبب يبقى؟", "کہ وہ کم ورزش کرتا ہے": "أنه يمارس الرياضة قليلًا", "بالکل۔ نارمل ڈیٹا نے ایک وجہ کو رد کر دیا۔": "بالضبط. معطى طبيعي ساعدنا على استبعاد سبب.", "کہ اسے خون کی کمی ہے": "أن عنده فقر دم", "مشق 3: آپ کا ڈیٹا": "تمرين 3: معطياتك", "G2: ایک ماہر کھلاڑی اور کم ورزش کرنے والا، ایک جیسی محنت۔": "G2: رياضية محترفة وشخص قليل الحركة، بالجهد نفسه.", "آرام میں اپنی FC لکھیں (3 صبحوں کا اوسط)۔ اگر نہیں ہے تو Berta کی لیں: 72 bat/min۔": "اكتب الـ FC عندك في الراحة (معدّل 3 صباحات). إن لم تكن عندك، خذ قيمة Berta: 72 bat/min.", "آرام میں جسم کو ہر منٹ تقریباً 5 لیٹر خون چاہیے۔ بار ہلائیں: ہر دھڑکن میں زیادہ خون → کم دھڑکنیں۔": "في الراحة يحتاج الجسم نحو 5 لترات من الدم كل دقيقة. حرّك الشريط: دم أكثر في كل نبضة → نبضات أقل.", "تربیت یافتہ شخص کا دل کیا مختلف کرتا ہے؟": "ماذا يفعل قلب الشخص المتدرّب بشكل مختلف؟", "اس کا دل زیادہ مضبوط ہے: ہر دھڑکن میں زیادہ خون بھیجتا ہے، اس لیے کم دھڑکنیں چاہییں۔": "قلبه أقوى: يرسل دمًا أكثر في كل نبضة، لذلك يحتاج نبضات أقل.", "آرام میں اس کے جسم کو آکسیجن نہیں چاہیے۔": "جسمه لا يحتاج الأكسجين في الراحة.", "اس کے پاس کم خون ہے۔": "عنده دم أقل.", "اخراجی نظام": "الجهاز الإخراجي", "پڑھائی: گردہ خون کو صاف کرتا ہے اور پیشاب بناتا ہے۔ کم پانی پینے یا زیادہ پسینہ آنے پر دماغ ADH بھیجتا ہے: گردہ پانی روکتا ہے اور پیشاب گہرا ہو جاتا ہے۔ اگر خون میں پانی کم ہو تو urea اور creatinina بڑھ جاتے ہیں۔": "قراءة: الكُلية تنظّف الدم وتصنع البول. عندما نشرب قليلًا أو نتعرّق كثيرًا يرسل الدماغ ADH: الكُلية تحتفظ بالماء ويصبح البول أغمق. إذا كان الماء في الدم قليلًا ترتفع الـ urea والـ creatinina.", "گردہ → urèter → مثانہ (bufeta)۔": "الكُلية → urèter → المثانة (bufeta).", "پانی کی مقدار اور پسینہ بدلیں۔ دیکھیں ADH، پیشاب کا رنگ اور خون کا ٹیسٹ کیسے بدلتے ہیں۔": "غيّر كمية الماء والتعرّق. شاهد كيف يتغيّر الـ ADH ولون البول وتحليل الدم.", "پانی کی ڈائری: ایک دن میں 4 بار لکھیں (کتنا پیا، پیشاب کا رنگ)۔": "مفكّرة الماء: اكتب 4 مرات في يوم واحد (كم شربت، لون البول).", "اپنی ڈائری دیکھیں: پیشاب کب سب سے گہرا تھا؟ کیوں؟": "انظر إلى مفكّرتك: متى كان البول أغمق؟ لماذا؟", "دماغ ADH بھیجتا ہے اور گردہ زیادہ پانی روکتا ہے: پیشاب گاڑھا ہو جاتا ہے۔": "الدماغ يرسل ADH والكُلية تحتفظ بماء أكثر: يصبح البول مركّزًا.", "گردہ کام کرنا بند کر دیتا ہے۔": "الكُلية تتوقف عن العمل.", "پیشاب میں زیادہ خون ہوتا ہے۔": "في البول دم أكثر.", "ایک کھلاڑی بہت گرمی میں اور پانی پیے بغیر دوڑ ختم کرتا ہے۔ اس کی urea اور creatinina کا کیا ہوگا؟": "رياضي ينهي سباقًا في حرّ شديد ودون أن يشرب. ماذا سيحدث للـ urea والـ creatinina عنده؟", "بڑھیں گی": "سترتفع", "جی ہاں: خون میں پانی کم ہے اور گردہ کم صاف کرتا ہے۔": "نعم: الماء في الدم قليل والكُلية تنظّف أقل.", "کم ہوں گی": "ستنخفض", "نہیں بدلیں گی": "لن تتغيّر", "ہر نظام کی کڑیاں": "حلقات كل جهاز", "بہت مختصر جواب دیں (ایک لائن)۔ یہ وہ کڑیاں ہیں جو آپ ہر کیس کی وضاحت میں استعمال کریں گے۔": "أجب باختصار شديد (سطر واحد). هذه هي الحلقات التي ستستخدمها في شرح أي حالة.", "کون سا غذائی جزو پٹھے کو جلدی توانائی دیتا ہے؟": "أي مادة غذائية تعطي العضلة طاقة سريعة؟", "ورزش میں دل دھڑکتا ہے…": "في الرياضة، القلب ينبض…", "alvèol میں خون میں داخل ہوتا ہے…": "في الـ alvèol يدخل إلى الدم…", "mitocondri ATP بناتا ہے…": "الـ mitocondri يصنع ATP من…", "امتحان سے پہلے دل کو کون تیز کرتا ہے؟": "من يُسرّع القلب قبل الامتحان؟", "کم پانی پینے پر پیشاب ہوتا ہے…": "عندما نشرب قليلًا، يكون البول…", "پانچ قدموں میں سے کون سا میرے لیے سب سے مشکل ہے؟": "أي خطوة من الخطوات الخمس هي الأصعب عليّ؟", "S7 میں: 10 منٹ جوڑوں میں dossier دیکھیں گے، پھر نئے کیس کی انفرادی رپورٹ (55 منٹ) اور تحریری امتحان (40 منٹ)۔ کاغذ والا dossier ساتھ لائیں۔": "في S7: 10 دقائق نراجع الـ dossier في أزواج، ثم تقرير فردي عن حالة جديدة (55 دقيقة) وامتحان كتابي (40 دقيقة). أحضِر الـ dossier الورقي.", "بہت اچھا! Mercè کے مقابلے میں Nil کی آرام والی FC زیادہ ہے، ہلکی ورزش میں بھی بہت اوپر جاتی ہے، اور آہستہ واپس آتی ہے۔": "ممتاز! مقارنةً بـ Mercè، الـ FC عند Nil في الراحة أعلى، وترتفع كثيرًا حتى مع جهد خفيف، وتعود ببطء.", "سرخ قدریں دوبارہ دیکھیں۔": "راجع القيم الحمراء مرة أخرى.", "آپ ماہر کھلاڑی کے قریب ہیں۔": "أنت قريب من الرياضي المحترف.", "آپ کم ورزش کرنے والے کے قریب ہیں۔": "أنت قريب من الشخص قليل الحركة.", "پانی کی کمی: بہت ADH، بہت گہرا پیشاب، urea اور creatinina بڑھ جاتے ہیں۔": "نقص الماء: ADH كثير، بول غامق جدًا، والـ urea والـ creatinina ترتفعان.", "تھوڑا پانی کم: ADH، گہرا پیشاب۔": "نقص قليل في الماء: ADH، بول أغمق.", "پانی ٹھیک: کم ADH، صاف پیشاب۔": "الماء كافٍ: ADH قليل، بول فاتح.", "سرخ خانے درست نہیں۔ دوبارہ کوشش کریں!": "الخانات الحمراء غير صحيحة. حاول مرة أخرى!"};
+const ur = (u, inl) => {
+  if (!U() || !u) return '';
+  const a = S.lang === 'ar';
+  const t = a ? AR[u] : u;
+  if (!t) { if (a) console.warn('AR sense traducció:', u); return ''; }
+  return `<span class="ur${a ? ' ar' : ''}${inl ? ' inl' : ''}" lang="${a ? 'ar' : 'ur'}" dir="rtl">${t}</span>`;
+};
 const P = (ca, u) => `<p>${ca}</p>${ur(u)}`;
 const read = (lab, html, u) => `<div class="read"><span class="lab">📖 ${lab}</span>${html}${ur(u)}</div>`;
 const fig = (src, cap, u) => `<div class="fig"><img src="${src}" alt="${cap.replace(/<[^>]+>/g, '')}" loading="lazy" onerror="this.style.display='none'"><div class="cap">${cap}</div>${ur(u)}</div>`;
@@ -615,10 +625,10 @@ function renderTabs() {
 }
 function render() {
   document.querySelectorAll('[data-ver]').forEach((b) => b.classList.toggle('on', b.dataset.ver === S.v));
-  const ub = document.getElementById('urbtn');
-  ub.classList.toggle('hide', S.v !== 'C'); ub.classList.toggle('on', S.ur); ub.setAttribute('aria-pressed', S.ur);
+  document.getElementById('langs').classList.toggle('hide', S.v !== 'C');
+  document.querySelectorAll('[data-lang]').forEach((b) => { const on = S.lang === b.dataset.lang; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   document.getElementById('subt').innerHTML = S.v === 'C'
-    ? 'Versió C · amb més suport' + (S.ur ? ' · ajuda en urdú (les paraules de ciències es queden en català)' : '')
+    ? 'Versió C · amb més suport' + (S.lang ? ' · ajuda en ' + (S.lang === 'ar' ? 'àrab' : 'urdú') + ' (les paraules de ciències es queden en català)' : '')
     : 'Versió A/B · Els mateixos apartats que el dossier, amb explicacions i preguntes que es corregeixen soles.';
   const s = SECS[S.sec];
   QN = 0;
@@ -727,7 +737,7 @@ document.addEventListener('click', (e) => {
   if (!t) return;
   const d = t.dataset;
   if (d.ver) { S.v = d.ver; save(); render(); return; }
-  if (t.id === 'urbtn') { S.ur = !S.ur; save(); render(); return; }
+  if (d.lang) { S.lang = S.lang === d.lang ? '' : d.lang; save(); render(); return; }
   if (d.sec != null) { S.sec = +d.sec; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (d.go != null) { S.sec = +d.go; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (d.vc != null) { t.classList.toggle('open'); return; }
