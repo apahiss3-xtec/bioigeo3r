@@ -6,6 +6,7 @@ import { getCompetency } from '../data/competencies.js'
 import T from '../translate/T.jsx'
 import BiomeImage from '../components/BiomeImage.jsx'
 import NotFoundPage from './NotFoundPage.jsx'
+import { asset } from '../utils.js'
 
 export default function SAIndexPage() {
   const { saId } = useParams()
@@ -198,6 +199,35 @@ export default function SAIndexPage() {
               →
             </span>
           </Link>
+
+          {/* SA2: interactiu que acompanya el dossier «Entrenament per a l'informe» (10/12/2026) */}
+          {sa.id === 'sa2' && (
+            <a
+              href={asset('/apps/app_entrenament_informe.html')}
+              className="card group mt-4 flex items-center gap-5 p-6 hover:border-[var(--biome-accent)] transition-colors"
+            >
+              <span
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl"
+                style={{ background: 'var(--biome)' }}
+              >
+                📒
+              </span>
+              <div className="min-w-0">
+                <p className="font-display font-semibold text-xl group-hover:text-[var(--biome-accent)] transition-colors">
+                  Entrenament per a l'informe · interactiu
+                </p>
+                <p className="text-sm text-[var(--muted)]">
+                  Els mateixos apartats que el dossier, amb explicacions interactives i preguntes que es corregeixen soles. Versió A/B i versió C (amb ajuda en urdú).
+                </p>
+              </div>
+              <span
+                className="ms-auto font-display font-semibold uppercase tracking-wider text-sm shrink-0"
+                style={{ color: 'var(--biome-accent)' }}
+              >
+                →
+              </span>
+            </a>
+          )}
         </div>
       </div>
     </div>

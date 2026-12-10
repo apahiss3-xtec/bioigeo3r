@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrenament per a l'informe · SA2 · bio i geo 3r ESO · IE Temple</title>
+<!-- 10/12/2026: interactiu que acompanya el dossier «Entrenament per a l'informe» (S6 → S7).
+     Mateixos apartats que el full (build_s7_v3.py · dossier_body). Versió A/B i versió C (+ ajuda en urdú).
+     Font: SA2-cos-huma/S7-informe-corredor/app_entrenament_informe.html → es publica a web/public/apps/. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@400;600;700;900&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdfafb;--surface:#fff;--soft:#f6f1fa;--text:#4a3f3f;--muted:#6b5e5e;--purple:#c084fc;--ink:#7c3aed;--biome:#6b4fa0;
+  --orange:#e8872e;--rule:rgba(74,63,63,.12);--rule2:rgba(124,58,237,.28);--ok:#3e7c4f;--okbg:#eaf4ec;--ko:#b03a2e;--kobg:#fdf0ee;
+  --s1:#1f8ad0;--s2:#1f8ad0;--s3:#e8872e;--s4:#7c3aed;--s5:#3e7c4f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Fira Sans Extra Condensed','Arial Narrow',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:18px;line-height:1.4}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 60px}
+a{color:var(--ink)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:6px}
+.back{font-size:15px;text-decoration:none;font-weight:600}
+.back:hover{text-decoration:underline}
+h1{font-size:32px;font-weight:900;color:var(--biome);line-height:1.05}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.sub{color:var(--muted);font-size:17px;margin:2px 0 10px}
+.switch{display:inline-flex;gap:3px;border:1.5px solid var(--rule2);background:#fff;border-radius:999px;padding:3px}
+.switch button{font:inherit;font-weight:700;font-size:16px;border:0;background:none;color:var(--muted);padding:5px 14px;border-radius:999px;cursor:pointer;line-height:1.1}
+.switch button small{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.switch button.on{background:var(--ink);color:#fff}
+.urbtn{font:inherit;font-weight:700;border:1.5px solid var(--rule2);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:16px}
+.urbtn.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.urbtn .n{font-family:'Noto Nastaliq Urdu',serif;font-size:15px;margin-inline-start:6px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 12px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5;border-bottom:1px solid var(--rule)}
+nav.tabs button{font:inherit;font-size:15px;font-weight:700;border:1.5px solid var(--rule2);background:#fff;color:var(--biome);border-radius:999px;padding:5px 12px;cursor:pointer;display:flex;align-items:center;gap:6px}
+nav.tabs button.on{background:var(--biome);border-color:var(--biome);color:#fff}
+nav.tabs .pr{font-size:12px;font-weight:600;opacity:.8}
+nav.tabs .done{color:var(--ok)}
+nav.tabs button.on .done{color:#c9f2d3}
+.card{background:var(--surface);border:1.5px solid var(--rule);border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 8px 26px rgba(74,63,63,.05)}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.sec-n{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--biome);color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;align-self:center}
+h2{font-size:27px;font-weight:900;color:var(--biome);line-height:1.1}
+h3{font-size:20px;font-weight:700;color:var(--ink);margin:4px 0 6px}
+.meta{font-size:15px;color:var(--muted);margin-bottom:10px}
+p{margin:4px 0 8px}
+.read{background:var(--soft);border-radius:14px;padding:10px 14px;margin:8px 0 12px;border-inline-start:5px solid var(--purple)}
+.read .lab{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.ur{display:block;font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;font-size:17px;line-height:2.05;color:#5b3d13;background:#fff7ec;border-radius:10px;padding:2px 10px;margin:4px 0 6px}
+.ur.inl{display:inline-block;margin:0 6px;padding:0 8px;font-size:15px;line-height:1.9}
+b,strong{font-weight:700}
+.hl{color:var(--ink);font-weight:700}
+.q{border:1.5px solid var(--rule2);border-radius:16px;padding:12px 14px;margin:12px 0;background:#fff}
+.q .qh{display:flex;gap:10px;align-items:flex-start}
+.q .qn{flex:0 0 auto;background:var(--orange);color:#fff;border-radius:10px;font-weight:900;font-size:15px;padding:2px 9px;margin-top:2px}
+.q .qt{font-weight:600}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.opts.row{flex-direction:row;flex-wrap:wrap}
+.opt{font:inherit;font-size:17px;text-align:start;border:1.5px solid var(--rule2);background:#fff;border-radius:12px;padding:7px 12px;cursor:pointer;color:var(--text)}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:#24502f;font-weight:700}
+.opt.ko{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
+.opt .ur{margin:2px 0 0;background:none;padding:0}
+.fb{margin-top:8px;padding:8px 12px;border-radius:12px;font-size:16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:#24502f}
+.fb.ko{background:var(--kobg);color:#7a281f}
+.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:12px;padding:8px 16px;cursor:pointer;background:var(--ink);color:#fff}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--rule2)}
+.btn:disabled{opacity:.45;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* 5 passos */
+.passos{display:grid;gap:8px;margin:8px 0}
+.pas{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;border:1.5px solid var(--rule);border-radius:14px;padding:8px 10px;cursor:pointer;background:#fff;text-align:start;font:inherit;color:inherit;width:100%}
+.pas .pn{width:44px;height:44px;border-radius:12px;color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+.pas .pt{font-weight:900;font-size:20px}
+.pas .pd{display:none;margin-top:4px}
+.pas.open .pd{display:block}
+.pas .ex{display:block;margin-top:6px;font-size:16px;background:var(--soft);border-radius:10px;padding:6px 10px}
+.pas .more{font-size:13px;color:var(--muted)}
+/* ordenar */
+.pool,.seq{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;padding:8px;border-radius:12px}
+.pool{background:var(--soft)}
+.seq{border:2px dashed var(--rule2);align-items:center}
+.chip{font:inherit;font-size:16px;border:1.5px solid var(--rule2);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--text)}
+.chip:hover{border-color:var(--ink)}
+.seq .chip{background:#f3edff}
+.seq .arr{color:var(--ink);font-weight:900}
+.seq.ok{border-color:var(--ok);background:var(--okbg)}
+.seq.ko{border-color:var(--ko);background:var(--kobg)}
+.seq .ph{color:var(--muted);font-size:15px}
+/* taula */
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:17px}
+th,td{border:1px solid var(--rule);padding:6px 8px;text-align:start;vertical-align:middle}
+th{background:var(--soft);color:var(--biome);font-weight:700}
+td .opts.row{margin:0;gap:4px}
+td .opt{padding:3px 10px;font-size:15px}
+.fig{margin:10px auto;text-align:center}
+.fig img{max-width:100%;max-height:420px;border-radius:12px;border:1px solid var(--rule);background:#fff}
+.fig .cap{font-size:14px;color:var(--muted);margin-top:4px}
+select,input[type=number],input[type=text]{font:inherit;font-size:17px;border:1.5px solid var(--rule2);border-radius:10px;padding:4px 8px;background:#fff;color:var(--text)}
+input[type=number]{width:90px}
+select.ok,input.ok{border-color:var(--ok);background:var(--okbg)}
+select.ko,input.ko{border-color:var(--ko);background:var(--kobg)}
+textarea{font:inherit;font-size:17px;width:100%;min-height:70px;border:1.5px solid var(--rule2);border-radius:12px;padding:8px 10px;margin-top:6px;resize:vertical;color:var(--text)}
+.fill{line-height:2.4}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details .model{background:var(--okbg);border-radius:12px;padding:8px 12px;margin-top:6px}
+.check li{list-style:none;margin:4px 0}
+.check label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--ok)}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:8px}
+.vc{font:inherit;text-align:start;border:1.5px solid var(--rule2);border-radius:14px;background:#fff;padding:10px 12px;cursor:pointer;color:var(--text);min-height:76px}
+.vc .w{font-weight:900;font-size:19px;color:var(--biome)}
+.vc .d{display:none;font-size:16px;margin-top:4px}
+.vc.open{background:var(--soft)}
+.vc.open .d{display:block}
+.vc img{display:block;max-height:70px;margin-top:4px}
+.vc .ur.inl{display:inline-block}
+.oa li{margin:4px 0 4px 20px}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:700px){.sim{grid-template-columns:1fr}}
+.ctrl{margin:8px 0}
+.ctrl label{font-weight:700;display:block}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.meter{background:var(--soft);border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.meter .v{font-size:24px;font-weight:900;color:var(--biome)}
+.bar{height:14px;border-radius:999px;background:#ece6f3;overflow:hidden;margin-top:4px;position:relative}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--ink);transition:width .3s}
+.band{position:absolute;top:0;bottom:0;background:rgba(62,124,79,.25)}
+.swatch{display:inline-block;width:46px;height:30px;border-radius:8px;border:1px solid var(--rule);vertical-align:middle}
+.swrow{display:flex;gap:4px;flex-wrap:wrap}
+.swrow button{width:30px;height:26px;border-radius:6px;border:2px solid transparent;cursor:pointer;font:inherit;font-size:12px;font-weight:700;color:#5a4a1a}
+.swrow button.on{border-color:var(--ink);outline:2px solid #fff;outline-offset:-4px}
+.scale{position:relative;height:64px;margin:16px 6px 6px}
+.scale .line{position:absolute;left:0;right:0;top:28px;height:8px;border-radius:999px;background:linear-gradient(90deg,#3e7c4f,#e8c547,#e8872e)}
+.scale .mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:13px;white-space:nowrap}
+.scale .mk::after{content:"";display:block;width:3px;height:18px;background:var(--text);margin:2px auto 0}
+.scale .mk.me{top:38px;font-weight:900;color:var(--ink)}
+.scale .mk.me::after{display:none}
+.scale .mk.me::before{content:"▲";display:block;color:var(--ink);font-size:14px;line-height:1}
+.chart svg{width:100%;height:auto;max-width:560px;display:block;margin:6px auto}
+.score{font-size:15px;color:var(--muted)}
+.tip{font-size:15px;color:var(--muted);font-style:italic}
+.repte{border:2px dashed var(--orange);border-radius:16px;padding:10px 14px;margin:12px 0;background:#fffaf3}
+.repte .lab{font-weight:900;color:var(--orange)}
+.navb{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.foot{font-size:13px;color:var(--muted);text-align:center;margin-top:20px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../#/sa/sa2">← Tornar a la SA2</a>
+  </header>
+  <p class="kicker">SA2 · El nostre cos en marxa · Deures Sessió 6 → Sessió 7</p>
+  <h1>Entrenament per a l'informe</h1>
+  <p class="sub" id="subt"></p>
+  <div class="controls">
+    <div class="switch" role="group" aria-label="Versió">
+      <button data-ver="AB">A / B<small>fitxa A o B</small></button>
+      <button data-ver="C">C<small>més suport</small></button>
+    </div>
+    <button class="urbtn" id="urbtn" aria-pressed="false">Ajuda en urdú<span class="n">اردو</span></button>
+    <span class="score" id="score"></span>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Apartats"></nav>
+  <main id="main"></main>
+  <p class="foot">IE Temple · Biologia i Geologia 3r ESO · Acompanya el dossier imprès «Entrenament per a l'informe» · Les respostes només es guarden en aquest navegador.</p>
+</div>
+
+<script>
+// ───────────────────────── Estat ─────────────────────────
+const LS = 'bg3-sa2-entrenament-';
+const S = {
+  v: localStorage.getItem(LS + 'v') === 'C' ? 'C' : 'AB',
+  ur: localStorage.getItem(LS + 'ur') === '1',
+  sec: +(localStorage.getItem(LS + 'sec') || 0),
+  ans: JSON.parse(localStorage.getItem(LS + 'ans') || '{}'),   // id → índex triat (MCQ)
+  ok: JSON.parse(localStorage.getItem(LS + 'ok') || '{}')       // id → true si resolt bé
+};
+const W = {};   // estat temporal dels widgets d'ordenar
+const save = () => {
+  localStorage.setItem(LS + 'v', S.v); localStorage.setItem(LS + 'ur', S.ur ? '1' : '0');
+  localStorage.setItem(LS + 'sec', S.sec); localStorage.setItem(LS + 'ans', JSON.stringify(S.ans));
+  localStorage.setItem(LS + 'ok', JSON.stringify(S.ok));
+};
+const C = () => S.v === 'C';
+const U = () => S.v === 'C' && S.ur;
+const key = (id) => S.v + ':' + id;
+const shuffle = (a, seed) => {           // barreja determinista (no canvia en re-renderitzar)
+  const r = a.map((x, i) => [x, Math.sin((i + 1) * 9301 + seed.length * 49297 + seed.charCodeAt(0)) * 10000 % 1]);
+  return r.sort((p, q) => p[1] - q[1]).map((p) => p[0]);
+};
+
+// ───────────────────────── Helpers de text ─────────────────────────
+const ur = (u, inl) => (U() && u ? `<span class="ur${inl ? ' inl' : ''}" lang="ur" dir="rtl">${u}</span>` : '');
+const P = (ca, u) => `<p>${ca}</p>${ur(u)}`;
+const read = (lab, html, u) => `<div class="read"><span class="lab">📖 ${lab}</span>${html}${ur(u)}</div>`;
+const fig = (src, cap, u) => `<div class="fig"><img src="${src}" alt="${cap.replace(/<[^>]+>/g, '')}" loading="lazy" onerror="this.style.display='none'"><div class="cap">${cap}</div>${ur(u)}</div>`;
+let QN = 0;
+const qhead = (t, u) => `<div class="qh"><span class="qn">${++QN}</span><div class="qt">${t}${ur(u)}</div></div>`;
+
+// MCQ: opts = [{t, u, ok, fb}]
+function mcq(id, t, u, opts, o = {}) {
+  const k = key(id), chosen = S.ans[k];
+  const list = o.noShuffle ? opts.map((x, i) => [x, i]) : shuffle(opts.map((x, i) => [x, i]), id);
+  const btns = list.map(([x, i]) => {
+    const cls = chosen === i ? (x.ok ? ' ok' : ' ko') : '';
+    return `<button class="opt${cls}" data-mcq="${id}" data-i="${i}">${x.t}${x.u ? ur(x.u) : ''}</button>`;
+  }).join('');
+  const sel = chosen != null ? opts[chosen] : null;
+  const fbt = sel ? (sel.fb || (sel.ok ? 'Correcte!' : 'Torna-ho a provar.')) : '';
+  const fbu = sel ? (sel.fbu || (sel.ok ? 'درست!' : 'دوبارہ کوشش کریں۔')) : '';
+  const inner = `<div class="opts${o.row ? ' row' : ''}">${btns}</div><div class="fb${sel ? ' show ' + (sel.ok ? 'ok' : 'ko') : ''}" id="fb-${id}">${fbt}${ur(fbu)}</div>`;
+  if (o.bare) return inner;
+  return `<div class="q">${qhead(t, u)}${inner}</div>`;
+}
+// Ordenar: items en l'ordre correcte + distractors
+function order(id, t, u, items, distract = [], o = {}) {
+  const k = key(id);
+  if (!W[k]) W[k] = [];
+  const all = shuffle(items.concat(distract), id + 'o');
+  const used = W[k];
+  const pool = all.filter((x) => !used.includes(x)).map((x) => `<button class="chip" data-ord="${id}" data-add="${encodeURIComponent(x)}">${x}</button>`).join('');
+  const seq = used.length
+    ? used.map((x, i) => `${i ? '<span class="arr">→</span>' : ''}<button class="chip" data-ord="${id}" data-rem="${i}" title="Treu-la">${x}</button>`).join('')
+    : `<span class="ph">${o.ph || 'Toca les peces de baix en ordre…'}</span>`;
+  const state = S.ok[k] ? ' ok' : (W[k + 'ko'] ? ' ko' : '');
+  return `<div class="q">${qhead(t, u)}
+    <div class="seq${state}" id="seq-${id}">${seq}</div>
+    <div class="pool">${pool || '<span class="ph">Totes col·locades.</span>'}</div>
+    <div class="btns"><button class="btn" data-ordchk="${id}">Comprova</button><button class="btn sec" data-ordclr="${id}">Esborra</button></div>
+    <div class="fb${S.ok[k] ? ' show ok' : (W[k + 'ko'] ? ' show ko' : '')}" id="fb-${id}">${S.ok[k] ? (o.okMsg || 'Correcte!') + ur(o.okU || 'درست!') : (W[k + 'ko'] || '')}</div>
+  </div>`;
+}
+const ORD = {};   // id → {items, distract, okMsg, okU}
+// Frase amb buits (selects). parts: text amb {0},{1}… ; opts: [[opcions], …] ; sol: [índex correcte…]
+const FILL = {};
+function fill(id, t, u, tpl, opts, sol, o = {}) {
+  FILL[id] = { sol, okMsg: o.okMsg, okU: o.okU };
+  const k = key(id);
+  const saved = JSON.parse(localStorage.getItem(LS + 'fill-' + k) || '[]');
+  const html = tpl.replace(/\{(\d+)\}/g, (_, n) => {
+    const i = +n;
+    const sh = shuffle(opts[i].map((x, j) => [x, j]), id + i);
+    const val = saved[i];
+    const st = val == null || val === '' ? '' : (+val === sol[i] ? ' ok' : (S.ok[k] === false ? ' ko' : ''));
+    return `<select data-fill="${id}" data-n="${i}" class="${st}"><option value="">…</option>${sh.map(([x, j]) => `<option value="${j}"${+val === j && val !== '' && val != null ? ' selected' : ''}>${x}</option>`).join('')}</select>`;
+  });
+  return `<div class="q">${qhead(t, u)}<div class="fill">${html}</div>${o.after || ''}
+    <div class="btns"><button class="btn" data-fillchk="${id}">Comprova</button></div>
+    <div class="fb${S.ok[k] ? ' show ok' : ''}" id="fb-${id}">${S.ok[k] ? (o.okMsg || 'Correcte!') + ur(o.okU || 'درست!') : ''}</div></div>`;
+}
+// Resposta escrita (es guarda al navegador) + resposta model desplegable
+function write(id, t, u, model, o = {}) {
+  const k = LS + 'w-' + key(id);
+  const v = localStorage.getItem(k) || '';
+  return `<div class="${o.repte ? 'repte' : 'q'}">${o.repte ? `<span class="lab">⭐ Repte (opcional)</span>` : ''}${o.repte ? `<p class="qt">${t}</p>` : qhead(t, u)}
+    ${o.pista ? `<p class="tip">💡 Pista: ${o.pista}</p>${ur(o.pistaU)}` : ''}
+    <textarea data-w="${k}" placeholder="${o.ph || 'Escriu la teva resposta…'}">${v.replace(/</g, '&lt;')}</textarea>
+    ${model ? `<details><summary>Compara-ho amb una resposta model</summary><div class="model">${model}${ur(o.modelU)}</div></details>` : ''}</div>`;
+}
+const markOk = (id, v) => { S.ok[key(id)] = v; save(); updScore(); };
+
+// ───────────────────────── Dades comunes ─────────────────────────
+const COL = ['#1f8ad0', '#1f8ad0', '#e8872e', '#7c3aed', '#3e7c4f'];
+const PASSOS = [
+  { n: 1, t: 'Dades', ab: 'Què hi ha? Llegeixo números concrets (amb unitats) i els comparo amb el valor normal o amb un altre cas.',
+    c: 'Llegeixo els números (amb unitats) i els comparo amb el normal.', u: 'Dades: میں اکائیوں کے ساتھ عدد پڑھتا ہوں اور انہیں نارمل سے ملاتا ہوں۔',
+    ex: 'Repòs 65 bat/min. Pic: 185 bat/min al minut 55.' },
+  { n: 2, t: 'Resultats', ab: 'Quin patró veig? Descric què puja, què baixa, què és fora del rang. <b>Encara no explico res.</b>',
+    c: 'Dic què puja i què baixa. <b>Encara no dic per què.</b>', u: 'Resultats: کیا بڑھتا ہے، کیا گھٹتا ہے؟ ابھی میں وجہ نہیں بتاتا۔',
+    ex: 'La FC puja abans de sortir i baixa més a poc a poc del que puja.' },
+  { n: 3, t: 'Explicació', ab: 'Per quina raó passa? Escric una <b>cadena de causes</b> que passa per diversos aparells: digestiu → circulatori → respiratori → cèl·lula (ATP) → nerviós → excretor.',
+    c: 'Per què passa? Escric una <b>cadena de causes</b>: A → B → C.', u: 'Explicació: وجہ کیا ہے؟ میں وجوہات کی زنجیر لکھتا ہوں: A → B → C۔',
+    ex: 'Nervis → simpàtic → el cor batega més de pressa abans de sortir.' },
+  { n: 4, t: 'Hipòtesi i prova', ab: 'Quina és la causa principal? Com ho comprovaria? Quin resultat em diria que m\'he equivocat?',
+    c: 'Quina és la causa principal? Com ho puc comprovar?', u: 'Hipòtesi i prova: اصل وجہ کیا ہے؟ میں اسے کیسے جانچ سکتا ہوں؟',
+    ex: 'Mesurar-li la FC en un entrenament sense nervis. Si també puja abans de començar, m\'he equivocat.' },
+  { n: 5, t: 'Recomanació', ab: 'Què ha de fer la persona? Cada consell va lligat a una baula de la cadena.',
+    c: 'Què ha de fer la persona? Cada consell va lligat a la cadena.', u: 'Recomanació: انسان کو کیا کرنا چاہیے؟ ہر مشورہ زنجیر کی ایک کڑی سے جڑا ہو۔',
+    ex: 'Escalfar abans de la cursa i caminar en acabar (tornada a la calma).' }
+];
+const CHECK = [
+  'He citat com a mínim <b>3 números</b> amb unitats.',
+  'He comparat cada número amb el <b>valor normal</b> o amb un altre cas.',
+  'Als resultats <b>no</b> hi ha cap «perquè».',
+  'La cadena passa per <b>3 aparells o més</b> i cada fletxa té sentit.',
+  'He dit quines dades són <b>normals</b> i què descarten.',
+  'La hipòtesi té una <b>prova</b> i un resultat que la <b>refutaria</b>.',
+  'Cada recomanació està lligada a una <b>baula</b> de la cadena.'
+];
+const CHECK_C = [
+  ['He escrit <b>3 números</b> amb unitats.', 'میں نے اکائیوں کے ساتھ 3 عدد لکھے ہیں۔'],
+  ['He dit si cada número és <b>normal</b>, alt o baix.', 'میں نے بتایا ہے کہ ہر عدد نارمل ہے، زیادہ ہے یا کم۔'],
+  ['Als resultats <b>no</b> he escrit «perquè».', 'نتائج میں میں نے «کیونکہ» نہیں لکھا۔'],
+  ['La cadena té <b>3 baules o més</b>.', 'زنجیر میں 3 یا زیادہ کڑیاں ہیں۔'],
+  ['Cada consell va lligat a la cadena.', 'ہر مشورہ زنجیر سے جڑا ہے۔']
+];
+
+// ───────────────────────── Apartats ─────────────────────────
+const SECS = [
+  // ── Inici ──
+  { id: 'inici', n: '★', t: { AB: 'Abans de començar', C: 'Abans de començar' }, u: 'شروع کرنے سے پہلے', render() {
+    let h = read('Per a què serveix?', C()
+      ? '<p>A la <b>Sessió 7</b> faràs <b>sol o sola</b> l\'informe d\'un <b>cas nou</b>. Aquí t\'hi entrenes amb casos que ja coneixes. Fes-ho amb el dossier de paper al costat: les preguntes són les mateixes, però aquí tens explicacions i correccions.</p>'
+      : '<p>A la <b>Sessió 7</b> faràs, <b>sol o sola</b>, l\'informe d\'un <b>cas nou</b> que no has vist mai: una persona amb dades de FC, una analítica i una història. Aquí t\'hi entrenes amb casos que ja coneixes. Ves fent el <b>dossier de paper</b> al costat: els apartats són els mateixos, però aquí cada pas té explicacions i preguntes que es corregeixen soles. <b>El dossier el podràs fer servir durant l\'informe</b>: com més complet, més t\'ajudarà.</p>',
+      'یہ dossier کس لیے ہے؟ S7 میں آپ اکیلے ایک نئے کیس کی رپورٹ لکھیں گے۔ یہاں آپ ان کیسوں سے مشق کرتے ہیں جو آپ جانتے ہیں۔ کاغذ والا dossier ساتھ رکھیں: سوال وہی ہیں، لیکن یہاں وضاحتیں اور درستیاں ہیں۔');
+    h += '<h3>🎯 Objectius</h3>';
+    if (C()) {
+      h += '<ul class="oa">' + [
+        ['Sé els 5 passos de l\'informe.', 'مجھے رپورٹ کے 5 قدم معلوم ہیں: dades، resultats، explicació، hipòtesi اور recomanació۔'],
+        ['Sé completar la cadena d\'en Marc.', 'مجھے Marc کی وجوہات کی زنجیر مکمل کرنا آتا ہے۔'],
+        ['Sé que el ronyó filtra la sang i fa l\'orina.', 'مجھے معلوم ہے کہ ronyó خون کو صاف کرتا ہے اور orina بناتا ہے۔']
+      ].map(([a, b]) => `<li>${a}${ur(b)}</li>`).join('') + '</ul>';
+    } else {
+      h += '<ul class="oa"><li>Faig servir l\'esquelet de l\'informe amb la Mercè, en Marc, en Nil i les meves dades.</li><li>Escric una cadena de causes del ferro a la fatiga (<b>A:</b> que passi per 3 aparells o més i descarti causes amb dades normals).</li><li>Explico per quina raó l\'orina es fa fosca quan bec poc (<b>A:</b> la formació d\'orina, l\'ADH i com canvien la urea i la creatinina).</li></ul>';
+    }
+    h += `<h3>🔤 Paraules clau</h3><p class="tip">Toca cada targeta per veure què vol dir.</p>${ur('ہر کارڈ کو دبائیں اور مطلب دیکھیں۔')}`;
+    const V = C() ? [
+      ['informe', 'el text que escrius sobre un cas', 'رپورٹ'], ['dada', 'un número amb unitats (65 bat/min)', 'ڈیٹا، عدد'],
+      ['causa', 'per què passa', 'وجہ'], ['cadena de causes', 'A → B → C', 'وجوہات کی زنجیر'],
+      ['hipòtesi', 'la meva idea per comprovar', 'مفروضہ'], ['recomanació', 'un consell', 'مشورہ'],
+      ['analítica', 'anàlisi de sang', 'خون کا ٹیسٹ'], ['ronyó', 'filtra la sang i fa orina', 'گردہ', '../imatges-cientifiques/s6_ronyo_simple_c.png'],
+      ['normal / alt / baix', 'dins el rang / per sobre / per sota', 'نارمل / زیادہ / کم'], ['orina', 'el líquid que fa el ronyó', 'پیشاب'],
+      ['descartar', 'dir que una causa no és', 'رد کرنا'], ['fatiga', 'cansament', 'تھکاوٹ']
+    ] : [
+      ['dada', 'un número amb unitats (65 bat/min, 9,2 g/dL)'], ['rang normal', 'entre quins valors està una persona sana'],
+      ['patró', 'què puja, què baixa i què es manté (sense explicar-ho)'], ['cadena de causes', 'baules unides per fletxes que passen per diversos aparells'],
+      ['hipòtesi', 'la causa principal que proposo i que es pot comprovar'], ['refutar', 'trobar una dada que demostra que la hipòtesi és falsa'],
+      ['urea / creatinina', 'residus de la sang; si pugen, el ronyó filtra menys'], ['ADH', 'hormona que fa que el ronyó guardi aigua']
+    ];
+    h += '<div class="vocab">' + V.map(([w, d, u, img]) => `<button class="vc" data-vc><span class="w">${w}</span>${u && U() ? ur(u, 1) : ''}<span class="d">${d}${img ? `<img src="${img}" alt="${w}">` : ''}</span></button>`).join('') + '</div>';
+    return h;
+  } },
+
+  // ── 0 · Esquelet ──
+  { id: 's0', n: '0', t: { AB: 'L\'esquelet d\'un informe', C: 'Els 5 passos' }, u: 'رپورٹ کے 5 قدم', render() {
+    let h = `<p class="meta">Llegeix-ho primer · ⏱️ 5 min · Els 5 passos que faràs servir a tots els casos</p>`;
+    h += P(C() ? 'Un informe sempre té <b>5 passos</b>, en aquest ordre. Toca cada pas per veure què hi escrius i un exemple.' : 'Tots els informes tenen el mateix esquelet: <b>5 passos</b>, sempre en aquest ordre. Toca cada pas per veure què hi escrius i un exemple del model de la Mercè.',
+      'رپورٹ کا ڈھانچہ: 5 قدم، ہمیشہ اسی ترتیب میں۔ ہر قدم کو دبائیں اور مثال دیکھیں۔');
+    h += '<div class="passos">' + PASSOS.map((p, i) => `<button class="pas" data-pas><span class="pn" style="background:${COL[i]}">${p.n}</span><span><span class="pt" style="color:${COL[i]}">${p.t}</span> <span class="more">· toca per obrir</span>
+      <span class="pd">${C() ? p.c : p.ab}${ur(p.u)}<span class="ex"><b>Exemple (Mercè):</b> ${p.ex}</span></span></span></button>`).join('') + '</div>';
+    ORD.ord5 = { items: PASSOS.map((p) => p.t), okMsg: 'Molt bé! Dades → Resultats → Explicació → Hipòtesi i prova → Recomanació. Primer mires, després expliques, i al final aconselles.' };
+    h += order('ord5', 'Posa els 5 passos en ordre.', '5 قدموں کو ترتیب سے رکھیں۔', ORD.ord5.items, [], { okMsg: ORD.ord5.okMsg });
+    h += '<h3>De quin pas és cada frase?</h3>' + P('Llegeix cada frase de l\'informe d\'en Marc o de la Mercè i tria a quin pas pertany.', 'ہر جملہ پڑھیں اور بتائیں کہ وہ کس قدم کا ہے۔');
+    const F = [
+      ['La FC en repòs d\'en Marc és 88 bat/min; el normal és 60–80.', 0, 'عدد اور نارمل: یہ Dades ہے۔', 'Hi ha un número amb unitats i el compara amb el normal: són <b>Dades</b>.'],
+      ['La FC de la Mercè puja abans de començar la cursa i baixa més a poc a poc del que puja.', 1, '', 'Descriu què puja i què baixa, sense dir per què: és un <b>Resultat</b>.'],
+      ['Com que hi ha poc ferro, es fa menys hemoglobina i la sang porta menys O₂.', 2, '', 'Hi ha una cadena de causes (A → B → C): és l\'<b>Explicació</b>.'],
+      ['Si la hemoglobina surt normal a l\'analítica, la meva idea és falsa.', 3, '', 'Diu quin resultat la refutaria: és <b>Hipòtesi i prova</b>.'],
+      ['Que mengi llegums i carn vermella: tenen ferro i en farà més hemoglobina.', 4, '', 'És un consell lligat a la baula «ferro»: és una <b>Recomanació</b>.'],
+      ['La FC puja perquè el simpàtic accelera el cor.', 2, '', 'Té un «perquè»: és <b>Explicació</b>, no Resultat. Als resultats mai hi va cap «perquè».']
+    ].slice(0, C() ? 5 : 6);
+    const FU = ['', '', '', '', '', ''];
+    F.forEach(([f, sol, , fbok], i) => {
+      h += mcq('frase' + i, `«${f}»`, null, PASSOS.map((p, j) => ({ t: `${p.n} · ${p.t}`, ok: j === sol, fb: j === sol ? fbok : 'No. Pensa-hi: hi ha números? Descriu un patró? Diu per què? Diu com es comprova? Dona un consell?', fbu: j === sol ? 'درست!' : 'دوبارہ سوچیں: کیا عدد ہیں؟ کیا وجہ بتائی ہے؟ کیا مشورہ ہے؟' })), { noShuffle: true, row: true });
+    });
+    h += `<h3>✅ Llista de control de l'informe</h3>` + P('Fes-la servir sempre que acabis un informe: marca cada punt que ja compleixes.', 'رپورٹ کی چیک لسٹ: لکھنے کے بعد ہر نکتے پر نشان لگائیں۔');
+    const L = C() ? CHECK_C : CHECK.map((x) => [x, '']);
+    h += '<ul class="check">' + L.map(([x, u], i) => { const k = LS + 'chk-' + S.v + i; return `<li><label><input type="checkbox" data-chk="${k}" ${localStorage.getItem(k) === '1' ? 'checked' : ''}><span>${x}${ur(u)}</span></label></li>`; }).join('') + '</ul>';
+    return h;
+  } },
+
+  // ── 1 · Mercè ──
+  { id: 's1', n: '1', t: { AB: 'Model resolt: la Mercè', C: 'Model: la Mercè' }, u: 'حل شدہ مثال: Mercè', render() {
+    let h = `<p class="meta">Individual · ⏱️ 10 min · Mira com queda un informe ben fet</p>`;
+    h += fig('../images/s6_merce_fases.svg', 'La FC de la Mercè durant una cursa de 10 km (sessions 5 i 6).', 'Mercè کی FC، 10 کلومیٹر کی دوڑ میں۔');
+    h += P('Ves obrint l\'informe pas a pas. Abans d\'obrir cada pas, pensa què hi posaries tu.', 'رپورٹ کو قدم بہ قدم کھولیں۔ ہر قدم سے پہلے سوچیں کہ آپ کیا لکھتے۔');
+    const M = C() ? [
+      ['Repòs: <b>65 bat/min</b>. Abans de sortir: <b>90</b>. Màxim: <b>185</b>. 15 min després d\'arribar: <b>menys de 80</b>.', 'آرام: 65۔ دوڑ سے پہلے: 90۔ زیادہ سے زیادہ: 185۔ 15 منٹ بعد: 80 سے کم۔'],
+      ['La FC puja <b>abans</b> de córrer. Puja de pressa i baixa a poc a poc.', 'FC دوڑ سے پہلے بڑھ جاتی ہے۔ جلدی بڑھتی ہے اور آہستہ کم ہوتی ہے۔'],
+      ['Nervis → <b>simpàtic</b> → el cor va més de pressa.<br>Córrer → el múscul necessita més <b>O₂</b> → el cor bombeja més sang.', 'گھبراہٹ → simpàtic → دل تیز چلتا ہے۔ دوڑ → پٹھے کو زیادہ O₂ چاہیے → دل زیادہ خون پمپ کرتا ہے۔'],
+      ['La causa són els nervis. <b>Prova:</b> mirar la FC en un entrenament, sense nervis.', 'وجہ گھبراہٹ ہے۔ ثبوت: بغیر گھبراہٹ کے، تربیت میں FC دیکھیں۔'],
+      ['<b>Escalfar</b> abans de la cursa i <b>caminar</b> en acabar.', 'دوڑ سے پہلے وارم اپ کریں اور آخر میں چلیں۔']
+    ] : [
+      ['Repòs 65 bat/min. 1 minut abans de sortir: 90. Pic: 185 al minut 55. Al minut 70 (15 min després d\'arribar): per sota de 80.'],
+      ['La FC puja <b>abans</b> de començar a córrer, puja molt de pressa al principi, es manté alta tota la cursa i baixa ràpid els primers minuts i després a poc a poc. Pujar és més ràpid que baixar.'],
+      ['El cervell preveu l\'esforç → el <b>simpàtic</b> accelera el cor abans de sortir. Corrent, els músculs fan més <b>respiració cel·lular</b> i necessiten més O₂ i glucosa → el cor bombeja més sang (FC ↑), els pulmons ventilen més i l\'<b>adrenalina</b> fa que el fetge alliberi glucosa. En arribar, el <b>parasimpàtic</b> frena el cor, però l\'adrenalina és una hormona i tarda a sortir de la sang; a més cal eliminar el CO₂ i el lactat → la baixada és lenta.'],
+      ['La forma de la gràfica la causen el simpàtic i l\'adrenalina. <b>Prova:</b> mesurar la FC d\'algú que fa el mateix esforç sense nervis (un entrenament, no una cursa). Si la FC <b>també</b> pugés abans de començar, m\'hauria equivocat amb els nervis.'],
+      ['Escalfar abans de la cursa (ajuda el cor a pujar de manera progressiva) i fer una tornada a la calma caminant: ajuda a eliminar el lactat i el CO₂ mentre el parasimpàtic recupera el control.']
+    ];
+    const k = LS + 'merce-' + S.v;
+    const shown = +(localStorage.getItem(k) || 0);
+    h += '<table>' + M.map((m, i) => `<tr class="${i < shown ? '' : 'hide'}"><th style="width:150px;color:${COL[i]}">${PASSOS[i].n} · ${PASSOS[i].t}</th><td>${m[0]}${ur(m[1])}</td></tr>`).join('') + '</table>';
+    h += `<div class="btns"><button class="btn" data-merce="${k}" ${shown >= 5 ? 'disabled' : ''}>${shown >= 5 ? 'Informe complet' : 'Mostra el pas ' + (shown + 1) + ' · ' + PASSOS[shown].t}</button>${shown ? `<button class="btn sec" data-merce0="${k}">Torna a començar</button>` : ''}</div>`;
+    if (C()) {
+      h += mcq('m-num', 'Quants números amb unitats hi ha al pas 1 (Dades)?', 'قدم 1 (Dades) میں کتنے عدد ہیں؟', [
+        { t: '1' }, { t: '2' }, { t: '4', ok: true, fb: 'Sí: 65, 90, 185 i 80 bat/min. La llista de control en demana 3 com a mínim.', fbu: 'جی ہاں: 65، 90، 185 اور 80۔' }
+      ], { row: true, noShuffle: true });
+      h += mcq('m-perque', 'Al pas 2 (Resultats), hi ha cap «perquè»?', 'قدم 2 (Resultats) میں کیا «کیونکہ» ہے؟', [
+        { t: 'Sí', fb: 'Torna-ho a llegir: només diu què puja i què baixa.' }, { t: 'No', ok: true, fb: 'Correcte. Els resultats només descriuen; el «perquè» va al pas 3.', fbu: 'درست۔ نتائج صرف بیان کرتے ہیں؛ وجہ قدم 3 میں ہے۔' }
+      ], { row: true, noShuffle: true });
+    } else {
+      h += mcq('m-falta', 'Torna a la llista de control. Quin punt <b>no</b> compleix el model de la Mercè?', null, CHECK.map((c, i) => ({
+        t: c, ok: i === 4,
+        fb: i === 4 ? 'Exacte. El model no diu quines dades són <b>normals</b> ni quina causa <b>descarten</b>. Es podria afegir: «La FC en repòs (65 bat/min) és normal: el cor de la Mercè no té cap problema; el que canvia la gràfica és l\'esforç i els nervis.»'
+          : 'Aquest punt sí que hi és. Busca al model on es compleix i torna-ho a provar.'
+      })), { noShuffle: true });
+      h += write('m-millora', 'Escriu la frase que afegiries al model perquè compleixi aquest punt.', null, 'Per exemple: «La FC en repòs, 65 bat/min, és dins el rang normal (60–80): descarta que la Mercè tingui un problema de cor o d\'anèmia.»');
+    }
+    return h;
+  } },
+
+  // ── 2 · Marc ──
+  { id: 's2', n: '2', t: { AB: 'Practica 1: en Marc', C: 'Practica 1: en Marc' }, u: 'مشق 1: Marc', render() {
+    let h = `<p class="meta">Individual · ⏱️ 15 min · Un cas amb una analítica</p>`;
+    h += read('El cas d\'en Marc', '<p><b>En Marc Fontana</b>, 16 anys, corredor. Es cansa molt abans que els companys i la seva FC en repòs és alta. L\'analítica és a la <b>fitxa de la S3</b>.</p>',
+      'Marc، 16 سال، دوڑنے والا۔ وہ دوسروں سے جلدی تھک جاتا ہے اور آرام میں اس کی FC زیادہ ہے۔');
+    const R = [['Ferro (µg/dL)', '38', '60–180', 1], ['Hemoglobina (g/dL)', '9,2', '13,5–17,5', 1], ['Eritròcits (milions/µL)', '3,8', '4,5–5,5', 1],
+      ['Urea (mg/dL)', '32', '15–45', 2], ['Creatinina (mg/dL)', '0,9', '0,5–1,1', 2], ['FC en repòs (bat/min)', '88', '60–80', 0]];
+    const lab = C() ? ['alt ↑', 'baix ↓', 'normal'] : ['↑ alt', '↓ baix', '= normal'];
+    h += `<div class="q">${qhead('<b>Dades i resultats.</b> Compara cada valor amb el normal i marca si és alt, baix o normal.', 'ڈیٹا اور نتائج: ہر قدر کو نارمل سے ملائیں: زیادہ، کم یا نارمل؟')}
+      <table><tr><th>Valor</th><th>Marc</th><th>Normal</th><th>Com és?</th></tr>` +
+      R.map(([n, v, r, sol], i) => `<tr><td>${n}</td><td><b>${v}</b></td><td>${r}</td><td>${mcq('marc' + i, '', null, lab.map((l, j) => ({ t: l, ok: j === sol, fb: j === sol ? '✓' : (j === 2 ? 'Mira el rang: és fora.' : 'Compara amb el rang normal.'), fbu: j === sol ? '✓' : 'نارمل حد سے ملائیں۔' })), { bare: true, row: true, noShuffle: true })}</td></tr>`).join('') +
+      `</table><p class="tip">Fixa't: tres valors van <b>junts</b> (ferro, hemoglobina i eritròcits baixos) i dos són <b>normals</b>. Els normals també són una pista!</p>${ur('تین قدریں ایک ساتھ کم ہیں، اور دو نارمل ہیں۔ نارمل قدریں بھی ایک اشارہ ہیں!')}</div>`;
+    if (C()) {
+      h += fill('cadenaC', '<b>Explicació.</b> Completa la cadena del ferro a la fatiga.', 'وضاحت: لوہے (ferro) سے تھکاوٹ تک کی زنجیر مکمل کریں۔',
+        'ferro ↓ → {0} ↓ → la sang porta menys {1} → el cor batega més {2} → el múscul fa menys {3} → fatiga',
+        [['hemoglobina', 'urea', 'creatinina'], ['O₂', 'aigua', 'orina'], ['de pressa', 'a poc a poc', 'fort a les cames'], ['ATP', 'orina', 'sang']], [0, 0, 0, 0],
+        { okMsg: 'Molt bé! Sense ferro es fa poca hemoglobina, la sang porta poc O₂ i el múscul fa poc ATP. El cor intenta compensar-ho bategant més: per això la FC en repòs és 88.', okU: 'بہت اچھا! لوہا کم → hemoglobina کم → خون میں O₂ کم → پٹھے میں ATP کم → تھکاوٹ۔ دل تیز دھڑک کر کمی پوری کرنے کی کوشش کرتا ہے۔' });
+    } else {
+      const items = ['ferro ↓', 'hemoglobina ↓ (i menys eritròcits)', 'la sang transporta menys O₂', 'el cor batega més per compensar (FC repòs 88)', 'tot i així arriba menys O₂ al múscul', 'menys respiració cel·lular → menys ATP', 'fatiga'];
+      ORD.cadena = { items, okMsg: 'Perfecte: 7 baules que passen per la sang (circulatori), el cor, la cèl·lula (ATP) i el múscul. Aquesta és la cadena que esperem a l\'informe.' };
+      h += P('<b>Explicació.</b> Construeix la cadena del ferro a la fatiga. Compte: hi ha dues peces que <b>no hi van</b>.');
+      h += order('cadena', 'Toca les baules en ordre (de la causa a la conseqüència).', null, items, ['urea ↑ → el ronyó filtra menys', 'el parasimpàtic accelera el cor'], { okMsg: ORD.cadena.okMsg });
+      h += `<p class="tip">💡 Per què el cor batega més si el problema és el ferro? Perquè cada litre de sang porta menys O₂: per portar-ne prou, el cor ha d'enviar <b>més litres per minut</b>.</p>`;
+    }
+    h += mcq('marc-desc', 'La urea (32) i la creatinina (0,9) són <b>normals</b>. Quina causa <b>descarten</b>?', 'نارمل urea اور creatinina کیا بتاتے ہیں؟ کون سی وجہ رد ہوتی ہے؟', [
+      { t: 'Que el problema sigui del ronyó.', u: 'کہ مسئلہ گردے (ronyó) کا ہو۔', ok: true, fb: 'Sí. La urea i la creatinina diuen si el ronyó filtra bé: si són normals, el ronyó funciona. Una bona explicació també diu què <b>no</b> és la causa.', fbu: 'جی ہاں۔ urea اور creatinina بتاتے ہیں کہ گردہ ٹھیک صاف کرتا ہے۔' },
+      { t: 'Que tingui anèmia.', u: 'کہ اسے خون کی کمی ہو۔', fb: 'No: l\'anèmia es veu a la hemoglobina i els eritròcits, que són baixos.' },
+      { t: 'Que estigui cansat.', u: 'کہ وہ تھکا ہوا ہو۔', fb: 'No: el cansament és el que li passa. La urea i la creatinina parlen d\'un òrgan concret.' }
+    ]);
+    if (C()) {
+      h += mcq('marc-rec', 'El metge li diu: «Pren <b>ferro</b>». Amb quina baula de la cadena es lliga aquest consell?', 'ڈاکٹر کہتا ہے: «لوہا لو»۔ یہ مشورہ زنجیر کی کس کڑی سے جڑا ہے؟', [
+        { t: 'ferro ↓ (la primera baula)', ok: true, fb: 'Sí: si té més ferro, farà més hemoglobina i la sang portarà més O₂.', fbu: 'جی ہاں: زیادہ لوہا → زیادہ hemoglobina → زیادہ O₂۔' },
+        { t: 'la urea', fb: 'La urea és normal: no cal canviar-la.' }, { t: 'l\'orina', fb: 'L\'orina no té res a veure amb el ferro.' }
+      ]);
+    } else {
+      h += fill('marc-rec', '<b>Recomanació.</b> El metge diu: «ferro i 3 mesos sense córrer». Lliga cada part a una baula.', null,
+        '«Ferro» → actua sobre la baula {0}.<br>«3 mesos» → és el temps que cal per {1}.<br>«Sense córrer» → mentrestant, el múscul {2}.',
+        [['ferro ↓ (la primera)', 'fatiga (l\'última)', 'FC en repòs alta'], ['fabricar hemoglobina i eritròcits nous', 'que el ronyó descansi', 'que el cor es faci més petit'], ['demanaria un O₂ que la sang encara no pot portar', 'faria massa urea', 'perdria el ferro per la suor']], [0, 0, 0],
+        { okMsg: 'Molt bé: cada part del consell va lligada a una baula. Els eritròcits viuen uns 120 dies, per això la recuperació és lenta.', after: write('marc-opina', 'Hi estàs d\'acord del tot? Proposaries alguna cosa diferent (per exemple, córrer suau)? Justifica-ho amb la cadena.', null, 'Per exemple: «Hi estic d\'acord amb el ferro perquè actua sobre la primera baula. En lloc de no córrer gens, faria esforços suaus i controlaria la hemoglobina amb una analítica al cap de 3 mesos: si ha pujat, el tractament funciona.»') });
+    }
+    return h;
+  } },
+
+  // ── 3 · Nil ──
+  { id: 's3', n: '3', t: { AB: 'Practica 2: en Nil', C: 'Practica 2: en Nil' }, u: 'مشق 2: Nil', render() {
+    let h = `<p class="meta">Individual · ⏱️ 15 min · Un cas amb una gràfica</p>`;
+    h += fig('../images/sa2-g3-cas-nou.svg', 'En Nil, 14 anys: 6 min de repòs, 20 min de footing suau, i repòs.', 'Nil، 14 سال: 6 منٹ آرام، 20 منٹ ہلکی دوڑ، پھر آرام۔');
+    h += `<div class="q">${qhead('<b>Dades.</b> Llegeix a la gràfica els valors d\'en Nil (aproximats) i escriu-los.', 'ڈیٹا: گراف سے Nil کی قدریں پڑھیں اور لکھیں۔')}
+      <table><tr><th></th><th>Nil</th><th>Mercè</th></tr>
+      <tr><td>FC en repòs</td><td><input type="number" data-num="nil0" data-min="88" data-max="102"> bat/min</td><td>65</td></tr>
+      <tr><td>FC màxima</td><td><input type="number" data-num="nil1" data-min="188" data-max="202"> bat/min</td><td>185</td></tr>
+      <tr><td>15 min després de parar</td><td><input type="number" data-num="nil2" data-min="108" data-max="122"> bat/min</td><td>&lt; 80</td></tr>
+      <tr><td>Esforç</td><td>footing suau 20 min</td><td>cursa 10 km</td></tr></table>
+      <div class="btns"><button class="btn" data-numchk="nil">Comprova i compara</button></div>
+      <div class="fb" id="fb-nil"></div><div class="chart" id="chart-nil"></div></div>`;
+    h += mcq('nil-res', C() ? 'Quina frase és un bon <b>resultat</b> (sense «perquè»)?' : '<b>Resultats.</b> Quina d\'aquestes frases descriu bé el patró d\'en Nil, sense explicar-lo?', 'کون سا جملہ اچھا نتیجہ (resultat) ہے، «کیونکہ» کے بغیر؟', [
+      { t: 'En repòs, en Nil té uns 95 bat/min (la Mercè, 65). Amb un esforç suau arriba a uns 195 i, 15 min després de parar, encara és a 115.', ok: true, fb: 'Sí: dona números, compara amb la Mercè i no explica per què.', fbu: 'جی ہاں: عدد ہیں، موازنہ ہے، اور وجہ نہیں۔' },
+      { t: 'En Nil té la FC alta perquè no fa esport.', fb: 'Té un «perquè»: això ja és una hipòtesi, no un resultat.', fbu: 'اس میں «کیونکہ» ہے: یہ نتیجہ نہیں۔' },
+      { t: 'En Nil està malalt del cor.', fb: 'És una conclusió sense dades: no diu cap número ni compara res.', fbu: 'اس میں کوئی عدد نہیں۔' }
+    ]);
+    if (C()) {
+      h += mcq('nil-hip', '<b>Hipòtesi.</b> Potser en Nil té <b>anèmia</b>, com en Marc. Què li miraries a l\'analítica per saber-ho?', 'مفروضہ: شاید Nil کو Marc کی طرح خون کی کمی ہے۔ خون کے ٹیسٹ میں کیا دیکھیں گے؟', [
+        { t: 'La hemoglobina i el ferro', ok: true, fb: 'Sí. Si surten normals, la hipòtesi de l\'anèmia és falsa i la causa serà una altra (per exemple, que està poc entrenat).', fbu: 'جی ہاں۔ اگر نارمل ہوں تو یہ مفروضہ غلط ہے۔' },
+        { t: 'La urea', fb: 'La urea parla del ronyó, no de l\'anèmia.' }, { t: 'L\'alçada', fb: 'L\'alçada no és a l\'analítica i no té a veure amb l\'O₂ de la sang.' }
+      ]);
+      h += mcq('nil-hip2', 'L\'analítica d\'en Nil surt <b>normal</b>. Quina causa queda?', 'Nil کا خون کا ٹیسٹ نارمل ہے۔ کون سی وجہ باقی رہتی ہے؟', [
+        { t: 'Que està poc entrenat (no fa esport)', u: 'کہ وہ کم ورزش کرتا ہے', ok: true, fb: 'Exacte. Una dada normal ens ha servit per descartar una causa.', fbu: 'بالکل۔ نارمل ڈیٹا نے ایک وجہ کو رد کر دیا۔' },
+        { t: 'Que té anèmia', u: 'کہ اسے خون کی کمی ہے', fb: 'No: si la hemoglobina és normal, l\'anèmia queda descartada.' }
+      ]);
+    } else {
+      h += fill('nil-hip', '<b>Hipòtesi i prova.</b> Per a cada causa possible, tria com la comprovaries i quin resultat la refutaria.', null,
+        '<b>Causa 1 · està poc entrenat.</b> Prova: {0}. La refutaria: {1}.<br><b>Causa 2 · té anèmia, com en Marc.</b> Prova: {2}. La refutaria: {3}.',
+        [['entrenar 2 mesos i tornar a mesurar la FC en repòs', 'fer-li una analítica de urea', 'mesurar-li la FC un sol dia'],
+         ['que després d\'entrenar la FC en repòs no baixés', 'que la FC en repòs baixés', 'que la urea fos normal'],
+         ['analítica: hemoglobina i ferro', 'mesurar-li la pressió de l\'orina', 'mirar el color de l\'orina'],
+         ['hemoglobina i ferro normals', 'hemoglobina baixa', 'FC màxima alta']], [0, 0, 0, 0],
+        { okMsg: 'Molt bé. Una bona hipòtesi sempre diu quin resultat la faria caure. Les dues causes expliquen una FC alta, i per això cal una prova per triar-ne una.' });
+    }
+    return h;
+  } },
+
+  // ── 4 · Les teves dades ──
+  { id: 's4', n: '4', t: { AB: 'Practica 3: les teves dades', C: 'Practica 3: les teves dades' }, u: 'مشق 3: آپ کا ڈیٹا', render() {
+    let h = `<p class="meta">Individual · ⏱️ 10 min · Compara't amb la gràfica G2</p>`;
+    h += fig('../images/sa2-g2-elit-sedentari.svg', 'G2: el mateix esforç en una esportista d\'elit i en una persona sedentària.', 'G2: ایک ماہر کھلاڑی اور کم ورزش کرنے والا، ایک جیسی محنت۔');
+    const k = LS + 'fc';
+    const fc = localStorage.getItem(k) || '';
+    h += `<div class="q">${qhead('Escriu la teva FC en repòs (mitjana dels 3 matins). Si no la tens, fes servir la de la Berta: <b>72 bat/min</b>.', 'آرام میں اپنی FC لکھیں (3 صبحوں کا اوسط)۔ اگر نہیں ہے تو Berta کی لیں: 72 bat/min۔')}
+      <p>La meva FC en repòs: <input type="number" id="myfc" value="${fc}" placeholder="72"> bat/min · Elit: <b>45</b> · Sedentària: <b>78</b></p>
+      <div class="scale" id="scale"></div><p id="scalemsg"></p></div>`;
+    h += `<div class="card" style="background:var(--soft)"><h3>🔬 Explora: per què un cor entrenat batega menys?</h3>
+      ${P('En repòs, el teu cos necessita que el cor enviï <b>uns 5 litres de sang cada minut</b>. Això es pot aconseguir amb molts batecs petits o amb pocs batecs grans. Mou la barra i mira quants batecs calen.', 'آرام میں جسم کو ہر منٹ تقریباً 5 لیٹر خون چاہیے۔ بار ہلائیں: ہر دھڑکن میں زیادہ خون → کم دھڑکنیں۔')}
+      <div class="sim"><div><div class="ctrl"><label>Sang que surt a cada batec: <span id="vol">70</span> mL</label><input type="range" id="volr" min="50" max="115" value="70"></div>
+      <p class="tip">Un cor entrenat és més fort: a cada batec envia més sang.</p></div>
+      <div><div class="meter">Batecs que calen per minut<div class="v" id="fcsim">71 bat/min</div><div class="bar"><i id="fcbar"></i></div></div><p id="fcwho"></p></div></div></div>`;
+    h += mcq('g2', 'Per què l\'esportista d\'elit té la FC en repòs <b>més baixa</b>?', 'تربیت یافتہ شخص کا دل کیا مختلف کرتا ہے؟', [
+      { t: 'El seu cor és més fort: a cada batec envia més sang, i per això en repòs necessita menys batecs.', u: 'اس کا دل زیادہ مضبوط ہے: ہر دھڑکن میں زیادہ خون بھیجتا ہے، اس لیے کم دھڑکنیں چاہییں۔', ok: true, fb: 'Correcte. Cor entrenat → més sang per batec → menys batecs per enviar els mateixos 5 L/min.' },
+      { t: 'El seu cos no necessita oxigen quan descansa.', u: 'آرام میں اس کے جسم کو آکسیجن نہیں چاہیے۔', fb: 'No: tots necessitem O₂ en repòs, també els esportistes.' },
+      { t: 'Té menys sang que una persona sedentària.', u: 'اس کے پاس کم خون ہے۔', fb: 'No: l\'entrenament no fa tenir menys sang (més aviat al contrari).' }
+    ]);
+    if (!C()) h += write('g2-on', 'On et situes tu, entre l\'elit i el sedentari? Escriu-ho amb un número i una explicació (com al pas 3 de l\'informe).', null, 'Per exemple: «La meva FC en repòs és 70 bat/min: més a prop del sedentari (78) que de l\'elit (45). Com que faig poc esport, el meu cor envia menys sang a cada batec i necessita més batecs per minut.»');
+    return h;
+  } },
+
+  // ── 5 · Excretor ──
+  { id: 's5', n: '5', t: { AB: 'El sistema excretor', C: 'El ronyó' }, u: 'اخراجی نظام', render() {
+    let h = `<p class="meta">Individual · ⏱️ 20 min · La lectura que necessitaràs per a l'informe</p>`;
+    h += C()
+      ? read('El ronyó, el filtre de la sang', '<p>Les cèl·lules fan <b>residus</b>. El <b>CO₂</b> surt pels <b>pulmons</b>. La <b>urea</b> la treuen els <b>ronyons</b>.</p><p>El ronyó <b>filtra</b> la sang i fa l\'<b>orina</b>. L\'orina va a la <b>bufeta</b>.</p><p>Si beus poc o sues molt, el cervell envia <b>ADH</b>: el ronyó guarda aigua i l\'orina és <b>més fosca</b>. Si a la sang hi ha poca aigua, la <b>urea</b> i la <b>creatinina pugen</b>.</p>',
+        'پڑھائی: گردہ خون کو صاف کرتا ہے اور پیشاب بناتا ہے۔ کم پانی پینے یا زیادہ پسینہ آنے پر دماغ ADH بھیجتا ہے: گردہ پانی روکتا ہے اور پیشاب گہرا ہو جاتا ہے۔ اگر خون میں پانی کم ہو تو urea اور creatinina بڑھ جاتے ہیں۔')
+      : read('El ronyó, el filtre de la sang', '<p>Quan les cèl·lules treballen, fabriquen <b>residus</b> que s\'han de treure de la sang. El <b>CO₂</b> és un gas: surt pels <b>pulmons</b>. La <b>urea</b> ve de les proteïnes que sobren i va dissolta a la sang: la treuen els <b>ronyons</b>.</p><p>Cada ronyó <b>filtra</b> la sang: deixa passar l\'aigua, les sals i la urea, i després en <b>torna a la sang</b> (reabsorbeix) tot el que és útil. El que queda és l\'<b>orina</b>, que baixa per l\'urèter fins a la bufeta.</p><p>Quan beus poc o sues molt, el cervell envia l\'hormona <b>ADH</b>: el ronyó reté més aigua i l\'orina surt <b>més fosca i concentrada</b>. Si a la sang hi ha poca aigua, el ronyó rep menys sang i filtra menys: la <b>urea</b> i la <b>creatinina</b> de l\'analítica <b>pugen</b>. Per això són les dades que ens diuen si el ronyó filtra bé.</p>');
+    h += fig('../imatges-cientifiques/s6_ronyo_simple_c.png', 'Ronyó → urèter → bufeta.', 'گردہ → urèter → مثانہ (bufeta)۔');
+    h += `<div class="card" style="background:var(--soft)"><h3>🔬 Simulador: aigua, ADH i analítica</h3>
+      ${P('Canvia quanta aigua beu una persona durant el dia i si ha suat molt. Mira què fa el cervell (ADH), com surt l\'orina i què passa a l\'analítica.', 'پانی کی مقدار اور پسینہ بدلیں۔ دیکھیں ADH، پیشاب کا رنگ اور خون کا ٹیسٹ کیسے بدلتے ہیں۔')}
+      <div class="sim"><div>
+        <div class="ctrl"><label>Aigua beguda avui: <span id="aiguav">1,5</span> L</label><input type="range" id="aigua" min="0.5" max="3" step="0.25" value="1.5"></div>
+        <div class="ctrl"><label><input type="checkbox" id="suor" style="width:18px;height:18px;vertical-align:middle"> Ha fet esport amb calor (ha suat molt)</label></div>
+        <div class="meter">Color de l'orina <span class="swatch" id="orina"></span> <span id="orinat"></span></div>
+      </div><div>
+        <div class="meter">ADH (el cervell la envia quan falta aigua)<div class="bar"><i id="adh"></i></div></div>
+        <div class="meter">Urea a la sang: <b id="urea"></b> mg/dL<div class="bar"><span class="band" style="left:20%;width:40%"></span><i id="ureab" style="background:var(--orange)"></i></div><span class="tip">franja verda = normal (15–45)</span></div>
+        <div class="meter">Creatinina: <b id="crea"></b> mg/dL<div class="bar"><span class="band" style="left:25%;width:30%"></span><i id="creab" style="background:var(--orange)"></i></div><span class="tip">franja verda = normal (0,5–1,1)</span></div>
+      </div></div><p id="simmsg" style="font-weight:600"></p></div>`;
+    // Diari de l'aigua
+    const D = JSON.parse(localStorage.getItem(LS + 'diari') || '{}');
+    const COLS = ['#fdfbe3', '#fbf6c4', '#f8ee9c', '#f3e173', '#ecd14e', '#e0b93a', '#c99a2c', '#a87a22'];
+    h += `<div class="q">${qhead('<b>Diari de l\'aigua.</b> Durant un dia, anota-ho en 4 moments (també ho tens al dossier de paper).', 'پانی کی ڈائری: ایک دن میں 4 بار لکھیں (کتنا پیا، پیشاب کا رنگ)۔')}
+      <table><tr><th>Moment</th><th>Gots d'aigua</th><th>Color de l'orina (1 clar – 8 fosc)</th><th>He suat?</th></tr>` +
+      ['Matí', 'Migdia', 'Tarda', 'Nit'].map((m, i) => `<tr><td>${m}</td><td><input type="number" min="0" max="15" style="width:64px" data-diari="g${i}" value="${D['g' + i] ?? ''}"></td>
+        <td><div class="swrow">${COLS.map((c, j) => `<button style="background:${c}" data-diari="c${i}" data-val="${j + 1}" class="${D['c' + i] == j + 1 ? 'on' : ''}">${j + 1}</button>`).join('')}</div></td>
+        <td><input type="checkbox" data-diari="s${i}" ${D['s' + i] ? 'checked' : ''} style="width:20px;height:20px"></td></tr>`).join('') + '</table></div>';
+    h += mcq('adh', C() ? 'Quan beus poc, l\'orina és més fosca. Per què?' : 'Mira el teu diari: quan ha estat més fosca l\'orina? Quina és l\'explicació?', 'اپنی ڈائری دیکھیں: پیشاب کب سب سے گہرا تھا؟ کیوں؟', [
+      { t: 'El cervell envia ADH i el ronyó guarda més aigua: l\'orina surt més concentrada.', u: 'دماغ ADH بھیجتا ہے اور گردہ زیادہ پانی روکتا ہے: پیشاب گاڑھا ہو جاتا ہے۔', ok: true, fb: 'Correcte. Poca aigua o molta suor → ADH ↑ → el ronyó reabsorbeix més aigua → orina fosca i concentrada.' },
+      { t: 'El ronyó deixa de funcionar.', u: 'گردہ کام کرنا بند کر دیتا ہے۔', fb: 'No: el ronyó funciona perfectament, i justament per això guarda l\'aigua.' },
+      { t: 'L\'orina porta més sang.', u: 'پیشاب میں زیادہ خون ہوتا ہے۔', fb: 'No: el color fosc és perquè hi ha la mateixa quantitat de residus en menys aigua.' }
+    ]);
+    h += mcq('urea-pred', 'Un esportista acaba una cursa amb molta calor i <b>sense beure</b>. Què passarà amb la seva urea i la seva creatinina?', 'ایک کھلاڑی بہت گرمی میں اور پانی پیے بغیر دوڑ ختم کرتا ہے۔ اس کی urea اور creatinina کا کیا ہوگا؟', [
+      { t: 'Pujaran', u: 'بڑھیں گی', ok: true, fb: C() ? 'Sí: hi ha poca aigua a la sang i el ronyó filtra menys. Prova-ho al simulador!' : 'Sí. Ara explica-ho amb la cadena a la pregunta següent.', fbu: 'جی ہاں: خون میں پانی کم ہے اور گردہ کم صاف کرتا ہے۔' },
+      { t: 'Baixaran', u: 'کم ہوں گی', fb: 'Prova-ho al simulador: 0,5 L i molta suor.' }, { t: 'No canviaran', u: 'نہیں بدلیں گی', fb: 'Prova-ho al simulador: 0,5 L i molta suor.' }
+    ], { row: true, noShuffle: true });
+    if (!C()) {
+      ORD.urea = { items: ['suor i sense beure', 'menys aigua a la sang', 'arriba menys sang al ronyó', 'el ronyó filtra menys', 'la urea i la creatinina s\'acumulen a la sang (pugen)'] };
+      h += order('urea', 'Construeix la cadena que ho explica.', null, ORD.urea.items, ['el ronyó fa més orina'], { okMsg: 'Exacte. Per això, si en un cas la urea i la creatinina són altes, pensa primer en la deshidratació o en un ronyó que filtra malament.' });
+      h += write('repte-a', 'Els pulmons i el ronyó són les dues sortides dels residus. Explica d\'on surt cada residu dins la cèl·lula (lliga-ho a la respiració cel·lular i a les proteïnes).', null,
+        'El <b>CO₂</b> es fa al <b>mitocondri</b>, a la respiració cel·lular (glucosa + O₂ → CO₂ + aigua + ATP); passa a la sang i surt pels pulmons. La <b>urea</b> es fa al <b>fetge</b> quan es trenquen els aminoàcids de les proteïnes que sobren; la sang la porta al ronyó, que la treu amb l\'orina.', { repte: true });
+    }
+    return h;
+  } },
+
+  // ── 6 · Banc de baules ──
+  { id: 's6', n: '6', t: { AB: 'Banc de baules per aparell', C: 'Banc de baules' }, u: 'ہر نظام کی کڑیاں', render() {
+    let h = `<p class="meta">Individual · ⏱️ 15 min · Totes les peces de la SA2 en una pàgina</p>`;
+    h += read('Com respondre', C() ? '<p>Respon molt curt. Són les peces que faràs servir a la cadena de causes de qualsevol cas.</p>' : '<p>Respon-les <b>molt curt</b> (una línia) i després compara-ho amb la resposta model. Són les baules que faràs servir a l\'explicació de qualsevol cas.</p>',
+      'بہت مختصر جواب دیں (ایک لائن)۔ یہ وہ کڑیاں ہیں جو آپ ہر کیس کی وضاحت میں استعمال کریں گے۔');
+    if (C()) {
+      const B = [
+        ['Digestiu', 'Quin nutrient dona energia ràpida al múscul?', 'کون سا غذائی جزو پٹھے کو جلدی توانائی دیتا ہے؟', ['glucosa', 'urea', 'CO₂']],
+        ['Circulatori', 'Quan fem esport, el cor batega…', 'ورزش میں دل دھڑکتا ہے…', ['més de pressa', 'més a poc a poc', 'igual']],
+        ['Respiratori', 'A l\'alvèol, a la sang hi entra…', 'alvèol میں خون میں داخل ہوتا ہے…', ['O₂', 'CO₂', 'urea']],
+        ['Cèl·lula', 'El mitocondri fa ATP amb…', 'mitocondri ATP بناتا ہے…', ['glucosa i O₂', 'urea i aigua', 'CO₂ i sal']],
+        ['Nerviós', 'Qui accelera el cor abans d\'una prova?', 'امتحان سے پہلے دل کو کون تیز کرتا ہے؟', ['el simpàtic', 'el parasimpàtic', 'el ronyó']],
+        ['Excretor', 'Quan beus poc, l\'orina és…', 'کم پانی پینے پر پیشاب ہوتا ہے…', ['més fosca', 'més clara', 'igual']]
+      ];
+      B.forEach(([a, q, u, o], i) => { h += mcq('banc' + i, `<span class="hl">${a}.</span> ${q}`, u, o.map((t, j) => ({ t, ok: j === 0 })), { row: true }); });
+    } else {
+      const B = [
+        ['Digestiu', 'Quin nutrient dona energia ràpida al múscul i on passa a la sang?', 'La <b>glucosa</b> (dels glúcids); passa a la sang a l\'<b>intestí prim</b>, per les vellositats.'],
+        ['Digestiu', 'Què li passa al cos si fa esport sense haver esmorzat?', 'Hi ha poca glucosa a la sang: el múscul fa menys ATP i es cansa abans (fins i tot es pot marejar).'],
+        ['Circulatori', 'Per quina raó el cor batega més de pressa quan fem esport?', 'Els músculs necessiten més O₂ i glucosa: el cor ha de bombejar més sang per minut.'],
+        ['Circulatori', 'Què passa amb la sang si perdem molta aigua per la suor?', 'Hi ha menys volum de sang: el cor ha de bategar més de pressa i arriba menys sang al ronyó.'],
+        ['Respiratori', 'Què entra i què surt a l\'alvèol?', 'L\'<b>O₂</b> passa de l\'aire a la sang; el <b>CO₂</b> passa de la sang a l\'aire.'],
+        ['Respiratori', 'Per quina raó respirem més de pressa quan correm?', 'Els músculs fan més respiració cel·lular: cal portar-los més O₂ i treure més CO₂.'],
+        ['Cèl·lula', 'Què necessita el mitocondri per fer ATP i què en surt?', 'Necessita <b>glucosa i O₂</b>; en surten <b>CO₂, aigua i ATP</b>.'],
+        ['Cèl·lula', 'Per quina raó un múscul sense prou O₂ o glucosa es cansa?', 'Fa menys ATP (o fa fermentació i acumula lactat): no té prou energia per contraure\'s.'],
+        ['Nerviós', 'Qui accelera el cor abans d\'una prova: el simpàtic o el parasimpàtic?', 'El <b>simpàtic</b> (l\'accelerador). El parasimpàtic és el fre.'],
+        ['Nerviós', 'Per quina raó l\'adrenalina fa durar l\'efecte més que el nervi?', 'És una <b>hormona</b>: viatja per la sang i tarda a eliminar-se. El nervi actua i para de seguida.'],
+        ['Excretor', 'Què indica una urea alta?', 'Que el ronyó filtra menys (per exemple per deshidratació o perquè el ronyó no funciona bé).'],
+        ['Excretor', 'Per quina raó l\'orina es fa fosca quan beus poc?', 'El cervell envia <b>ADH</b>: el ronyó reabsorbeix més aigua i l\'orina queda concentrada.']
+      ];
+      B.forEach(([a, q, m], i) => { h += write('banc' + i, `<span class="hl">${a}.</span> ${q}`, null, m, { ph: 'Una línia…' }); });
+    }
+    h += `<div class="card" style="background:var(--soft)"><h3>🪞 Per acabar</h3>
+      ${write('meta1', C() ? 'Quin dels 5 passos em costa més?' : 'Quin dels 5 passos em costa més? Què faré a la S7 per no saltar-me\'l?', 'پانچ قدموں میں سے کون سا میرے لیے سب سے مشکل ہے؟', null)}
+      ${P('📁 A la <b>Sessió 7</b>: 10 min revisareu el dossier en parelles, i després faràs l\'informe individual d\'un cas nou (55 min) i una prova escrita (40 min). <b>Porta el dossier de paper fet</b>: el podràs consultar durant l\'informe.', 'S7 میں: 10 منٹ جوڑوں میں dossier دیکھیں گے، پھر نئے کیس کی انفرادی رپورٹ (55 منٹ) اور تحریری امتحان (40 منٹ)۔ کاغذ والا dossier ساتھ لائیں۔')}</div>`;
+    return h;
+  } }
+];
+
+// ───────────────────────── Render ─────────────────────────
+const idsOf = (sec) => { QN = 0; const html = sec.render(); const ids = [...html.matchAll(/data-(?:mcq|ordchk|fillchk|numchk)="([^"]+)"/g)].map((m) => m[1]); return [...new Set(ids)]; };
+function progress(sec) {
+  const ids = idsOf(sec);
+  if (!ids.length) return null;
+  return [ids.filter((id) => S.ok[key(id)] === true).length, ids.length];
+}
+function updScore() {
+  let a = 0, b = 0;
+  SECS.forEach((s) => { const p = progress(s); if (p) { a += p[0]; b += p[1]; } });
+  document.getElementById('score').textContent = `✔ ${a} / ${b} activitats resoltes (versió ${S.v === 'C' ? 'C' : 'A/B'})`;
+  renderTabs();
+}
+function renderTabs() {
+  document.getElementById('tabs').innerHTML = SECS.map((s, i) => {
+    const p = progress(s);
+    const pr = p ? `<span class="pr ${p[0] === p[1] ? 'done' : ''}">${p[0] === p[1] ? '✓' : p[0] + '/' + p[1]}</span>` : '';
+    return `<button class="${i === S.sec ? 'on' : ''}" data-sec="${i}">${s.n} · ${s.t[S.v]}${pr}</button>`;
+  }).join('');
+}
+function render() {
+  document.querySelectorAll('[data-ver]').forEach((b) => b.classList.toggle('on', b.dataset.ver === S.v));
+  const ub = document.getElementById('urbtn');
+  ub.classList.toggle('hide', S.v !== 'C'); ub.classList.toggle('on', S.ur); ub.setAttribute('aria-pressed', S.ur);
+  document.getElementById('subt').innerHTML = S.v === 'C'
+    ? 'Versió C · amb més suport' + (S.ur ? ' · ajuda en urdú (les paraules de ciències es queden en català)' : '')
+    : 'Versió A/B · Els mateixos apartats que el dossier, amb explicacions i preguntes que es corregeixen soles.';
+  const s = SECS[S.sec];
+  QN = 0;
+  document.getElementById('main').innerHTML = `<section class="card"><div class="sec-h"><span class="sec-n">${s.n}</span><div><h2>${s.t[S.v]}</h2>${ur(s.u)}</div></div>${s.render()}</section>
+    <div class="navb">${S.sec > 0 ? `<button class="btn sec" data-go="${S.sec - 1}">← ${SECS[S.sec - 1].t[S.v]}</button>` : '<span></span>'}${S.sec < SECS.length - 1 ? `<button class="btn" data-go="${S.sec + 1}">${SECS[S.sec + 1].t[S.v]} →</button>` : ''}</div>`;
+  updScore();
+  afterRender(s.id);
+}
+function afterRender(id) {
+  if (id === 's3') restoreNil();
+  if (id === 's4') initS4();
+  if (id === 's5') initS5();
+}
+
+// ── Nil: comprovar i gràfica comparativa ──
+function restoreNil() {
+  const v = JSON.parse(localStorage.getItem(LS + 'nil') || '{}');
+  document.querySelectorAll('[data-num]').forEach((el) => { if (v[el.dataset.num] != null) el.value = v[el.dataset.num]; });
+  if (S.ok[key('nil')]) checkNil(true);
+}
+function checkNil(silent) {
+  let all = true; const v = {};
+  document.querySelectorAll('[data-num]').forEach((el) => {
+    const x = parseFloat(el.value); v[el.dataset.num] = el.value;
+    const ok = x >= +el.dataset.min && x <= +el.dataset.max;
+    el.classList.toggle('ok', ok); el.classList.toggle('ko', !ok && el.value !== '');
+    if (!ok) all = false;
+  });
+  localStorage.setItem(LS + 'nil', JSON.stringify(v));
+  const fb = document.getElementById('fb-nil');
+  fb.className = 'fb show ' + (all ? 'ok' : 'ko');
+  fb.innerHTML = all
+    ? 'Molt bé! Comparat amb la Mercè, en Nil té la FC en repòs <b>30 bat/min més alta</b>, arriba a un màxim semblant amb un esforç <b>molt més suau</b> i es recupera <b>més a poc a poc</b>.' + ur('بہت اچھا! Mercè کے مقابلے میں Nil کی آرام والی FC زیادہ ہے، ہلکی ورزش میں بھی بہت اوپر جاتی ہے، اور آہستہ واپس آتی ہے۔')
+    : 'Revisa els valors en vermell: busca a la gràfica el tram pla del principi (repòs), el punt més alt i el valor 15 min després de parar.' + ur('سرخ قدریں دوبارہ دیکھیں۔');
+  if (!silent) markOk('nil', all);
+  document.getElementById('chart-nil').innerHTML = all ? barChart([['Repòs', +v.nil0, 65], ['Màxim', +v.nil1, 185], ['15 min després', +v.nil2, 78]]) : '';
+}
+function barChart(rows) {
+  const W = 540, H = 230, x0 = 46, y0 = 196, max = 210, sc = (y0 - 20) / max;
+  let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Comparació Nil i Mercè">`;
+  [0, 50, 100, 150, 200].forEach((t) => { const y = y0 - t * sc; g += `<line x1="${x0}" x2="${W - 10}" y1="${y}" y2="${y}" stroke="#ece6f3"/><text x="${x0 - 6}" y="${y + 4}" font-size="12" text-anchor="end" fill="#6b5e5e">${t}</text>`; });
+  rows.forEach(([lab, a, b], i) => {
+    const cx = x0 + 40 + i * 160;
+    [[a, '#e8872e', 'Nil'], [b, '#7c3aed', 'Mercè']].forEach(([val, col], j) => {
+      const x = cx + j * 52, h = val * sc;
+      g += `<rect x="${x}" y="${y0 - h}" width="44" height="${h}" rx="5" fill="${col}"/><text x="${x + 22}" y="${y0 - h - 5}" font-size="13" font-weight="700" text-anchor="middle" fill="#4a3f3f">${j === 1 && i === 2 ? '<80' : val}</text>`;
+    });
+    g += `<text x="${cx + 48}" y="${y0 + 18}" font-size="14" text-anchor="middle" fill="#4a3f3f">${lab}</text>`;
+  });
+  g += `<rect x="${W - 150}" y="6" width="12" height="12" fill="#e8872e"/><text x="${W - 133}" y="16" font-size="13">Nil</text><rect x="${W - 95}" y="6" width="12" height="12" fill="#7c3aed"/><text x="${W - 78}" y="16" font-size="13">Mercè</text>`;
+  return g + `<text x="12" y="14" font-size="12" fill="#6b5e5e">bat/min</text></svg>`;
+}
+
+// ── Pràctica 3: escala i simulador del cor ──
+function initS4() {
+  const inp = document.getElementById('myfc');
+  const draw = () => {
+    const v = parseFloat(inp.value) || 72;
+    localStorage.setItem(LS + 'fc', inp.value);
+    const pos = (x) => Math.max(0, Math.min(100, (x - 40) / 50 * 100));
+    document.getElementById('scale').innerHTML = `<div class="line"></div><div class="mk" style="left:${pos(45)}%">elit 45</div><div class="mk" style="left:${pos(72)}%">Berta 72</div><div class="mk" style="left:${pos(78)}%">sedentària 78</div><div class="mk me" style="left:${pos(v)}%">${inp.value ? 'tu ' + v : 'Berta 72'}</div>`;
+    const m = v <= 55 ? 'Molt a prop de l\'elit: un cor molt entrenat.' : v <= 68 ? 'Entre l\'elit i la persona sedentària, més a prop de l\'elit.' : v <= 80 ? 'A prop de la persona sedentària. Amb entrenament, la FC en repòs baixaria.' : 'Per sobre de la persona sedentària: en un informe, miraries si hi ha alguna causa (poc entrenament, anèmia, nervis…).';
+    document.getElementById('scalemsg').innerHTML = m + ur(v <= 68 ? 'آپ ماہر کھلاڑی کے قریب ہیں۔' : 'آپ کم ورزش کرنے والے کے قریب ہیں۔');
+  };
+  inp.addEventListener('input', draw); draw();
+  const r = document.getElementById('volr');
+  const sim = () => {
+    const vol = +r.value, fc = Math.round(5000 / vol);
+    document.getElementById('vol').textContent = vol;
+    document.getElementById('fcsim').textContent = fc + ' bat/min';
+    document.getElementById('fcbar').style.width = Math.min(100, fc / 110 * 100) + '%';
+    document.getElementById('fcwho').innerHTML = vol >= 100 ? 'Així és el cor d\'una <b>esportista d\'elit</b> (≈45 bat/min).' : vol <= 68 ? 'Així és el cor d\'una <b>persona sedentària</b> (≈78 bat/min).' : 'Un cor entre els dos.';
+  };
+  r.addEventListener('input', sim); sim();
+}
+
+// ── Excretor: simulador ADH ──
+function initS5() {
+  const a = document.getElementById('aigua'), s = document.getElementById('suor');
+  const COLS = ['#fdfbe3', '#fbf6c4', '#f8ee9c', '#f3e173', '#ecd14e', '#e0b93a', '#c99a2c', '#a87a22'];
+  const sim = () => {
+    const w = +a.value - (s.checked ? 1 : 0);              // aigua neta disponible
+    const def = Math.max(0, Math.min(1, (2 - w) / 2));    // 0 = ben hidratat · 1 = molt deshidratat
+    const col = Math.round(1 + def * 7);
+    const urea = Math.round(26 + def * 34), crea = (0.8 + def * 0.6).toFixed(1).replace('.', ',');
+    document.getElementById('aiguav').textContent = (+a.value).toString().replace('.', ',');
+    document.getElementById('orina').style.background = COLS[col - 1];
+    document.getElementById('orinat').textContent = col + ' / 8';
+    document.getElementById('adh').style.width = (10 + def * 90) + '%';
+    document.getElementById('urea').textContent = urea;
+    document.getElementById('ureab').style.width = Math.min(100, urea / 75 * 100) + '%';
+    document.getElementById('crea').textContent = crea;
+    document.getElementById('creab').style.width = Math.min(100, parseFloat(crea.replace(',', '.')) / 2 * 100) + '%';
+    const msg = def > 0.7 ? 'Deshidratació: molta ADH, orina molt fosca i la urea i la creatinina <b>surten del rang</b>. El ronyó rep menys sang i filtra menys.'
+      : def > 0.3 ? 'Falta una mica d\'aigua: el cervell envia ADH i el ronyó guarda aigua. L\'orina es fa més fosca, però l\'analítica encara és normal.'
+      : 'Ben hidratat: poca ADH, el ronyó deixa sortir l\'aigua que sobra i l\'orina és clara.';
+    const mu = def > 0.7 ? 'پانی کی کمی: بہت ADH، بہت گہرا پیشاب، urea اور creatinina بڑھ جاتے ہیں۔' : def > 0.3 ? 'تھوڑا پانی کم: ADH، گہرا پیشاب۔' : 'پانی ٹھیک: کم ADH، صاف پیشاب۔';
+    document.getElementById('simmsg').innerHTML = msg + ur(mu);
+  };
+  a.addEventListener('input', sim); s.addEventListener('change', sim); sim();
+}
+
+// ───────────────────────── Esdeveniments ─────────────────────────
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button,[data-vc]');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.ver) { S.v = d.ver; save(); render(); return; }
+  if (t.id === 'urbtn') { S.ur = !S.ur; save(); render(); return; }
+  if (d.sec != null) { S.sec = +d.sec; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (d.go != null) { S.sec = +d.go; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (d.vc != null) { t.classList.toggle('open'); return; }
+  if (d.pas != null) { t.classList.toggle('open'); return; }
+  if (d.mcq) {
+    const k = key(d.mcq); S.ans[k] = +d.i;
+    const y = window.scrollY; save();
+    // trobar si és correcta re-renderitzant (opcions definides dins render)
+    render(); window.scrollTo(0, y);
+    const btn = document.querySelector(`[data-mcq="${d.mcq}"][data-i="${d.i}"]`);
+    markOk(d.mcq, !!(btn && btn.classList.contains('ok')));
+    return;
+  }
+  if (d.ord) {
+    const k = key(d.ord); W[k] = W[k] || []; delete W[k + 'ko']; S.ok[k] = false;
+    if (d.add) W[k].push(decodeURIComponent(d.add)); else W[k].splice(+d.rem, 1);
+    const y = window.scrollY; render(); window.scrollTo(0, y); return;
+  }
+  if (d.ordclr) { const k = key(d.ordclr); W[k] = []; delete W[k + 'ko']; S.ok[k] = false; save(); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (d.ordchk) {
+    const id = d.ordchk, k = key(id), sol = ORD[id].items, got = W[k] || [];
+    let msg = '';
+    if (got.length < sol.length) msg = `Encara falten peces: n'has posat ${got.length} de ${sol.length}.`;
+    else {
+      const bad = got.findIndex((x, i) => x !== sol[i]);
+      if (bad === -1 && got.length === sol.length) { markOk(id, true); }
+      else if (got.some((x) => !sol.includes(x))) msg = 'Hi has posat una peça que no forma part de la cadena. Treu-la (toca-la) i torna-ho a provar.';
+      else msg = bad === 0 ? `La primera peça no és «${got[0]}». Per on comença tot?` : `Les ${bad} primeres estan bé. Revisa a partir de «${got[bad]}»: què ha de passar just abans?`;
+    }
+    if (msg) { W[k + 'ko'] = msg + ur('دوبارہ کوشش کریں۔'); markOk(id, false); }
+    const y = window.scrollY; render(); window.scrollTo(0, y); return;
+  }
+  if (d.fillchk) {
+    const id = d.fillchk, k = key(id), f = FILL[id];
+    const vals = [...document.querySelectorAll(`[data-fill="${id}"]`)].map((s) => s.value);
+    localStorage.setItem(LS + 'fill-' + k, JSON.stringify(vals));
+    const ok = vals.every((v, i) => v !== '' && +v === f.sol[i]);
+    markOk(id, ok);
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+    if (!ok) { const fb = document.getElementById('fb-' + id); fb.className = 'fb show ko'; fb.innerHTML = 'Els buits en vermell no són correctes (o estan buits). Torna-hi!' + ur('سرخ خانے درست نہیں۔ دوبارہ کوشش کریں!'); }
+    return;
+  }
+  if (d.numchk) { checkNil(false); return; }
+  if (d.merce) { const n = Math.min(5, +(localStorage.getItem(d.merce) || 0) + 1); localStorage.setItem(d.merce, n); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (d.merce0) { localStorage.setItem(d.merce0, 0); render(); return; }
+  if (d.diari && d.val) {
+    const D = JSON.parse(localStorage.getItem(LS + 'diari') || '{}'); D[d.diari] = +d.val; localStorage.setItem(LS + 'diari', JSON.stringify(D));
+    t.parentElement.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === t)); return;
+  }
+});
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (el.dataset.w) localStorage.setItem(el.dataset.w, el.value);
+  if (el.dataset.diari && el.type === 'number') { const D = JSON.parse(localStorage.getItem(LS + 'diari') || '{}'); D[el.dataset.diari] = el.value; localStorage.setItem(LS + 'diari', JSON.stringify(D)); }
+});
+document.addEventListener('change', (e) => {
+  const el = e.target;
+  if (el.dataset.chk) localStorage.setItem(el.dataset.chk, el.checked ? '1' : '0');
+  if (el.dataset.diari && el.type === 'checkbox') { const D = JSON.parse(localStorage.getItem(LS + 'diari') || '{}'); D[el.dataset.diari] = el.checked; localStorage.setItem(LS + 'diari', JSON.stringify(D)); }
+  if (el.dataset.fill) { el.classList.remove('ok', 'ko'); }
+});
+
+if (S.sec >= SECS.length) S.sec = 0;
+render();
+</script>
+</body>
+</html>
