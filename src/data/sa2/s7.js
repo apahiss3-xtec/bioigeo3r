@@ -1,8 +1,11 @@
-// 30/11/2026: S7 redissenyada. Ja no és una fitxa de síntesi + informe en
-// parelles. Ara: 10' revisió del dossier en parelles · 55' INFORME INDIVIDUAL
-// d'un cas sorpresa (en Roger) · 40' prova escrita · 5' marge.
-// El cas sorpresa, la seva plantilla i el solucionari són NOMÉS a
-// SA2-cos-huma/S7-informe-corredor/_docent/ i la prova és en .docx: cap
+// 10/12/2026: S7 replantejada. NO és una sessió ordinària: no hi ha fitxa ni
+// exit tiquet. 1a HORA (60') = INFORME INDIVIDUAL d'un cas sorpresa (en Roger),
+// redactat a la plantilla pas a pas (Google Doc, còpia per alumne a Classroom).
+// 2a HORA (55' + 5' marge) = PROVA ESCRITA, que avalua el que l'informe no pot
+// veure: nutrients i digestió, sang, respiració, cor i circulació, sistema
+// nerviós i SNA, aparell excretor.
+// El cas sorpresa, la plantilla, el solucionari i la prova són NOMÉS a
+// SA2-cos-huma/ (S7-informe-corredor/_docent/ i prova_sa2_s7_*.docx): cap
 // d'aquests materials no s'ha de publicar al web abans de la sessió.
 export const sa2s7 = {
   id: "s7", saId: "sa2",
@@ -14,22 +17,22 @@ export const sa2s7 = {
   noFitxa: true,
   noExitTicket: true,
 
-  engageQuestion: "Avui no treballes cap cas que ja coneixes. Tens el dossier: hi has entrenat els 5 passos amb la Mercè, el Marc, en Nil i les teves dades. Quin pas et va costar més? Aquest és el que has de revisar ara amb la teva parella.",
+  engageQuestion: "Avui no treballes cap cas que ja coneixes. A la primera hora escriuràs, tu sol o sola, l'informe científic d'un cas nou seguint els 5 passos que has entrenat al dossier. A la segona hora faràs la prova escrita. Quin pas de l'informe et costa més? Tingues-lo present quan hi arribis.",
 
   levelObjectives: {
     A: [
       "Escric un informe complet d'un cas nou, amb una cadena de causes que integra diversos aparells i descarta causes amb dades.",
-      "Identifico les parts del cor i del sistema nerviós i explico el camí de la sang, d'una ordre i d'un reflex (prova escrita).",
-      "Predic com responen els òrgans al simpàtic i al parasimpàtic i explico com el ronyó neteja la sang (prova escrita)."
+      "Explico com els nutrients i l'oxigen arriben a les cèl·lules: digestió, absorció, sang, respiració i circulació doble (prova escrita).",
+      "Explico com el sistema nerviós coordina el cos (reflex, simpàtic i parasimpàtic) i com el ronyó neteja la sang (prova escrita)."
     ],
     B: [
       "Escric un informe d'un cas nou seguint els 5 passos i fent servir dades de la gràfica i de l'analítica.",
-      "Identifico les parts del cor i del sistema nerviós i explico el camí de la sang, d'una ordre i d'un reflex (prova escrita).",
-      "Predic com responen els òrgans al simpàtic i al parasimpàtic i explico com el ronyó neteja la sang (prova escrita)."
+      "Identifico les parts dels aparells digestiu, respiratori, circulatori i excretor i explico què hi passa (prova escrita).",
+      "Explico el camí d'un reflex i predic com responen els òrgans al simpàtic i al parasimpàtic (prova escrita)."
     ],
     C: [
-      "Escric un informe d'un cas nou seguint els 5 passos amb ajuda de les pistes.",
-      "Sé posar nom a les parts del cor, del sistema nerviós i de l'aparell excretor (prova escrita).",
+      "Escric un informe d'un cas nou seguint els 5 passos amb ajuda de les pistes de la plantilla.",
+      "Sé posar nom a les parts dels aparells digestiu, circulatori i excretor i dir què fa la sang (prova escrita).",
       "Sé dir si mana el simpàtic o el parasimpàtic i què fa el ronyó (prova escrita)."
     ]
   },
@@ -53,27 +56,27 @@ export const sa2s7 = {
     { id: "dossierAcollidaUR", title: "Dossier «Entrenament per a l'informe» · acollida (urdú)", url: "/fitxes/sa2-s7-dossier-acollida-UR.html", who: "el pots consultar mentre fas l'informe" },
     { id: "dossierAcollidaAR", title: "Dossier «Entrenament per a l'informe» · acollida (àrab)", url: "/fitxes/sa2-s7-dossier-acollida-AR.html", who: "el pots consultar mentre fas l'informe" },
     { id: "entrenamentApp", title: "Interactiu «Entrenament per a l'informe» (A/B · C · ajuda en urdú i àrab)", url: "/apps/app_entrenament_informe.html", who: "a casa, al costat del dossier de paper: explicacions i preguntes que es corregeixen soles" },
-    { id: "rubrica", title: "Rúbrica de l'informe individual", url: "/fitxes/sa2-s7-rubrica-informe.html", who: "llegeix-la abans de començar l'informe: és la que farem servir per avaluar-lo" }
+    { id: "rubrica", title: "Rúbrica de l'informe individual", url: "/fitxes/sa2-s7-rubrica-informe.html", who: "llegeix-la abans de la sessió: és la que farem servir per avaluar l'informe" }
   ],
 
   fitxaGuide: {
-    fitxaName: "Sessió 7 — Informe individual i prova escrita",
+    fitxaName: "Sessió 7 — Informe individual (1a hora) i prova escrita (2a hora)",
     steps: [
-      { apartat: "1", title: "Revisem el dossier en parelles", time: "10 min", phase: "engage", instruction: "Amb la teva parella, compareu el dossier que heu fet a casa: un cas cadascú. Comproveu que la cadena de causes no se salta cap baula i que la hipòtesi diu quin resultat la refutaria. Corregiu-ho en un altre color. Si no tens les teves FC, fes servir les dades de reserva (la Berta).", hints: [
-        "Mireu sobretot el pas 3 (Explicació): passa per 3 aparells o més?",
-        "Al pas 4, una hipòtesi ha de dir com es comprova i què en provaria que és falsa."
-      ] },
-      { apartat: "2", title: "L'informe d'un cas nou", time: "55 min", phase: "elabora", instruction: "Individual. El docent et dona un cas que no has vist mai: llegeix-ho tot abans d'escriure. Escriu l'informe amb els 5 passos que has entrenat. Pots consultar el dossier i les fitxes de la SA2, però no pots parlar amb ningú. Es recull i s'avalua amb la rúbrica.", hints: [
+      { apartat: "1", title: "1a hora · L'informe d'un cas nou", time: "60 min", phase: "elabora", instruction: "Individual. Obre a Classroom la teva còpia de la plantilla de l'informe: hi trobaràs el cas i el pas a pas. Llegeix-ho tot abans d'escriure (5 min). Després redacta els 5 passos a les caselles grises, seguint el rellotge que hi ha a dalt: dades, resultats, explicació, hipòtesi i prova, recomanació. Acaba amb la conclusió i repassa la llista de comprovació. Pots consultar el dossier i les fitxes de la SA2, però no pots parlar amb ningú. Es lliura a Classroom i s'avalua amb la rúbrica.", hints: [
         "Cada afirmació ha de portar una dada amb unitats.",
-        "Digues també quins valors són normals: et serveixen per descartar causes."
+        "Digues també quins valors són normals: et serveixen per descartar causes.",
+        "Pot haver-hi més d'una causa: la cadena pot tenir dues branques."
       ] },
-      { apartat: "3", title: "Prova escrita", time: "40 min", phase: "elabora", instruction: "Individual i sense material. 4 blocs curts: el cor i la sang, el sistema nerviós, accelerador i fre, i el filtre de la sang. Comprova el que l'informe no pot veure: els noms de les parts i els circuits.", hints: [] }
+      { apartat: "2", title: "2a hora · Prova escrita", time: "55 min", phase: "elabora", instruction: "Individual, en paper i sense material. Comprova el que l'informe no pot veure: els nutrients i la digestió, la sang, la respiració, el cor i la circulació, el sistema nerviós (reflex, simpàtic i parasimpàtic) i l'aparell excretor. Cada bloc té una rúbrica de quatre nivells (NA · AS · AN · AE).", hints: [
+        "Llegeix primer tota la prova (3 min) i comença pel bloc que domines més.",
+        "Al final de cada bloc hi ha una pregunta per arribar a l'AE: explica el perquè."
+      ] }
     ]
   },
 
   deliverables: [
-    { name: "Informe individual del cas sorpresa", note: "Es fa i s'entrega a classe (55 min). Rúbrica: /fitxes/sa2-s7-rubrica-informe.html" },
-    { name: "Prova escrita (40 min)", note: "En paper, a classe. Avaluació per nivells (OA1–OA4)." }
+    { name: "Informe individual del cas sorpresa", note: "1a hora (60 min), a la plantilla de Classroom. Rúbrica: /fitxes/sa2-s7-rubrica-informe.html" },
+    { name: "Prova escrita (55 min)", note: "2a hora, en paper. Avaluació per nivells (OA1–OA4)." }
   ],
 
   reserveDataset: {
@@ -101,7 +104,7 @@ export const sa2s7 = {
   homework: { description: "Cap. És l'última sessió de la SA2." },
 
   recoveryInstructions: [
-    "Si vas faltar a la S7, parla amb el teu professor o professora: l'informe individual i la prova escrita es fan a classe i se't donarà un altre dia per fer-los.",
+    "Si vas faltar a la S7, parla amb el teu professor o professora: l'informe individual (1a hora) i la prova escrita (2a hora) es fan a classe i se't donarà un altre dia per fer-los.",
     "Mentrestant, acaba el dossier i revisa'l amb la rúbrica de l'informe."
   ],
   oaLinks: ["OA1", "OA2", "OA3", "OA4"], competencies: ["CE1", "CE3", "CE4", "CE5"]

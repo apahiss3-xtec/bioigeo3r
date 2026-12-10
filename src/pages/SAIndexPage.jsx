@@ -248,7 +248,7 @@ export default function SAIndexPage() {
                   Tota la teoria resumida · PDF
                 </p>
                 <p className="text-sm text-[var(--muted)]">
-                  La teoria de les 7 sessions en un sol document, amb les figures i els enllaços a tots els interactius.
+                  Tota la teoria de la SA ordenada per temes, en un sol document, amb les figures i els enllaços a tots els interactius.
                 </p>
               </div>
               <span
