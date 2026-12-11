@@ -3,9 +3,11 @@
 //
 // Revisió 2026-12-11 (format visual, el mateix de la SA2 de 4t).
 //  · La prova de SA2 ja no és la del 29/09 sinó la prova visual de S7
-//    (11/12/2026, «Club de Futbol del Temple»), en 5 blocs: nutrients i
-//    digestió · sang · circulació i respiració · sistema nerviós · aparell
-//    excretor. L'assaig escrit (abans l'Aina en bicicleta, que entrenava els
+//    (11/12/2026, «Club de Futbol del Temple»), en 4 blocs: nutrients i
+//    digestió · sang (amb l'analítica i el ronyó que la filtra) · circulació
+//    i respiració · sistema nerviós. Ja no hi ha bloc d'aparell excretor:
+//    només es demana que el ronyó filtra la sang i treu els residus amb
+//    l'orina, i surt dins del bloc de la sang. L'assaig escrit (abans l'Aina en bicicleta, que entrenava els
 //    blocs de la prova antiga) s'ha refet sencer: UNA pregunta per bloc,
 //    ~7 min cadascuna, amb un cas NOU —l'Ona, una castellera de 14 anys, el
 //    dia d'una diada— que no és el de la prova, ni el de l'informe del
@@ -17,9 +19,14 @@
 //    gràfics, figura i pistes; algunes figures només surten després de
 //    respondre (`figuraFeedback`), perquè no regalin la resposta. Els valors
 //    dels gràfics són inventats per a l'exercici, i ho diuen.
-//  · Versió C: de 3 a 7 preguntes, «Per llegir» en línies curtes, pistes
+//  · Versió C: de 3 a 8 preguntes (p8: simpàtic/parasimpàtic), «Per llegir» en línies curtes, pistes
 //    «Vull una pista», un gràfic i cap emoji de part del cos (abans hi havia
 //    ❤️ i 💓; regla del curs: imatges reals, mai emojis, per als òrgans).
+// Revisió 2 (2026-12-11, canvis de la prova): analítica amb interval de
+// referència i resposta baix/normal/alt; el ronyó barrejat al bloc de la
+// sang (fora la pregunta w5 d'excretor); simpàtic/parasimpàtic per òrgans
+// (què fa la pupil·la, els bronquis… i quin sistema ho fa); circuit de
+// lletres redibuixat amb pulmons, cor i múscul de veritat (Servier).
 // Auditoria: web/scripts-avaluacio/audita_autoavaluacio.py sa2 (compara amb
 // prova_sa2_s7_{B,C,solucionari}.html, contingut.mjs i l'informe de S7).
 
@@ -45,14 +52,14 @@ export const sa2Avaluacio = {
   // model. Els models AS i AE usen els descriptors de les rúbriques del curs.
   escrita: {
     intro:
-      "Assaig de la prova amb un cas NOU, que no és el de la prova: l'Ona, una castellera de 14 anys, el dia d'una diada. Hi ha una pregunta per a cada bloc de la prova. Escriu a mà i sense apunts, i no obris el model fins que hagis acabat.",
+      "Assaig de la prova amb un cas NOU, que no és el de la prova: l'Ona, una castellera de 14 anys, el dia d'una diada. Hi ha una pregunta per a cada un dels 4 blocs de la prova. Escriu a mà i sense apunts, i no obris el model fins que hagis acabat.",
     cas: "L'Ona té 14 anys i fa castells: a la seva colla fa de baix, és a dir, aguanta el pes del castell amb les cames. Diumenge hi ha diada a la plaça. Seguirem el seu cos durant tot el dia. Cada pregunta entrena un bloc de la prova amb la mateixa exigència, però el cas no és el de la prova.",
     passos: [
       'Escriu a mà, en un full i sense apunts.',
       "Si t'encalles, obre una pista: et guia, no et dona la resposta.",
       "Obre el model només quan hagis acabat i compara'l amb el teu."
     ],
-    minutes: 35,
+    minutes: 28,
     questions: [
       escrit({
         id: 'w1',
@@ -130,36 +137,38 @@ export const sa2Avaluacio = {
       escrit({
         id: 'w2',
         oa: 'OA1',
-        source: 'Entrena el bloc 2 de la prova · components de la sang i llegir una analítica',
+        source: 'Entrena el bloc 2 de la prova · components de la sang, llegir una analítica i el ronyó',
         minutes: 7,
         titol: 'La rascada al genoll',
         escena:
           "En desfer un castell, l'Ona cau i es fa una rascada al genoll. Sagna una mica i, al cap de pocs minuts, la sang deixa de sortir. Tres dies després, el genoll és vermell, calent i fa pus, i té febre. La metgessa li demana una analítica.",
         dades: {
           caption: "Analítica de l'Ona, tres dies després de la caiguda",
-          headers: ['Paràmetre', 'Resultat', 'Valors de referència', 'Dins la referència?'],
+          headers: ['Paràmetre', 'Resultat', 'Interval de referència', 'Baix, normal o alt?'],
           rows: [
             ['Glòbuls vermells (milions/mm³)', '4,6', '4,2 – 5,4', '?'],
             ['Hemoglobina (g/dL)', '13,8', '12 – 16', '?'],
             ['Glòbuls blancs (per mm³)', '15.200', '4.500 – 11.000', '?'],
-            ['Plaquetes (per mm³)', '260.000', '150.000 – 400.000', '?']
+            ['Plaquetes (per mm³)', '260.000', '150.000 – 400.000', '?'],
+            ['Urea (mg/dL)', '32', '15 – 45', '?']
           ]
         },
         parts: [
           {
             id: 'a',
-            text: "Omple l'última columna. Quin valor surt de la referència? Digues quin component de la sang és, quina feina fa i per què ha canviat ara.",
+            text: "Omple l'última columna: baix, normal o alt. Quin valor surt de l'interval? Digues quin component de la sang és, quina feina fa i per què ha canviat ara.",
             hints: [
-              'Compara cada resultat amb els dos números de la referència: és més petit, més gran o queda entre tots dos?',
+              "L'interval són els valors normals. Si el resultat és més petit que el primer número, és baix; si és més gran que el segon, és alt; si queda entre tots dos, és normal.",
               "Llegeix l'escena: el pus i la febre són senyals de què? Quin component de la sang s'hi enfronta?"
             ]
           },
           {
             id: 'b',
-            text: "Quin component de la sang va aturar la sagnada el primer dia? Després explica quines capes es veuen si deixes reposar sang en un tub, quina part n'ocupa cadascuna i què transporta la més abundant.",
+            text: "Quin component de la sang va aturar la sagnada el primer dia? Després explica quines capes es veuen si deixes reposar sang en un tub, quina part n'ocupa cadascuna i què transporta la més abundant. La urea és un residu que va pel plasma: quin òrgan la treu de la sang, i per on surt del cos?",
             hints: [
               'Un dels quatre components no és una cèl·lula sencera sinó trossets de cèl·lula que tapen les ferides.',
-              'En un tub de sang reposada: a dalt queda un líquid groguenc i a baix una capa vermella. Quina és més gran?'
+              'En un tub de sang reposada: a dalt queda un líquid groguenc i a baix una capa vermella. Quina és més gran?',
+              "Hi ha un òrgan que filtra la sang com un colador: s'hi queden els residus, que surten del cos amb l'aigua de l'orina."
             ]
           },
           {
@@ -176,15 +185,16 @@ export const sa2Avaluacio = {
           }
         ],
         model: {
-          as: "a) Els glòbuls blancs: 15.200, per sobre de 11.000. Han pujat perquè hi ha una infecció a la ferida i ells defensen el cos. Els altres valors són normals.\nb) Les plaquetes, que tapen la ferida. Al tub: plasma a dalt (més de la meitat) i glòbuls vermells a baix. El plasma porta nutrients i residus.\nc) No. El ferro serveix per fer hemoglobina, que porta l'oxigen. L'hemoglobina de l'Ona és normal.",
-          ae: "a) Només un valor surt de la referència: els glòbuls blancs, 15.200/mm³, quan el màxim és 11.000. Són les cèl·lules de defensa: per la rascada hi han entrat microbis i el cos en fabrica més per combatre'ls. El genoll vermell i calent, el pus (glòbuls blancs i microbis morts) i la febre ho confirmen. Glòbuls vermells, hemoglobina i plaquetes són dins la referència.\nb) Ho van fer les plaquetes: fragments de cèl·lula que s'enganxen a la vora de la ferida i formen el coàgul que la tapa. En un tub de sang reposada es veuen tres capes: el plasma, líquid i groguenc, a dalt, una mica més de la meitat (≈ 55 %); una capa blanquinosa molt fina de glòbuls blancs i plaquetes (menys de l'1 %); i els glòbuls vermells a baix (≈ 45 %), que porten l'oxigen. El plasma, que és sobretot aigua, transporta nutrients com la glucosa, sals, hormones i residus com la urea i el CO₂.\nc) No té raó. El ferro és la peça central de l'hemoglobina, la proteïna dels glòbuls vermells que s'enganxa a l'oxigen: ferro → hemoglobina → oxigen a les cèl·lules → energia als mitocondris. No serveix per combatre microbis. I l'analítica ho diu: l'hemoglobina de l'Ona (13,8 g/dL) és normal, no li falta ferro. La infecció la combaten els glòbuls blancs."
+          as: "a) Normal · normal · alt · normal · normal. El valor alt és el dels glòbuls blancs: 15.200, per sobre de 11.000. Han pujat perquè hi ha una infecció a la ferida i ells defensen el cos.\nb) Les plaquetes, que tapen la ferida. Al tub: plasma a dalt (més de la meitat) i glòbuls vermells a baix. El plasma porta nutrients i residus. La urea la treu el ronyó, que filtra la sang, i surt del cos amb l'orina.\nc) No. El ferro serveix per fer hemoglobina, que porta l'oxigen. L'hemoglobina de l'Ona és normal.",
+          ae: "a) Glòbuls vermells normal, hemoglobina normal, glòbuls blancs ALT, plaquetes normal, urea normal. Només un valor surt de l'interval: els glòbuls blancs, 15.200/mm³, quan el màxim és 11.000. Són les cèl·lules de defensa: per la rascada hi han entrat microbis i el cos en fabrica més per combatre'ls. El genoll vermell i calent, el pus (glòbuls blancs i microbis morts) i la febre ho confirmen. Els altres quatre valors queden entre els dos números de l'interval.\nb) Ho van fer les plaquetes: fragments de cèl·lula que s'enganxen a la vora de la ferida i formen el coàgul que la tapa. En un tub de sang reposada es veuen tres capes: el plasma, líquid i groguenc, a dalt, una mica més de la meitat (≈ 55 %); una capa blanquinosa molt fina de glòbuls blancs i plaquetes (menys de l'1 %); i els glòbuls vermells a baix (≈ 45 %), que porten l'oxigen. El plasma, que és sobretot aigua, transporta nutrients com la glucosa, sals, hormones i residus com la urea i el CO₂. La urea la treu el ronyó: la sang hi passa i el ronyó la filtra, s'hi queden els residus i surten del cos amb l'aigua de l'orina. Per això la sang torna neta, i la urea de l'Ona és normal (32, entre 15 i 45).\nc) No té raó. El ferro és la peça central de l'hemoglobina, la proteïna dels glòbuls vermells que s'enganxa a l'oxigen: ferro → hemoglobina → oxigen a les cèl·lules → energia als mitocondris. No serveix per combatre microbis. I l'analítica ho diu: l'hemoglobina de l'Ona (13,8 g/dL) és normal, no li falta ferro. La infecció la combaten els glòbuls blancs."
         },
         aeWhy: "L'AE compara cada valor amb la referència abans de concloure, fa servir les proves de l'escena (pus, febre) per confirmar-ho i separa bé la feina de cada component. A la c), refuta el company amb la cadena ferro → hemoglobina → oxigen → energia i amb una DADA de la taula, no amb una opinió.",
         must: [
-          'Has trobat que només els glòbuls blancs surten de la referència (15.200 > 11.000).',
+          'Has escrit baix, normal o alt a cada fila i has trobat que només els glòbuls blancs surten de l\'interval (15.200 > 11.000): alt.',
           'Has lligat els glòbuls blancs alts amb la infecció i la defensa.',
           'Has dit que les plaquetes tapen la ferida (coàgul).',
           'Has descrit les capes del tub (plasma ≈ 55 %, glòbuls vermells ≈ 45 %) i què porta el plasma.',
+          "Has dit que el ronyó filtra la sang i treu la urea amb l'orina.",
           "Has explicat ferro → hemoglobina → oxigen i has fet servir l'hemoglobina normal per dir que el company s'equivoca."
         ]
       }),
@@ -290,87 +300,33 @@ export const sa2Avaluacio = {
           },
           {
             id: 'c',
-            text: "Quina part del sistema nerviós li accelera el cor i li asseca la boca abans de pujar? Quina part farà l'efecte contrari quan, després de la diada, s'assegui a dinar tranquil·la?",
+            text: "Escriu què li passa a cada òrgan en els dos moments: abans de pujar, amb nervis, i després de la diada, dinant tranquil·la (batega més ràpid o més lent, es dilata o es contrau, s'eixamplen o s'estrenyen, s'activa o s'atura). Després digues quin sistema s'encarrega de cada moment.",
+            dades: {
+              headers: ['Òrgan', 'A) Abans de pujar, amb nervis', 'B) Dinant tranquil·la'],
+              rows: [
+                ['Cor', '?', '?'],
+                ['Pupil·la', '?', '?'],
+                ['Bronquis', '?', '?'],
+                ['Digestió i saliva', '?', '?']
+              ]
+            },
             hints: [
-              "El sistema autònom té dues parts que fan efectes oposats: una prepara per a l'acció i l'altra, per al repòs.",
-              'Quina de les dues activa la digestió i la saliva?'
+              "Pensa per a què es prepara el cos en cada moment: abans de pujar ha de fer força i estar alerta; dinant, ha de pair. Què li convé a cada òrgan?",
+              "Abans de pujar entra més llum a l'ull i més aire als pulmons. El sistema que prepara per a l'acció és el simpàtic (l'accelerador); el del repòs, el parasimpàtic (el fre)."
             ]
           }
         ],
         model: {
-          as: "a) Receptors de la pell (—) → nervi sensitiu (SNP) → medul·la espinal (SNC) → nervi motor (SNP) → múscul del braç (—).\nb) Perquè l'ordre la dona la medul·la i no ha de passar pel cervell: és més ràpid i així es crema menys.\nc) El sistema simpàtic. Després, el parasimpàtic.",
-          ae: "a) Els receptors de calor de la pell dels dits detecten l'estímul → el nervi sensitiu (SNP) porta l'impuls fins a → la medul·la espinal (SNC), que respon sola → el nervi motor (SNP) porta l'ordre fins a → el múscul del braç (efector), que es contrau i obre la mà. Receptor i múscul no són sistema nerviós: són el principi i el final de l'arc reflex.\nb) En el reflex el camí és curt: la medul·la dona l'ordre directament i no espera que l'encèfal ho pensi. Per això l'Ona nota que cremava DESPRÉS d'haver deixat el got: el missatge arriba a l'encèfal més tard. En una reacció pensada, l'impuls ha de pujar fins a l'encèfal, decidir i baixar: un camí més llarg, amb més neurones connectades. El gràfic ho confirma: 50 ms davant de 250 ms, cinc vegades més ràpid. En un perill, cada mil·lisegon de menys és menys mal.\nc) El sistema nerviós simpàtic (autònom), que prepara el cos per a l'acció: accelera el cor, frena la saliva i la digestió i fa suar. Quan seu a dinar, el parasimpàtic fa el contrari: alenteix el cor i activa la digestió i la saliva. Tots dos actuen sense que ella ho decideixi."
+          as: "a) Receptors de la pell (—) → nervi sensitiu (SNP) → medul·la espinal (SNC) → nervi motor (SNP) → múscul del braç (—).\nb) Perquè l'ordre la dona la medul·la i no ha de passar pel cervell: és més ràpid i així es crema menys.\nc) Abans de pujar: cor accelerat, pupil·les dilatades, bronquis eixamplats, digestió i saliva aturades → simpàtic. Dinant: cor més pausat, pupil·les contretes, bronquis estrets, digestió i saliva en marxa → parasimpàtic.",
+          ae: "a) Els receptors de calor de la pell dels dits detecten l'estímul → el nervi sensitiu (SNP) porta l'impuls fins a → la medul·la espinal (SNC), que respon sola → el nervi motor (SNP) porta l'ordre fins a → el múscul del braç (efector), que es contrau i obre la mà. Receptor i múscul no són sistema nerviós: són el principi i el final de l'arc reflex.\nb) En el reflex el camí és curt: la medul·la dona l'ordre directament i no espera que l'encèfal ho pensi. Per això l'Ona nota que cremava DESPRÉS d'haver deixat el got: el missatge arriba a l'encèfal més tard. En una reacció pensada, l'impuls ha de pujar fins a l'encèfal, decidir i baixar: un camí més llarg, amb més neurones connectades. El gràfic ho confirma: 50 ms davant de 250 ms, cinc vegades més ràpid. En un perill, cada mil·lisegon de menys és menys mal.\nc) A) Abans de pujar, el cos es prepara per fer força: el cor s'accelera (arriba més sang i oxigen als músculs de les cames), les pupil·les es dilaten (hi entra més llum i l'Ona està més alerta), els bronquis s'eixamplen (hi passa més aire) i la digestió i la saliva s'aturen, i per això té la boca seca. Ho fa el sistema simpàtic, que prepara el cos per a l'acció. B) Dinant passa tot al revés: el cor torna a anar a poc a poc, les pupil·les es contrauen, els bronquis s'estrenyen i la digestió i la saliva tornen a funcionar. Ho fa el parasimpàtic, el sistema del repòs. Són les dues branques del sistema autònom, fan efectes oposats i actuen sense que ella ho decideixi."
         },
-        aeWhy: "L'AE diu de cada baula què fa (detectar, portar, decidir, executar), separa SNC i SNP, explica la velocitat del reflex per la LONGITUD del camí fent servir la dada del gràfic i la prova de l'escena, i nomena simpàtic i parasimpàtic amb els efectes oposats de cadascun.",
+        aeWhy: "L'AE diu de cada baula què fa (detectar, portar, decidir, executar), separa SNC i SNP, explica la velocitat del reflex per la LONGITUD del camí fent servir la dada del gràfic i la prova de l'escena, i diu de CADA òrgan què li passa (dilata o contrau, eixampla o estreny) i per què li convé, abans de dir quin sistema ho fa.",
         must: [
           'Has ordenat receptor → nervi sensitiu → medul·la espinal → nervi motor → múscul.',
           'Has classificat la medul·la com a SNC i els dos nervis com a SNP.',
           "Has explicat que el reflex és més ràpid perquè la medul·la respon sense passar per l'encèfal, i has fet servir el gràfic.",
-          'Has dit simpàtic abans de pujar i parasimpàtic en repòs, amb algun efecte de cadascun.'
-        ]
-      }),
-      escrit({
-        id: 'w5',
-        oa: 'OA4',
-        source: 'Entrena el bloc 5 de la prova · aparell excretor, urea i hàbits saludables',
-        minutes: 7,
-        titol: 'Orina fosca després de la diada',
-        escena:
-          "La diada s'allarga tres hores sota el sol i l'Ona amb prou feines beu aigua. Quan torna a casa, fa poca orina i molt fosca. El gràfic mostra quanta orina va fer en cada franja del dia.",
-        chart: {
-          tipus: 'barres',
-          titol: "Orina de l'Ona, el diumenge de la diada",
-          serie: 'Orina',
-          unitat: 'mL',
-          yMax: 600,
-          nota: "Valors inventats per a l'exercici.",
-          data: [
-            { name: '8 h – 12 h', value: 320 },
-            { name: '12 h – 16 h (diada)', value: 70, destacat: true },
-            { name: '16 h – 20 h (ja beu aigua)', value: 480 }
-          ]
-        },
-        parts: [
-          {
-            id: 'a',
-            text: "Explica el camí d'una molècula d'urea des de la sang fins que surt del cos, anomenant les estructures de l'aparell excretor per on passa.",
-            hints: [
-              "La urea entra al ronyó amb la sang. Per quin vas hi arriba, i per quin vas en surt la sang neta?",
-              "Un cop és dins l'orina, quin tub la baixa, on es guarda i per on surt?"
-            ]
-          },
-          {
-            id: 'b',
-            text: "Llegeix el gràfic: com va canviar l'orina durant la diada i després de beure? Explica per què el ronyó en va fer tan poca a les 12–16 h i per què era fosca.",
-            hints: [
-              'Compara les tres barres amb números. Quan en fa menys?',
-              "Si el cos perd molta aigua suant, li convé perdre'n encara més per l'orina? Què fa el ronyó amb l'aigua de la sang?"
-            ]
-          },
-          {
-            id: 'c',
-            cita: {
-              qui: 'La seva germana',
-              text: "Si fas pipí fosc, és que el ronyó se t'ha espatllat."
-            },
-            text: 'Té raó? Fes servir el gràfic per respondre-li i proposa dos hàbits per a la propera diada, justificant cadascun.',
-            hints: [
-              'Mira la tercera barra: un ronyó espatllat podria fer molta orina clara en beure?',
-              "Un bon hàbit diu QUÈ fer i PER QUÈ ajuda el cos. Pensa en l'aigua i en el sol."
-            ]
-          }
-        ],
-        model: {
-          as: "a) Sang → artèria renal → ronyó → urèter → bufeta → uretra → fora.\nb) A la diada en va fer molt poca (70 mL) i després de beure, molta (480 mL). Quan falta aigua, el ronyó la guarda i l'orina surt fosca.\nc) No, el ronyó funciona: li faltava aigua. Hàbits: beure aigua sovint i posar-se a l'ombra.",
-          ae: "a) La urea es forma al fetge, quan es desmunten les proteïnes que sobren, i va dissolta al plasma. Arriba al ronyó per l'artèria renal. Les nefrones filtren la sang: la urea, amb l'aigua que sobra, forma l'orina, i la sang ja neta torna cap al cor per la vena renal. Des de cada ronyó, un urèter porta l'orina a la bufeta; s'hi acumula fins que surt a fora per la uretra.\nb) A les 12–16 h, amb calor i sense beure, l'orina va caure de 320 mL a 70 mL; quan va beure, va pujar a 480 mL. Suant havia perdut molta aigua, i el ronyó en va tornar a la sang tanta com va poder (l'hormona ADH li ho ordena): poca orina i molt concentrada, per això fosca. Quan torna a sobrar aigua, en deixa anar més i l'orina s'aclareix. És el ronyó mantenint constant el medi intern.\nc) No té raó, i el gràfic ho demostra: en beure, l'orina torna a ser abundant (480 mL) i clara, cosa que un ronyó espatllat no faria. Li faltava aigua. Hàbits: 1) beure aigua a glops petits abans, durant i després de la diada, perquè recupera la que perd suant i el ronyó pot eliminar la urea sense haver-la de concentrar tant; 2) estar a l'ombra i amb gorra entre castell i castell, perquè suarà menys i perdrà menys aigua."
-        },
-        aeWhy: "L'AE anomena totes les estructures en ordre i diu on es fa la feina (la nefrona filtra), llegeix el gràfic amb els NÚMEROS, explica la regulació (el ronyó guarda aigua, ADH, medi intern) i fa servir la mateixa dada per refutar la germana. Cada hàbit porta el seu perquè.",
-        must: [
-          'Has escrit el camí: artèria renal → ronyó (nefrona) → urèter → bufeta → uretra.',
-          'Has llegit el gràfic amb números (320 → 70 → 480 mL).',
-          "Has explicat que, quan falta aigua, el ronyó en recupera i l'orina surt poca i concentrada (fosca).",
-          'Has fet servir la tercera barra per dir que el ronyó funciona.',
-          'Has proposat dos hàbits, cadascun amb el seu perquè.'
+          "Has omplert la taula: abans de pujar, cor més ràpid, pupil·la dilatada, bronquis eixamplats i digestió aturada; dinant, tot al revés.",
+          'Has dit simpàtic per a la A i parasimpàtic per a la B.'
         ]
       })
     ]
@@ -380,18 +336,18 @@ export const sa2Avaluacio = {
     { id: 'c1', oa: 'OA2', text: 'Sé relacionar cada nutrient (glúcids, lípids, proteïnes, vitamines i minerals) amb la seva funció al cos.' },
     { id: 'c2', oa: 'OA2', text: "Sé l'ordre del tub digestiu i explico per què l'absorció passa a l'intestí prim (vellositats: molta superfície i capil·lars a tocar)." },
     { id: 'c3', oa: 'OA1', text: "Sé els components de la sang (plasma, glòbuls vermells, glòbuls blancs, plaquetes), quina part n'ocupa cadascun i quina feina fa." },
-    { id: 'c4', oa: 'OA1', text: 'Sé llegir una analítica comparant cada valor amb la referència, i puc explicar la cadena ferro → hemoglobina → oxigen → energia.' },
+    { id: 'c4', oa: 'OA1', text: "Sé llegir una analítica: comparo cada valor amb l'interval de referència i dic si és baix, normal o alt; i puc explicar la cadena ferro → hemoglobina → oxigen → energia." },
     { id: 'c5', oa: 'OA2', text: "Puc seguir el camí d'un glòbul vermell pel cor i pels dos circuits, i explicar per què la circulació és doble i el ventricle esquerre té la paret més gruixuda." },
     { id: 'c6', oa: 'OA2', text: "Explico l'intercanvi de gasos a l'alvèol i escric l'equació de la respiració cel·lular, que es fa al mitocondri." },
     { id: 'c7', oa: 'OA3', text: 'Sé interpretar una gràfica de FC (pujada, pic, recuperació) i explicar-la amb la cadena esforç → ATP → O₂ → FC.' },
-    { id: 'c8', oa: 'OA4', text: 'Distingeixo SNC i SNP, sé ordenar un arc reflex i sé què fan el sistema simpàtic i el parasimpàtic.' },
-    { id: 'c9', oa: 'OA4', text: "Sé distingir la via nerviosa (ràpida i curta) de l'hormonal (lenta però duradora)." },
-    { id: 'c10', oa: 'OA4', text: "Sé el camí de la urea per l'aparell excretor, com el ronyó manté l'aigua del medi intern (ADH) i quins hàbits l'ajuden." }
+    { id: 'c8', oa: 'OA4', text: "Distingeixo SNC i SNP i sé ordenar un arc reflex, des del receptor de la pell fins al múscul, i per què és tan ràpid." },
+    { id: 'c9', oa: 'OA4', text: "Sé què li passa a cada òrgan (cor, pupil·la, bronquis, digestió) amb el simpàtic i amb el parasimpàtic, i sé dir quin dels dos actua en cada situació." },
+    { id: 'c10', oa: 'OA1', text: "Sé que el ronyó filtra la sang i treu els residus, com la urea, que surten del cos amb l'orina." }
   ],
 
   // Tres casos NOUS (alta muntanya, banc de sang, prova de resistència), cap
   // dels quals és el de la prova, el de l'informe del corredor ni el de
-  // l'assaig escrit. Toquen els 4 OA i els 5 blocs de la prova.
+  // l'assaig escrit. Toquen els 4 OA i els 4 blocs de la prova.
   test: {
     context:
       "Tres casos nous, que no són els de la prova. Llegeix cada cas, mira el gràfic o la figura i, si t'encalles, obre una pista abans de triar.",
@@ -477,21 +433,21 @@ export const sa2Avaluacio = {
         id: 't3',
         oa: 'OA4',
         cas: 'A',
-        text: "Qui dona l'ordre de fabricar més glòbuls vermells? El ronyó detecta que hi arriba sang amb poc oxigen i fabrica una hormona, l'EPO, que viatja fins a la medul·la dels ossos. Per què és una resposta hormonal i no nerviosa?",
+        text: "A dalt del cim, la Júlia s'acosta a la vora del precipici i s'espanta. Sense que ella ho decideixi, el cor li batega més ràpid i les pupil·les se li dilaten. Què més li passa i quin sistema ho fa?",
         options: [
-          'Perquè el missatge viatja pels nervis fins als ossos i hi arriba en pocs mil·lisegons',
-          'Perquè el missatge viatja per la sang, triga dies i dura mentre hi ha l\'hormona',
-          "Perquè l'ordre la dona la medul·la espinal, sense passar per l'encèfal",
-          'Perquè el ronyó filtra els glòbuls vermells vells i deixa passar els nous'
+          "Els bronquis s'eixamplen i la digestió s'atura: és el sistema simpàtic",
+          "Els bronquis s'estrenyen i la digestió s'activa: és el sistema parasimpàtic",
+          "Els bronquis s'eixamplen i la digestió s'activa: és el sistema parasimpàtic",
+          "No li passa res més: ho fa la medul·la espinal, com en un reflex"
         ],
-        correct: 1,
+        correct: 0,
         hints: [
-          'On viatja una hormona: pels nervis o per la sang?',
-          'Compara la velocitat: la Júlia té més glòbuls vermells al cap de mil·lisegons o al cap de dies?'
+          "Per a què es prepara el cos quan hi ha un perill: per actuar o per reposar i pair?",
+          "Si s'ha de preparar per actuar, li convé que entri més aire o menys? I gastar energia a pair?"
         ],
         feedback: {
-          correct: "Exacte. Les hormones viatgen per la sang: arriben a tot arreu, actuen a poc a poc (dies) i l'efecte dura mentre n'hi ha. La via nerviosa és la ràpida i curta, com un reflex.",
-          wrong: "Repassa la diferència: via nerviosa = impulsos pels nervis, molt ràpida i curta; via hormonal = substàncies per la sang, lenta però duradora. L'EPO és una hormona: per on viatja?"
+          correct: "Exacte. Amb el perill s'encén el simpàtic, l'accelerador: cor més ràpid, pupil·la dilatada, bronquis eixamplats, digestió aturada i més glucosa a la sang. Quan torni a seure tranquil·la, el parasimpàtic (el fre) farà tot el contrari.",
+          wrong: "Recorda les dues branques del sistema autònom: el simpàtic prepara per a l'acció (cor ràpid, pupil·la dilatada, bronquis eixamplats, digestió aturada) i el parasimpàtic, per al repòs (tot al revés). Un reflex és una altra cosa: apartar la mà d'una cosa que crema."
         }
       },
       {
@@ -694,7 +650,8 @@ export const sa2Avaluacio = {
       { id: 'c2', oa: 'OA1', icon: '🔴', text: "Sé que els glòbuls vermells porten l'oxigen i que les plaquetes tapen les ferides." },
       { id: 'c3', oa: 'OA3', icon: '📈', text: 'Sé que quan faig esport el cor batega més de pressa, per portar més oxigen.' },
       { id: 'c4', oa: 'OA4', icon: '⚡', text: "Sé que en un reflex l'ordre la dona la medul·la espinal, sense pensar." },
-      { id: 'c5', oa: 'OA4', icon: '💧', text: "Sé que el ronyó neteja la sang i fa l'orina." }
+      { id: 'c5', oa: 'OA4', icon: '⏩', text: "Sé que amb nervis el cor batega més ràpid (simpàtic, l'accelerador) i en repòs, més lent (parasimpàtic, el fre)." },
+      { id: 'c6', oa: 'OA1', icon: '💧', text: "Sé que el ronyó neteja la sang i fa l'orina." }
     ],
     preguntes: [
       {
@@ -771,6 +728,18 @@ export const sa2Avaluacio = {
         options: ['El cervell, després de pensar-ho', 'La medul·la espinal'],
         correct: 1,
         hints: ['Llegeix la segona línia del «Per llegir».']
+      },
+      {
+        id: 'p8', oa: 'OA4',
+        llegir: [
+          'El sistema autònom té un accelerador i un fre.',
+          "Simpàtic = accelerador: prepara el cos per actuar.",
+          'Parasimpàtic = fre: repòs i digestió.'
+        ],
+        text: "Abans d'un partit estic molt nerviós. El cor batega més ràpid i les pupil·les es fan grans. Quin sistema ho fa?",
+        options: ['El simpàtic: accelera', 'El parasimpàtic: frena'],
+        correct: 0,
+        hints: ['Amb nervis, el cos es prepara per actuar. Quina línia del «Per llegir» ho diu?']
       }
     ],
     completar: {
