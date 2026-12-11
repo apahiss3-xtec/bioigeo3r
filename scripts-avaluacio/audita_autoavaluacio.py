@@ -34,8 +34,11 @@ PROVES = {
             'SA1-celula/S4-poster/solucionari_prova_*.docx',
             'SA1-celula/S4-poster/solucionari_prova_escrita.md',
             'SA1-celula/prova_escrita.docx'],
-    'sa2': ['SA2-cos-huma/prova_escrita_sa2_*.docx',
-            'SA2-cos-huma/solucionari_prova_sa2.docx'],
+    # Des del 11/12/2026 la prova de SA2 és la visual en HTML de S7 (Club de
+    # Futbol del Temple). Es compara també amb l'informe del corredor (1a hora).
+    'sa2': ['SA2-cos-huma/prova_sa2_s7_*.html',
+            'SA2-cos-huma/assets_prova_s7/contingut.mjs',
+            'SA2-cos-huma/S7-informe-corredor/dossier_informe_s7_VISUAL_*.html'],
     'sa3': ['SA3-defensors-cos/prova_sa3_*.docx'],
     'sa4': ['SA4-creixer-reproduir/**/*prova*.docx',
             'SA4-creixer-reproduir/**/*solucionari*.docx',
@@ -49,7 +52,7 @@ NGRAM = 8
 # situació-problema). Cap d'ells pot aparèixer a l'autoavaluació.
 CAS = {
     'sa1': ['abissàlia', 'adob', 'margulis', '2.000 m', 'fibrosi quística', 'golgi'],
-    'sa2': ['nora', 'pau', 'cursa popular', 'ulldecona', '9,8'],
+    'sa2': ['laia', 'joel', 'martina', 'ivan', 'roger', 'futbol', 'xinxeta', 'penal', 'migdiada'],
     'sa3': ['xarampió', 'autisme', 'suplement', 'influencer', 'yasmina', 'martina', 'trivírica'],
     'sa4': ['ratpenat', 'neandertal', 'ximpanzé', 'bústia', 'cosina', '400.000',
             'diu de coure', 'setmana 10', '26 dies', "3 d'octubre", 'biblioteca', 'sargantana'],
@@ -99,6 +102,12 @@ def textos_prova(sa):
             fitxers.append(p)
             if p.suffix == '.docx':
                 textos += llegeix_docx(p)
+            elif p.suffix == '.html':
+                h = p.read_text(encoding='utf-8')
+                h = re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', h)
+                h = re.sub(r'(?i)<br\s*/?>|</(p|li|td|th|div|h\d)>', '\n', h)
+                h = re.sub(r'<[^>]+>', ' ', h)
+                textos += [re.sub(r'\s+', ' ', x) for x in h.splitlines()]
             else:
                 textos += p.read_text(encoding='utf-8').splitlines()
     return fitxers, [t for t in textos if t.strip()]
@@ -124,6 +133,7 @@ def avaluacio(sa):
 
 def textos_autoaval(a):
     """(etiqueta, text) de tot el que l'alumne llegeix a escrita/test/c."""
+    txt = lambda v: ' '.join(v) if isinstance(v, list) else (v or '')
     out = []
     e = a.get('escrita') or {}
     for q in e.get('questions', []):
@@ -140,11 +150,11 @@ def textos_autoaval(a):
         out += [(f"test.{q['id']}.fb", v) for v in q.get('feedback', {}).values()]
     c = a.get('c') or {}
     for q in c.get('preguntes', []):
-        out += [(f"c.{q['id']}", q.get(k, '')) for k in ('llegir', 'text')]
+        out += [(f"c.{q['id']}", txt(q.get(k, ''))) for k in ('llegir', 'text')]
         out += [(f"c.{q['id']}.opt", o) for o in q['options']]
     k = c.get('completar')
     if k:
-        out.append((f"c.{k['id']}", k.get('frase', '') + ' ' + k.get('llegir', '')))
+        out.append((f"c.{k['id']}", k.get('frase', '') + ' ' + txt(k.get('llegir', ''))))
     return [(l, x) for l, x in out if x]
 
 

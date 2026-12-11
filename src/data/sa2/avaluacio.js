@@ -1,240 +1,788 @@
-// Material d'autoavaluació de SA2: checklist d'estudi + test de
-// transferència amb un context NOU (un escalador a l'altitud, diferent
-// del cas "corredor amb anèmia ferropènica" que vertebra la SA i la prova).
+// Material d'autoavaluació de SA2 (El cos humà): assaig de prova escrita,
+// checklist d'estudi, test de transferència i versió fàcil (nivell C).
+//
+// Revisió 2026-12-11 (format visual, el mateix de la SA2 de 4t).
+//  · La prova de SA2 ja no és la del 29/09 sinó la prova visual de S7
+//    (11/12/2026, «Club de Futbol del Temple»), en 5 blocs: nutrients i
+//    digestió · sang · circulació i respiració · sistema nerviós · aparell
+//    excretor. L'assaig escrit (abans l'Aina en bicicleta, que entrenava els
+//    blocs de la prova antiga) s'ha refet sencer: UNA pregunta per bloc,
+//    ~7 min cadascuna, amb un cas NOU —l'Ona, una castellera de 14 anys, el
+//    dia d'una diada— que no és el de la prova, ni el de l'informe del
+//    corredor (1a hora de S7), ni el del test.
+//  · Cada pregunta té escena, figura / taula / gràfic, apartats a-b-c amb
+//    pistes graduades, model AS i AE línia a línia, per què l'AE és AE i
+//    llista del que hi ha de sortir (mateix format que 4t).
+//  · Test: de 4 preguntes sobre un sol cas a 10 preguntes en 3 casos, amb
+//    gràfics, figura i pistes; algunes figures només surten després de
+//    respondre (`figuraFeedback`), perquè no regalin la resposta. Els valors
+//    dels gràfics són inventats per a l'exercici, i ho diuen.
+//  · Versió C: de 3 a 7 preguntes, «Per llegir» en línies curtes, pistes
+//    «Vull una pista», un gràfic i cap emoji de part del cos (abans hi havia
+//    ❤️ i 💓; regla del curs: imatges reals, mai emojis, per als òrgans).
+// Auditoria: web/scripts-avaluacio/audita_autoavaluacio.py sa2 (compara amb
+// prova_sa2_s7_{B,C,solucionari}.html, contingut.mjs i l'informe de S7).
+
+// Treu les marques ==paraula== (el PDF i l'auditoria volen text net).
+const net = (s) => s.replace(/==(.+?)(\|[apogrb])?==/g, '$1')
+
+// Enunciat sencer en una sola cadena, derivat de l'escena i dels apartats.
+const escrit = (q) => ({
+  ...q,
+  text: [
+    q.textDades ?? q.escena,
+    ...q.parts.map((p) => `${p.id}) ${p.cita ? `${p.cita.qui}: «${p.cita.text}» ` : ''}${p.text}`)
+  ]
+    .filter(Boolean)
+    .map(net)
+    .join(' ')
+})
+
 export const sa2Avaluacio = {
-  // Assaig de prova escrita (reescrit 29/09/2026). Entrena les MATEIXES
-  // habilitats i el mateix nivell que cada bloc de la prova de SA2, però amb
-  // un cas nou (l'Aina, sortida en bicicleta amb calor) i preguntes noves:
-  // cap pregunta ni cas de la prova es copia. Taula OA → habilitat a ESTAT.md.
-  // Comprovació: python scripts-avaluacio/audita_autoavaluacio.py sa2
+  // Assaig de prova escrita. El test d'opcions comprova si es transfereix una
+  // idea, però la prova es respon ESCRIVINT: aquí les preguntes són del tipus
+  // de les de la prova i s'han de respondre a mà, en un full, abans d'obrir el
+  // model. Els models AS i AE usen els descriptors de les rúbriques del curs.
   escrita: {
     intro:
-      "Aquestes preguntes entrenen les mateixes habilitats que la prova del cos humà, però amb un cas nou: la prova NO serà igual. Full i bolígraf, resposta sencera a mà i sense apunts. La diferència entre AS i AE la marca si fas servir les DADES i si LLIGUES els passos o només en cites un.",
+      "Assaig de la prova amb un cas NOU, que no és el de la prova: l'Ona, una castellera de 14 anys, el dia d'una diada. Hi ha una pregunta per a cada bloc de la prova. Escriu a mà i sense apunts, i no obris el model fins que hagis acabat.",
+    cas: "L'Ona té 14 anys i fa castells: a la seva colla fa de baix, és a dir, aguanta el pes del castell amb les cames. Diumenge hi ha diada a la plaça. Seguirem el seu cos durant tot el dia. Cada pregunta entrena un bloc de la prova amb la mateixa exigència, però el cas no és el de la prova.",
+    passos: [
+      'Escriu a mà, en un full i sense apunts.',
+      "Si t'encalles, obre una pista: et guia, no et dona la resposta.",
+      "Obre el model només quan hagis acabat i compara'l amb el teu."
+    ],
     minutes: 35,
     questions: [
-      {
+      escrit({
         id: 'w1',
         oa: 'OA2',
-        source: "Entrena el bloc 1 de la prova · Seguir una substància d'un aparell a un altre",
+        source: 'Entrena el bloc 1 de la prova · nutrients, absorció i vellositats',
         minutes: 7,
-        text: "L'Aina (14 anys) fa una sortida en bicicleta per la Via Verda un matí de juny. A cada pedalada, els músculs de les cames consumeixen oxigen. a) Descriu el camí d'una molècula d'oxigen des de l'aire fins a un mitocondri del múscul de la cama, anomenant els òrgans per on passa. b) On passa l'oxigen a la sang i per què aquell lloc està fet per fer-ho bé? c) Escriu l'equació de la respiració cel·lular i explica per quin camí surt el CO₂ que s'hi fabrica.",
-        model: {
-          as: "a) Nas o boca → tràquea → bronquis → pulmons (alvèols) → sang → cor → artèries → múscul → cèl·lula → mitocondri. b) Als alvèols, perquè tenen la paret molt fina i estan envoltats de capil·lars. c) Glucosa + oxigen → CO₂ + aigua + energia. El CO₂ torna per la sang fins als pulmons i surt en expirar.",
-          ae: "a) Fosses nasals → faringe → laringe → tràquea → bronquis → bronquíols → alvèols. Allà l'oxigen passa a la sang i s'enganxa a l'hemoglobina dels eritròcits; la sang oxigenada va al costat esquerre del cor, que la impulsa per l'aorta i les artèries fins als capil·lars del múscul; l'oxigen surt del capil·lar, entra a la cèl·lula i arriba al mitocondri. b) Als alvèols. Són milions de bossetes que sumen una superfície enorme, tenen la paret d'una sola capa de cèl·lules i estan embolicats de capil·lars: molta superfície i poca distància fan que l'intercanvi sigui ràpid. c) Glucosa + oxigen → energia + CO₂ + aigua. El CO₂ fa el camí invers: surt de la cèl·lula a la sang, torna pel costat dret del cor fins als pulmons, passa a l'alvèol i surt amb l'aire expirat. Són tres aparells (respiratori, circulatori i la cèl·lula) treballant com una sola cadena."
+        titol: "L'esmorzar abans de la diada",
+        escena:
+          "A les 8 h, l'Ona esmorza: pa amb oli, un ou dur, un plàtan i un got de llet. Cada aliment de la taula li aporta sobretot un tipus de nutrient.",
+        dades: {
+          caption: "L'esmorzar de l'Ona",
+          headers: ['Aliment', 'Nutrient principal', 'Per a què li serveix avui'],
+          rows: [
+            ['Pa', 'Glúcids (midó)', '?'],
+            ["Oli d'oliva", '?', "Reserva d'energia per a moltes hores"],
+            ['Ou dur', '?', '?'],
+            ['Plàtan', 'Glúcids, vitamines i minerals', '?']
+          ]
         },
-        aeWhy: "L'AE no fa una llista d'òrgans: explica on es fa cada canvi (alvèol, hemoglobina, capil·lar), justifica l'estructura de l'alvèol per la seva funció i tanca el cercle amb el CO₂. Tanca la porta a l'error típic «l'oxigen es respira als pulmons» (la respiració cel·lular es fa al mitocondri).",
+        parts: [
+          {
+            id: 'a',
+            text: 'Completa les caselles amb «?» de la taula.',
+            hints: [
+              "Hi ha tres grans famílies que donen energia o construeixen: glúcids, lípids i proteïnes. Quina és l'oli? I l'ou?",
+              "Per a la columna de la dreta, pensa en el castell: qui necessita combustible ràpid, i qui ha de reparar-se després de l'esforç?"
+            ]
+          },
+          {
+            id: 'b',
+            text: "Mira el gràfic. On passa a la sang gairebé tota la glucosa del pa, i què té aquell òrgan que el fa tan bo per fer-ho?",
+            chart: {
+              tipus: 'barres',
+              titol: 'On passen a la sang els nutrients digerits',
+              serie: 'Nutrients absorbits',
+              unitat: '%',
+              yMax: 100,
+              nota: "Valors aproximats, arrodonits per a l'exercici.",
+              data: [
+                { name: 'Estómac', value: 5 },
+                { name: 'Intestí prim', value: 90, destacat: true },
+                { name: 'Intestí gros', value: 5 }
+              ]
+            },
+            hints: [
+              'Busca la barra més alta. Quin òrgan és?',
+              "Recorda com és la paret d'aquest òrgan per dins: és llisa o plena de plecs? I què hi ha dins de cada plec?"
+            ]
+          },
+          {
+            id: 'c',
+            cita: {
+              qui: "La metgessa d'una companya de la colla",
+              text: "La teva amiga té les vellositats de l'intestí aplanades i gastades."
+            },
+            text: "Prediu què li passarà a l'absorció dels nutrients, encara que mengi el mateix que l'Ona, i per què es cansarà abans durant la diada.",
+            hints: [
+              "Si les vellositats són planes, la superfície de contacte amb l'aliment es fa més gran o més petita?",
+              'Segueix la glucosa fins al final: on es crema per fer energia?'
+            ]
+          }
+        ],
+        model: {
+          as: "a) Pa: energia per aguantar el castell. Oli: lípids. Ou: proteïnes, per construir i reparar el múscul. Plàtan: energia i vitamines perquè el cos funcioni bé.\nb) A l'intestí prim, perquè té vellositats que fan la superfície molt gran.\nc) Absorbirà menys nutrients i tindrà menys energia.",
+          ae: "a) Pa → glúcids (midó): és el combustible ràpid; es digereix fins a glucosa, que els músculs cremen mentre aguanten el castell. Oli → lípids: reserva d'energia de llarga durada (i formen part de les membranes). Ou → proteïnes: serveixen per construir i reparar teixits, com les fibres musculars que avui treballaran aguantant pes. Plàtan → glúcids, vitamines i minerals: energia i, sobretot, regulació perquè les reaccions del cos funcionin bé.\nb) A l'intestí prim: segons el gràfic, hi passa gairebé tot (un 90 %). La seva paret està plegada i coberta de vellositats, i cada vellositat té a dins capil·lars de sang: molta superfície de contacte i molt poca distància fins a la sang. L'estómac digereix però gairebé no absorbeix, i a l'intestí gros hi arriba sobretot aigua.\nc) Amb les vellositats aplanades, la superfície de contacte es redueix molt: passaran menys glucosa (i menys proteïnes, ferro i vitamines) a la sang, encara que mengi el mateix. Arribarà menys glucosa a les cèl·lules musculars, els mitocondris faran menys energia i es cansarà abans. El problema no és què menja, sinó quant n'absorbeix."
+        },
+        aeWhy: "L'AE no es queda en el nom del nutrient: diu per a què serveix EN AQUEST CAS, fa servir la dada del gràfic, explica la vellositat com una estructura (molta superfície + capil·lars a tocar) i porta la predicció fins al mitocondri. Tanca el parany «si menja bé, no li pot faltar energia»: el que compta és el que arriba a la sang.",
         must: [
-          "Has posat els òrgans en l'ordre correcte, fins al mitocondri.",
-          "Has dit que l'intercanvi es fa als alvèols i has justificat per què (superfície, paret fina, capil·lars).",
-          "Has escrit bé l'equació de la respiració cel·lular.",
-          "Has explicat el camí de tornada del CO₂."
+          'Has completat la taula: oli → lípids, ou → proteïnes, i una funció per a cada aliment.',
+          "Has dit que s'absorbeix a l'intestí prim i has fet servir la dada del gràfic.",
+          'Has explicat les vellositats: superfície gran i capil·lars de sang a dins.',
+          "Has predit menys absorció i l'has lligada amb menys energia a les cèl·lules (mitocondri)."
         ]
-      },
-      {
+      }),
+      escrit({
         id: 'w2',
         oa: 'OA1',
-        source: "Entrena el bloc 2 de la prova · Interpretar una analítica amb valors de referència",
+        source: 'Entrena el bloc 2 de la prova · components de la sang i llegir una analítica',
         minutes: 7,
-        text: "L'Aina ha sortit sense esmorzar i ha begut molt poca aigua. Al quilòmetre 25 es mareja i la porten al CAP, on li fan una analítica. Glucosa: 62 mg/dL (normal 70–110). Urea: 51 mg/dL (normal 15–45). Creatinina: 0,7 mg/dL (normal 0,5–1,1). Hemoglobina: 13,4 g/dL (normal 12–16). a) Quins valors estan fora del rang normal? b) Quants mg/dL li falten a la glucosa per arribar al mínim? c) Explica la cadena que va de «no esmorzar» fins a «marejar-se».",
-        model: {
-          as: "a) La glucosa (baixa) i la urea (alta). b) 70 − 62 = 8 mg/dL. c) No ha menjat, per això té poca glucosa a la sang. Les cèl·lules no tenen prou energia i es mareja.",
-          ae: "a) La glucosa, per sota (62 < 70), i la urea, per sobre (51 > 45); la creatinina i l'hemoglobina són normals. b) 70 − 62 = 8 mg/dL. c) Sense esmorzar no ha absorbit glucosa a l'intestí, i les reserves que tenia s'han gastat en 25 km de pedalar. La glucosa de la sang baixa, i les cèl·lules en reben menys. Al mitocondri, sense glucosa no hi ha respiració cel·lular i, per tant, no hi ha energia. Les primeres a notar-ho són les neurones, que gairebé només fan servir glucosa: per això el primer símptoma és el mareig. L'hemoglobina és normal, així que el problema no és el transport d'oxigen, sinó el combustible."
+        titol: 'La rascada al genoll',
+        escena:
+          "En desfer un castell, l'Ona cau i es fa una rascada al genoll. Sagna una mica i, al cap de pocs minuts, la sang deixa de sortir. Tres dies després, el genoll és vermell, calent i fa pus, i té febre. La metgessa li demana una analítica.",
+        dades: {
+          caption: "Analítica de l'Ona, tres dies després de la caiguda",
+          headers: ['Paràmetre', 'Resultat', 'Valors de referència', 'Dins la referència?'],
+          rows: [
+            ['Glòbuls vermells (milions/mm³)', '4,6', '4,2 – 5,4', '?'],
+            ['Hemoglobina (g/dL)', '13,8', '12 – 16', '?'],
+            ['Glòbuls blancs (per mm³)', '15.200', '4.500 – 11.000', '?'],
+            ['Plaquetes (per mm³)', '260.000', '150.000 – 400.000', '?']
+          ]
         },
-        aeWhy: "L'AE fa servir les xifres per identificar i calcular, lliga cada pas de la cadena (intestí → sang → cèl·lula → mitocondri → energia) i fa servir un valor NORMAL per descartar una causa. Tanca la porta a l'error típic de marcar valors «que sonen malament» sense comparar-los amb el rang.",
+        parts: [
+          {
+            id: 'a',
+            text: "Omple l'última columna. Quin valor surt de la referència? Digues quin component de la sang és, quina feina fa i per què ha canviat ara.",
+            hints: [
+              'Compara cada resultat amb els dos números de la referència: és més petit, més gran o queda entre tots dos?',
+              "Llegeix l'escena: el pus i la febre són senyals de què? Quin component de la sang s'hi enfronta?"
+            ]
+          },
+          {
+            id: 'b',
+            text: "Quin component de la sang va aturar la sagnada el primer dia? Després explica quines capes es veuen si deixes reposar sang en un tub, quina part n'ocupa cadascuna i què transporta la més abundant.",
+            hints: [
+              'Un dels quatre components no és una cèl·lula sencera sinó trossets de cèl·lula que tapen les ferides.',
+              'En un tub de sang reposada: a dalt queda un líquid groguenc i a baix una capa vermella. Quina és més gran?'
+            ]
+          },
+          {
+            id: 'c',
+            cita: {
+              qui: 'Un company de la colla',
+              text: 'Menja llenties, que el ferro et curarà la infecció.'
+            },
+            text: "Té raó? Explica per a què serveix el ferro i quina dada de l'analítica et dona la resposta.",
+            hints: [
+              "El ferro és una peça d'una proteïna dels glòbuls vermells. Quina, i què hi porta enganxat?",
+              "Busca a la taula el paràmetre que depèn del ferro: com el té l'Ona?"
+            ]
+          }
+        ],
+        model: {
+          as: "a) Els glòbuls blancs: 15.200, per sobre de 11.000. Han pujat perquè hi ha una infecció a la ferida i ells defensen el cos. Els altres valors són normals.\nb) Les plaquetes, que tapen la ferida. Al tub: plasma a dalt (més de la meitat) i glòbuls vermells a baix. El plasma porta nutrients i residus.\nc) No. El ferro serveix per fer hemoglobina, que porta l'oxigen. L'hemoglobina de l'Ona és normal.",
+          ae: "a) Només un valor surt de la referència: els glòbuls blancs, 15.200/mm³, quan el màxim és 11.000. Són les cèl·lules de defensa: per la rascada hi han entrat microbis i el cos en fabrica més per combatre'ls. El genoll vermell i calent, el pus (glòbuls blancs i microbis morts) i la febre ho confirmen. Glòbuls vermells, hemoglobina i plaquetes són dins la referència.\nb) Ho van fer les plaquetes: fragments de cèl·lula que s'enganxen a la vora de la ferida i formen el coàgul que la tapa. En un tub de sang reposada es veuen tres capes: el plasma, líquid i groguenc, a dalt, una mica més de la meitat (≈ 55 %); una capa blanquinosa molt fina de glòbuls blancs i plaquetes (menys de l'1 %); i els glòbuls vermells a baix (≈ 45 %), que porten l'oxigen. El plasma, que és sobretot aigua, transporta nutrients com la glucosa, sals, hormones i residus com la urea i el CO₂.\nc) No té raó. El ferro és la peça central de l'hemoglobina, la proteïna dels glòbuls vermells que s'enganxa a l'oxigen: ferro → hemoglobina → oxigen a les cèl·lules → energia als mitocondris. No serveix per combatre microbis. I l'analítica ho diu: l'hemoglobina de l'Ona (13,8 g/dL) és normal, no li falta ferro. La infecció la combaten els glòbuls blancs."
+        },
+        aeWhy: "L'AE compara cada valor amb la referència abans de concloure, fa servir les proves de l'escena (pus, febre) per confirmar-ho i separa bé la feina de cada component. A la c), refuta el company amb la cadena ferro → hemoglobina → oxigen → energia i amb una DADA de la taula, no amb una opinió.",
         must: [
-          "Has marcat només els dos valors fora de rang, comparant-los amb la referència.",
-          "Has fet bé el càlcul (8 mg/dL).",
-          "La cadena passa per la sang, la cèl·lula i el mitocondri, i acaba en l'energia.",
-          "Has fet servir l'hemoglobina normal per descartar un problema d'oxigen."
+          'Has trobat que només els glòbuls blancs surten de la referència (15.200 > 11.000).',
+          'Has lligat els glòbuls blancs alts amb la infecció i la defensa.',
+          'Has dit que les plaquetes tapen la ferida (coàgul).',
+          'Has descrit les capes del tub (plasma ≈ 55 %, glòbuls vermells ≈ 45 %) i què porta el plasma.',
+          "Has explicat ferro → hemoglobina → oxigen i has fet servir l'hemoglobina normal per dir que el company s'equivoca."
         ]
-      },
-      {
+      }),
+      escrit({
         id: 'w3',
-        oa: 'OA3',
-        source: "Entrena el bloc 3 de la prova · Llegir i comparar dades de freqüència cardíaca",
+        oa: 'OA2',
+        source: 'Entrena el bloc 3 de la prova · camí de la sang pel cor, alvèols i respiració cel·lular',
         minutes: 7,
-        text: "L'Aina es mesura la freqüència cardíaca (FC) amb el rellotge en la mateixa pujada. Al setembre: repòs 84 bat/min, màxim 182 bat/min, 3 minuts després d'acabar 150 bat/min. Al desembre, després d'entrenar tres dies per setmana: repòs 70 bat/min, màxim 176 bat/min, 3 minuts després 110 bat/min. a) En quin mes està més entrenada? Justifica-ho amb DUES dades. b) Calcula la seva FC màxima teòrica i quin percentatge n'ha fet servir al desembre. c) Per què la FC puja quan pedala?",
-        model: {
-          as: "a) Al desembre, perquè en repòs té les pulsacions més baixes (70) i es recupera més de pressa (110). b) 220 − 14 = 206 bat/min; 176 / 206 = 85 %. c) Perquè en pedalar les cames demanen més oxigen, i per portar-l'hi cal més sang per minut.",
-          ae: "a) Al desembre. En repòs baixa de 84 a 70 bat/min: el cor entrenat és més fort i en cada batec impulsa més sang, així que necessita menys batecs per fer la mateixa feina. I 3 minuts després ha baixat fins a 110, en comparació amb els 150 del setembre: es recupera molt més de pressa. b) FCmàx = 220 − 14 = 206 bat/min. 176 / 206 × 100 ≈ 85 %: ha fet un esforç intens, però per sota del seu màxim. c) En pedalar, els músculs fan molta més respiració cel·lular i necessiten més oxigen i glucosa, i treure més CO₂. El cor accelera per fer passar més sang per minut pels músculs i pels pulmons."
+        titol: 'Un glòbul vermell de volta pel cos',
+        escena:
+          "Mentre fa de baix, els músculs de les cames de l'Ona gasten molt d'oxigen. L'esquema mostra el seu circuit de sang: cada lletra és un lloc per on passa un glòbul vermell.",
+        textDades:
+          "Mentre fa de baix, els músculs de les cames de l'Ona gasten molt d'oxigen. Un esquema del circuit de la sang marca deu llocs amb lletres: A (artèries pulmonars), B (ventricle esquerre), C (aurícula dreta), D (venes pulmonars), E (artèria aorta), F (venes caves), G (aurícula esquerra), H (ventricle dret), I (múscul de la cama) i J (pulmons).",
+        figure: {
+          src: '/images/sa2-auto-circuit-lletres.svg',
+          alt: "Esquema del circuit de la sang: pulmons a dalt (J), múscul de la cama a baix (I) i el cor al mig amb quatre cavitats (C, H a l'esquerra del dibuix; G, B a la dreta). Vasos blaus A i F, vasos vermells D i E. La cavitat B té la paret més gruixuda."
         },
-        aeWhy: "L'AE no només compara xifres: explica el PER QUÈ de cada diferència (cor més fort, més sang per batec) i fa el percentatge sencer. Tanca la porta a l'error típic de pensar que «entrenat = arriba a més pulsacions» (al desembre el màxim és fins i tot més baix).",
+        parts: [
+          {
+            id: 'a',
+            text: 'Escriu, en ordre, les lletres per on passa un glòbul vermell que surt del múscul de la cama (I) fins que hi torna, i anomena cada lletra.',
+            hints: [
+              'Comença per la sang pobra en oxigen (blava): per quin vas torna al cor, i a quina cavitat entra?',
+              "Dins del cor, la sang va sempre d'aurícula a ventricle del mateix costat. Del ventricle dret, cap on surt?"
+            ]
+          },
+          {
+            id: 'b',
+            text: "A la J, la sang passa de blava a vermella. Explica quins gasos s'hi intercanvien, en quin sentit va cadascun i per què.",
+            hints: [
+              "Dins dels pulmons hi ha els alvèols, envoltats de capil·lars. Què hi ha a l'aire que la sang no té?",
+              "Cada gas va d'on n'hi ha més a on n'hi ha menys. On hi ha més CO₂: a la sang que arriba o a l'aire?"
+            ]
+          },
+          {
+            id: 'c',
+            text: "Al múscul (I), l'oxigen s'utilitza dins de les cèl·lules. Escriu l'equació d'aquest procés, digues en quin orgànul es fa i explica per què la paret de la B és la més gruixuda del cor.",
+            hints: [
+              "L'equació té dos ingredients (un ve de la digestió i l'altre, dels pulmons) i tres productes.",
+              "Cap on envia la sang la B, i cap on l'envia la H? Quin dels dos viatges és més llarg?"
+            ]
+          }
+        ],
+        model: {
+          as: 'a) I → F (venes caves) → C (aurícula dreta) → H (ventricle dret) → A (artèries pulmonars) → J (pulmons) → D (venes pulmonars) → G (aurícula esquerra) → B (ventricle esquerre) → E (aorta) → I.\nb) A la J entra oxigen a la sang i en surt CO₂.\nc) Glucosa + oxigen → CO₂ + aigua + energia. Es fa al mitocondri. La B és el ventricle esquerre: té la paret gruixuda perquè envia la sang a tot el cos.',
+          ae: "a) I → F (venes caves) → C (aurícula dreta) → H (ventricle dret) → A (artèries pulmonars) → J (capil·lars dels pulmons) → D (venes pulmonars) → G (aurícula esquerra) → B (ventricle esquerre) → E (artèria aorta) → I. Són dos circuits: el pulmonar (H → A → J → D → G) i el general (B → E → I → F → C). Per això la circulació és doble: a cada volta, el glòbul vermell passa DUES vegades pel cor, i els dos costats no es barregen mai.\nb) A la J hi ha els capil·lars que envolten els alvèols. L'oxigen de l'aire passa a la sang, on n'hi ha poc, i s'enganxa a l'hemoglobina; el CO₂ que han fet les cèl·lules passa de la sang, on n'hi ha molt, a l'alvèol i surt en expirar. Cada gas va d'on n'hi ha més a on n'hi ha menys, a través d'una paret molt fina. Per això la sang surt de la J rica en oxigen (vermella).\nc) Glucosa + oxigen → diòxid de carboni + aigua + energia (ATP). Es fa als mitocondris de les cèl·lules musculars: és la respiració cel·lular, que no és el mateix que respirar amb els pulmons. La B (ventricle esquerre) ha d'empènyer la sang per tot el circuit general, fins a la punta dels peus; la H només l'envia als pulmons, que són al costat. Més recorregut demana més força, i més força vol dir més múscul: una paret més gruixuda."
+        },
+        aeWhy: "L'AE no només encerta l'ordre: anomena els dos circuits i diu per què la circulació és doble, explica l'intercanvi de l'alvèol en els DOS sentits i justifica la paret del ventricle esquerre per la distància que ha de cobrir. Tanca el parany «l'oxigen es crema als pulmons»: es fa servir al mitocondri.",
         must: [
-          "Has triat el desembre i has fet servir dues dades del text.",
-          "Has explicat per què un cor entrenat batega menys en repòs.",
-          "Has calculat la FCmàx (206 bat/min) i el percentatge (≈ 85 %).",
-          "Has lligat la pujada de la FC amb la necessitat d'oxigen dels músculs."
+          "Has posat les deu lletres en l'ordre correcte i les has anomenades.",
+          'Has dit que la circulació és doble: el glòbul vermell passa dues vegades pel cor.',
+          "Has explicat que a l'alvèol entra O₂ a la sang i en surt CO₂, cada gas d'on n'hi ha més a on n'hi ha menys.",
+          "Has escrit l'equació de la respiració cel·lular i has dit que es fa al mitocondri.",
+          'Has justificat la paret gruixuda de la B: envia la sang a tot el cos.'
         ]
-      },
-      {
+      }),
+      escrit({
         id: 'w4',
-        oa: 'OA3',
-        source: "Entrena el bloc 3 de la prova · Predir un canvi en una situació nova",
-        minutes: 4,
-        text: "Un altre dia, l'Aina fa la mateixa pujada, però havent begut molt poca aigua i amb molta calor. Ha perdut molta aigua suant i té menys volum de sang. Prediu com seran les seves pulsacions en comparació amb les del desembre i justifica-ho.",
+        oa: 'OA4',
+        source: 'Entrena el bloc 4 de la prova · SNC i SNP, arc reflex i sistema autònom',
+        minutes: 7,
+        titol: 'Nervis abans de pujar',
+        escena:
+          "Mentre espera el seu torn, l'avi li allarga un got de te acabat de fer. L'Ona l'agafa i el deixa anar de seguida, abans d'adonar-se que crema. Uns minuts després, quan sona la gralla, té el cor a mil, la boca seca i les mans suades.",
+        parts: [
+          {
+            id: 'a',
+            text: "Ordena el camí que va fer el missatge quan va deixar anar el got, i digues de cada element si és del sistema nerviós central (SNC) o perifèric (SNP). El receptor i el múscul no són sistema nerviós: marca'ls amb una ratlla.",
+            dades: {
+              headers: ['Element (desordenat)', 'Ordre', 'SNC o SNP?'],
+              rows: [
+                ['Múscul del braç', '?', '—'],
+                ['Nervi sensitiu', '?', '?'],
+                ['Receptors de calor de la pell dels dits', '?', '—'],
+                ['Medul·la espinal', '?', '?'],
+                ['Nervi motor', '?', '?']
+              ]
+            },
+            hints: [
+              'El missatge comença allà on es detecta la calor i acaba a la part del cos que es mou.',
+              'El SNC és el que queda protegit dins dels ossos (crani i columna). Els nervis que surten cap al cos són el SNP.'
+            ]
+          },
+          {
+            id: 'b',
+            text: 'Mira el gràfic. Per què el reflex és unes cinc vegades més ràpid que una reacció pensada, i per què això li va bé al cos?',
+            chart: {
+              tipus: 'barres',
+              horitzontal: true,
+              titol: 'Temps que es triga a reaccionar',
+              serie: 'Temps de reacció',
+              unitat: 'ms',
+              nota: 'Valors aproximats. 1 ms és una mil·lèsima de segon.',
+              data: [
+                { name: 'Reflex', value: 50, destacat: true },
+                { name: 'Reacció pensada', value: 250 }
+              ]
+            },
+            hints: [
+              "En el reflex, qui dona l'ordre: l'encèfal o la medul·la? Quin camí és més curt?",
+              "L'Ona nota que cremava DESPRÉS d'haver deixat anar el got. Què et diu això sobre quan arriba el missatge a l'encèfal?"
+            ]
+          },
+          {
+            id: 'c',
+            text: "Quina part del sistema nerviós li accelera el cor i li asseca la boca abans de pujar? Quina part farà l'efecte contrari quan, després de la diada, s'assegui a dinar tranquil·la?",
+            hints: [
+              "El sistema autònom té dues parts que fan efectes oposats: una prepara per a l'acció i l'altra, per al repòs.",
+              'Quina de les dues activa la digestió i la saliva?'
+            ]
+          }
+        ],
         model: {
-          as: "Seran més altes, perquè té menys sang i el cor ha de bategar més de pressa per portar prou oxigen als músculs.",
-          ae: "Seran més altes durant la pujada i trigaran més a baixar. Amb menys volum de sang, a cada batec el cor impulsa menys sang, i per tant menys oxigen, cap als músculs. Per portar-los la mateixa quantitat d'oxigen per minut, l'única sortida és bategar més vegades. A més, part de la sang ha d'anar a la pell per refredar el cos, i encara en queda menys per als músculs. El cor és el mateix de desembre: el que ha canviat és la quantitat de sang que pot moure."
+          as: "a) Receptors de la pell (—) → nervi sensitiu (SNP) → medul·la espinal (SNC) → nervi motor (SNP) → múscul del braç (—).\nb) Perquè l'ordre la dona la medul·la i no ha de passar pel cervell: és més ràpid i així es crema menys.\nc) El sistema simpàtic. Després, el parasimpàtic.",
+          ae: "a) Els receptors de calor de la pell dels dits detecten l'estímul → el nervi sensitiu (SNP) porta l'impuls fins a → la medul·la espinal (SNC), que respon sola → el nervi motor (SNP) porta l'ordre fins a → el múscul del braç (efector), que es contrau i obre la mà. Receptor i múscul no són sistema nerviós: són el principi i el final de l'arc reflex.\nb) En el reflex el camí és curt: la medul·la dona l'ordre directament i no espera que l'encèfal ho pensi. Per això l'Ona nota que cremava DESPRÉS d'haver deixat el got: el missatge arriba a l'encèfal més tard. En una reacció pensada, l'impuls ha de pujar fins a l'encèfal, decidir i baixar: un camí més llarg, amb més neurones connectades. El gràfic ho confirma: 50 ms davant de 250 ms, cinc vegades més ràpid. En un perill, cada mil·lisegon de menys és menys mal.\nc) El sistema nerviós simpàtic (autònom), que prepara el cos per a l'acció: accelera el cor, frena la saliva i la digestió i fa suar. Quan seu a dinar, el parasimpàtic fa el contrari: alenteix el cor i activa la digestió i la saliva. Tots dos actuen sense que ella ho decideixi."
         },
-        aeWhy: "L'AE raona amb la sang per batec × batecs per minut, afegeix l'efecte de la calor i deixa clar que el cor no s'ha desentrenat. Tanca la porta a l'error típic de dir «puja perquè està cansada» sense cap mecanisme.",
+        aeWhy: "L'AE diu de cada baula què fa (detectar, portar, decidir, executar), separa SNC i SNP, explica la velocitat del reflex per la LONGITUD del camí fent servir la dada del gràfic i la prova de l'escena, i nomena simpàtic i parasimpàtic amb els efectes oposats de cadascun.",
         must: [
-          "Has fet una predicció clara (més altes).",
-          "Has lligat menys sang amb menys oxigen per batec.",
-          "Has explicat que el cor ho compensa augmentant la freqüència."
+          'Has ordenat receptor → nervi sensitiu → medul·la espinal → nervi motor → múscul.',
+          'Has classificat la medul·la com a SNC i els dos nervis com a SNP.',
+          "Has explicat que el reflex és més ràpid perquè la medul·la respon sense passar per l'encèfal, i has fet servir el gràfic.",
+          'Has dit simpàtic abans de pujar i parasimpàtic en repòs, amb algun efecte de cadascun.'
         ]
-      },
-      {
+      }),
+      escrit({
         id: 'w5',
         oa: 'OA4',
-        source: "Entrena el bloc 4 de la prova · Interpretar dades d'excreció i fer recomanacions",
+        source: 'Entrena el bloc 5 de la prova · aparell excretor, urea i hàbits saludables',
         minutes: 7,
-        text: "Torna a mirar l'analítica de l'Aina. a) Té la urea alta i la creatinina normal. Vol dir que el ronyó li funciona malament? Justifica-ho. b) Aquella nit, l'Aina beu dos litres d'aigua abans d'anar a dormir. L'endemà orina molt, i l'orina és gairebé transparent. Explica per què, fent servir l'hormona ADH. c) Fes-li dues recomanacions per a la propera sortida i justifica-les.",
-        model: {
-          as: "a) No, perquè la creatinina és normal; la urea alta ve de la falta d'aigua. b) Com que ha begut molta aigua, el cos fabrica menys ADH i el ronyó deixa sortir més aigua per l'orina, que queda més clara. c) Esmorzar i beure aigua durant la sortida.",
-          ae: "a) Probablement no. La creatinina, que és el millor indicador de com filtra el ronyó, és normal. La urea alta s'explica per la deshidratació: amb poca aigua la sang està més concentrada i es fa menys orina, i la urea s'acumula. Si el ronyó filtrés malament, també pujaria la creatinina. b) Amb tanta aigua, la sang es dilueix; la hipòfisi ho detecta i allibera MENYS ADH. Sense ADH, el ronyó recupera poca aigua i en deixa sortir molta: l'orina és abundant i diluïda, gairebé transparent. És el cas contrari a la deshidratació, quan hi ha molta ADH i poca orina, fosca. Totes dues respostes mantenen constant l'aigua del cos (homeòstasi). c) 1) Esmorzar hidrats de carboni (pa, cereals, fruita): donen la glucosa que li va faltar i que necessita el mitocondri. 2) Beure a glops durant tota la sortida, sense esperar a tenir set: així no perd volum de sang, el cor no s'ha d'accelerar tant i el ronyó pot eliminar la urea."
+        titol: 'Orina fosca després de la diada',
+        escena:
+          "La diada s'allarga tres hores sota el sol i l'Ona amb prou feines beu aigua. Quan torna a casa, fa poca orina i molt fosca. El gràfic mostra quanta orina va fer en cada franja del dia.",
+        chart: {
+          tipus: 'barres',
+          titol: "Orina de l'Ona, el diumenge de la diada",
+          serie: 'Orina',
+          unitat: 'mL',
+          yMax: 600,
+          nota: "Valors inventats per a l'exercici.",
+          data: [
+            { name: '8 h – 12 h', value: 320 },
+            { name: '12 h – 16 h (diada)', value: 70, destacat: true },
+            { name: '16 h – 20 h (ja beu aigua)', value: 480 }
+          ]
         },
-        aeWhy: "L'AE fa servir una dada NORMAL per descartar una causa, explica l'ADH en les dues direccions (més aigua → menys ADH) i justifica cada recomanació amb un mecanisme de la SA. Tanca la porta a l'error típic de dir que l'ADH «fa orinar» (fa el contrari: fa recuperar aigua).",
+        parts: [
+          {
+            id: 'a',
+            text: "Explica el camí d'una molècula d'urea des de la sang fins que surt del cos, anomenant les estructures de l'aparell excretor per on passa.",
+            hints: [
+              "La urea entra al ronyó amb la sang. Per quin vas hi arriba, i per quin vas en surt la sang neta?",
+              "Un cop és dins l'orina, quin tub la baixa, on es guarda i per on surt?"
+            ]
+          },
+          {
+            id: 'b',
+            text: "Llegeix el gràfic: com va canviar l'orina durant la diada i després de beure? Explica per què el ronyó en va fer tan poca a les 12–16 h i per què era fosca.",
+            hints: [
+              'Compara les tres barres amb números. Quan en fa menys?',
+              "Si el cos perd molta aigua suant, li convé perdre'n encara més per l'orina? Què fa el ronyó amb l'aigua de la sang?"
+            ]
+          },
+          {
+            id: 'c',
+            cita: {
+              qui: 'La seva germana',
+              text: "Si fas pipí fosc, és que el ronyó se t'ha espatllat."
+            },
+            text: 'Té raó? Fes servir el gràfic per respondre-li i proposa dos hàbits per a la propera diada, justificant cadascun.',
+            hints: [
+              'Mira la tercera barra: un ronyó espatllat podria fer molta orina clara en beure?',
+              "Un bon hàbit diu QUÈ fer i PER QUÈ ajuda el cos. Pensa en l'aigua i en el sol."
+            ]
+          }
+        ],
+        model: {
+          as: "a) Sang → artèria renal → ronyó → urèter → bufeta → uretra → fora.\nb) A la diada en va fer molt poca (70 mL) i després de beure, molta (480 mL). Quan falta aigua, el ronyó la guarda i l'orina surt fosca.\nc) No, el ronyó funciona: li faltava aigua. Hàbits: beure aigua sovint i posar-se a l'ombra.",
+          ae: "a) La urea es forma al fetge, quan es desmunten les proteïnes que sobren, i va dissolta al plasma. Arriba al ronyó per l'artèria renal. Les nefrones filtren la sang: la urea, amb l'aigua que sobra, forma l'orina, i la sang ja neta torna cap al cor per la vena renal. Des de cada ronyó, un urèter porta l'orina a la bufeta; s'hi acumula fins que surt a fora per la uretra.\nb) A les 12–16 h, amb calor i sense beure, l'orina va caure de 320 mL a 70 mL; quan va beure, va pujar a 480 mL. Suant havia perdut molta aigua, i el ronyó en va tornar a la sang tanta com va poder (l'hormona ADH li ho ordena): poca orina i molt concentrada, per això fosca. Quan torna a sobrar aigua, en deixa anar més i l'orina s'aclareix. És el ronyó mantenint constant el medi intern.\nc) No té raó, i el gràfic ho demostra: en beure, l'orina torna a ser abundant (480 mL) i clara, cosa que un ronyó espatllat no faria. Li faltava aigua. Hàbits: 1) beure aigua a glops petits abans, durant i després de la diada, perquè recupera la que perd suant i el ronyó pot eliminar la urea sense haver-la de concentrar tant; 2) estar a l'ombra i amb gorra entre castell i castell, perquè suarà menys i perdrà menys aigua."
+        },
+        aeWhy: "L'AE anomena totes les estructures en ordre i diu on es fa la feina (la nefrona filtra), llegeix el gràfic amb els NÚMEROS, explica la regulació (el ronyó guarda aigua, ADH, medi intern) i fa servir la mateixa dada per refutar la germana. Cada hàbit porta el seu perquè.",
         must: [
-          "Has fet servir la creatinina normal per descartar un problema de ronyó.",
-          "Has explicat la urea alta amb la deshidratació.",
-          "Has dit que beure molt fa baixar l'ADH i que per això l'orina és abundant i clara.",
-          "Cada recomanació porta la seva justificació."
+          'Has escrit el camí: artèria renal → ronyó (nefrona) → urèter → bufeta → uretra.',
+          'Has llegit el gràfic amb números (320 → 70 → 480 mL).',
+          "Has explicat que, quan falta aigua, el ronyó en recupera i l'orina surt poca i concentrada (fosca).",
+          'Has fet servir la tercera barra per dir que el ronyó funciona.',
+          'Has proposat dos hàbits, cadascun amb el seu perquè.'
         ]
-      }
+      })
     ]
   },
 
   checklist: [
-    { id: 'c1', oa: 'OA2', text: "Sé relacionar cada nutrient (hidrats, greixos, proteïnes) amb la seva funció al cos." },
-    { id: 'c2', oa: 'OA2', text: "Puc explicar el recorregut de la glucosa des de l'intestí prim fins al mitocondri." },
-    { id: 'c3', oa: 'OA2', text: "Entenc per quina raó l'absorció passa a l'intestí prim i no a l'estómac." },
-    { id: 'c4', oa: 'OA1', text: "Sé què transporta la sang i quins són els seus components principals." },
-    { id: 'c5', oa: 'OA1', text: "Puc explicar el paper del ferro i de l'hemoglobina en el transport d'O₂." },
-    { id: 'c6', oa: 'OA2', text: "Entenc per quina raó la circulació és doble i per a què serveixen les 4 cavitats del cor." },
-    { id: 'c7', oa: 'OA3', text: "Sé interpretar una gràfica de FC (pujada, pic, recuperació) i explicar-la." },
-    { id: 'c8', oa: 'OA3', text: "Puc explicar la cadena esforç → ATP → O₂ → FC." },
-    { id: 'c9', oa: 'OA4', text: "Sé distingir la via nerviosa (ràpida) de l'hormonal (lenta però duradora)." },
-    { id: 'c10', oa: 'OA4', text: "Entenc com el ronyó manté l'equilibri intern i quin paper hi té l'ADH." }
+    { id: 'c1', oa: 'OA2', text: 'Sé relacionar cada nutrient (glúcids, lípids, proteïnes, vitamines i minerals) amb la seva funció al cos.' },
+    { id: 'c2', oa: 'OA2', text: "Sé l'ordre del tub digestiu i explico per què l'absorció passa a l'intestí prim (vellositats: molta superfície i capil·lars a tocar)." },
+    { id: 'c3', oa: 'OA1', text: "Sé els components de la sang (plasma, glòbuls vermells, glòbuls blancs, plaquetes), quina part n'ocupa cadascun i quina feina fa." },
+    { id: 'c4', oa: 'OA1', text: 'Sé llegir una analítica comparant cada valor amb la referència, i puc explicar la cadena ferro → hemoglobina → oxigen → energia.' },
+    { id: 'c5', oa: 'OA2', text: "Puc seguir el camí d'un glòbul vermell pel cor i pels dos circuits, i explicar per què la circulació és doble i el ventricle esquerre té la paret més gruixuda." },
+    { id: 'c6', oa: 'OA2', text: "Explico l'intercanvi de gasos a l'alvèol i escric l'equació de la respiració cel·lular, que es fa al mitocondri." },
+    { id: 'c7', oa: 'OA3', text: 'Sé interpretar una gràfica de FC (pujada, pic, recuperació) i explicar-la amb la cadena esforç → ATP → O₂ → FC.' },
+    { id: 'c8', oa: 'OA4', text: 'Distingeixo SNC i SNP, sé ordenar un arc reflex i sé què fan el sistema simpàtic i el parasimpàtic.' },
+    { id: 'c9', oa: 'OA4', text: "Sé distingir la via nerviosa (ràpida i curta) de l'hormonal (lenta però duradora)." },
+    { id: 'c10', oa: 'OA4', text: "Sé el camí de la urea per l'aparell excretor, com el ronyó manté l'aigua del medi intern (ADH) i quins hàbits l'ajuden." }
   ],
 
-  // Cas-fil NOU: un escalador a 4.000 m d'altitud (poc O₂ a l'aire),
-  // context diferent del corredor amb anèmia. Toca els 4 OA: nutrients,
-  // sang/hemoglobina, FC/respiració i control hormonal (EPO).
+  // Tres casos NOUS (alta muntanya, banc de sang, prova de resistència), cap
+  // dels quals és el de la prova, el de l'informe del corredor ni el de
+  // l'assaig escrit. Toquen els 4 OA i els 5 blocs de la prova.
   test: {
     context:
-      "La Júlia és alpinista i passa dues setmanes en un campament a 3.800 m d'altitud. A aquesta alçada hi ha molt menys oxigen a l'aire. Els primers dies nota que s'ofega de seguida i el cor li va molt ràpid fins i tot en repòs. Després de dues setmanes, el seu cos s'ha adaptat i una analítica mostra que ha fabricat més eritròcits.",
+      "Tres casos nous, que no són els de la prova. Llegeix cada cas, mira el gràfic o la figura i, si t'encalles, obre una pista abans de triar.",
+    casos: [
+      {
+        id: 'A',
+        titol: 'Dues setmanes a 3.800 m',
+        text: "La Júlia és alpinista i passa dues setmanes en un campament a 3.800 m d'altitud. Allà dalt, cada glop d'aire porta força menys oxigen que a la platja. L'equip mèdic de l'expedició li pren la freqüència cardíaca (FC) cada matí i li fa una analítica abans de pujar i el dia 14."
+      },
+      {
+        id: 'B',
+        titol: 'Un matí al banc de sang',
+        text: "En Pol, de 19 anys, va per primera vegada a donar sang. Abans, li miren una gota al microscopi; després, li omplen una bossa de sang del braç i li donen uns consells per a la resta del dia."
+      },
+      {
+        id: 'C',
+        titol: 'La prova de resistència',
+        text: "A educació física, la classe fa una prova de resistència de 6 minuts. Dos alumnes, l'Arnau i la Mireia, porten un rellotge que mesura la FC durant la prova i després."
+      }
+    ],
     questions: [
       {
         id: 't1',
         oa: 'OA3',
-        text: "Per quina raó els primers dies la Júlia té la freqüència cardíaca alta fins i tot en repòs?",
+        cas: 'A',
+        text: 'El gràfic mostra la FC en repòs de la Júlia. Per què el primer dia a 3.800 m el cor li batega més de pressa, tot i estar asseguda?',
+        chart: {
+          tipus: 'linia',
+          titol: 'FC en repòs de la Júlia',
+          serie: 'FC',
+          unitat: 'bat/min',
+          yMax: 100,
+          nota: "Valors inventats per a l'exercici.",
+          data: [
+            { name: 'Platja', value: 60 },
+            { name: '2.000 m', value: 68 },
+            { name: '3.800 m, dia 1', value: 84, destacat: true },
+            { name: '3.800 m, dia 14', value: 72 }
+          ]
+        },
         options: [
-          "Perquè a l'altitud fa més fred i el cor s'accelera per escalfar tot el cos",
-          "Perquè la pressió baixa fa que el cor s'encongeixi i hagi de bategar més sovint",
-          "Perquè cada batec porta menys O₂ i el cor ho compensa",
-          "Perquè en repòs el cos gasta més oxigen que quan es fa un esforç moderat"
+          "Perquè el fred de la muntanya obliga el cor a escalfar l'aire que entra als pulmons",
+          'Perquè cada litre de sang porta menys oxigen i el cor ha de bombar-ne més per minut',
+          'Perquè a dalt l\'aire pesa menys i el cor pot bategar més ràpid sense cansar-se',
+          'Perquè els músculs fan més ATP a l\'altitud i han de cremar més glucosa de la sang'
         ],
-        correct: 2,
+        correct: 1,
+        hints: [
+          "Què hi ha de diferent a l'aire de dalt? No pensis en la temperatura: pensa en el gas que necessiten els mitocondris.",
+          'Si cada litre de sang carrega menys oxigen, com pot el cos fer-ne arribar la mateixa quantitat als músculs?'
+        ],
         feedback: {
-          correct: "Exacte. És el mateix mecanisme que en l'anèmia del Marc: si arriba menys O₂ per batec, el cor compensa augmentant la freqüència.",
-          wrong: "Connecta-ho amb el cas del Marc. Si cada batec porta poc O₂ als músculs, què pot fer el cor per repartir-ne prou al llarg d'un minut?"
+          correct: "Exacte. Amb menys oxigen a cada glop d'aire, la sang en carrega menys; per fer-ne arribar el mateix als mitocondris, el cor bomba més vegades per minut. És la cadena O₂ → FC, però aquí el que canvia és l'oxigen disponible, no l'esforç.",
+          wrong: "Pensa en la cadena esforç → ATP → O₂ → FC: la Júlia no fa més esforç, però què li falta a l'aire de dalt? Com ho compensa el cor?"
         }
       },
       {
         id: 't2',
-        oa: 'OA4',
-        text: "Després de dues setmanes el cos ha fabricat més eritròcits. Quina hormona ho ha ordenat, i quin òrgan la fabrica?",
+        oa: 'OA1',
+        cas: 'A',
+        text: "El dia 14, l'analítica de la Júlia mostra més glòbuls vermells que abans de pujar (de 4,4 a 5,1 milions/mm³) i més hemoglobina. Per què li va bé, allà dalt?",
         options: [
-          "L'EPO, fabricada pel ronyó quan detecta que arriba poc oxigen",
-          "L'ADH, fabricada per la hipòfisi quan detecta que falta oxigen",
-          "L'adrenalina, fabricada per les glàndules suprarenals en situació d'esforç",
-          "La insulina, fabricada pel pàncrees quan augmenta la despesa energètica"
+          'Amb més glòbuls vermells es defensa millor dels microbis que hi ha a la muntanya',
+          'Amb més glòbuls vermells la sang es fa més líquida i circula més de pressa',
+          'Amb més glòbuls vermells les ferides es tanquen abans i no sagna amb el fred',
+          'Amb més hemoglobina, cada litre de sang pot carregar més oxigen dels pulmons'
         ],
-        correct: 0,
+        correct: 3,
+        hints: [
+          'De les quatre feines (portar oxigen, defensar, tapar ferides, transportar nutrients), quina és la dels glòbuls vermells?',
+          'Torna al gràfic de la pregunta anterior: què li passa a la FC el dia 14? Per què creus que ha baixat?'
+        ],
+        figuraFeedback: {
+          src: '/images/sa2-hemoglobina.svg',
+          alt: "L'hemoglobina dels glòbuls vermells, amb el ferro al centre, on s'enganxa l'oxigen."
+        },
         feedback: {
-          correct: "Correcte. El ronyó detecta la manca d'O₂ i allibera EPO, que ordena a la medul·la òssia fabricar més eritròcits. Per això a l'esport se'n fa un ús com a dopatge.",
-          wrong: "Repassa les hormones de S6. Busca'n una que fabriqui el ronyó i que actuï sobre la medul·la òssia: és la mateixa que s'ha fet servir com a dopatge."
+          correct: 'Molt bé. Més glòbuls vermells vol dir més hemoglobina, i cada litre de sang carrega més oxigen. Per això el dia 14 la FC ja ha baixat a 72: el cor no ha de bombar tant per portar el mateix oxigen. Defensar és feina dels glòbuls blancs, i tapar ferides, de les plaquetes.',
+          wrong: 'Cada component de la sang té una feina: glòbuls blancs → defensa, plaquetes → ferides, glòbuls vermells → oxigen, gràcies a l\'hemoglobina. Quina d\'aquestes necessita més la Júlia, allà dalt?'
         }
       },
       {
         id: 't3',
-        oa: 'OA1',
-        text: "Per quina raó tenir més eritròcits ajuda la Júlia a rendir millor a l'altitud?",
+        oa: 'OA4',
+        cas: 'A',
+        text: "Qui dona l'ordre de fabricar més glòbuls vermells? El ronyó detecta que hi arriba sang amb poc oxigen i fabrica una hormona, l'EPO, que viatja fins a la medul·la dels ossos. Per què és una resposta hormonal i no nerviosa?",
         options: [
-          "Perquè els eritròcits fabriquen ATP i així els músculs tenen més energia",
-          "Perquè més eritròcits fan la sang més fluida i arriba més ràpid als músculs",
-          "Perquè els eritròcits acumulen calor i mantenen la temperatura del cos",
-          "Perquè més eritròcits és més hemoglobina, i cada litre de sang porta més O₂"
+          'Perquè el missatge viatja pels nervis fins als ossos i hi arriba en pocs mil·lisegons',
+          'Perquè el missatge viatja per la sang, triga dies i dura mentre hi ha l\'hormona',
+          "Perquè l'ordre la dona la medul·la espinal, sense passar per l'encèfal",
+          'Perquè el ronyó filtra els glòbuls vermells vells i deixa passar els nous'
         ],
-        correct: 3,
+        correct: 1,
+        hints: [
+          'On viatja una hormona: pels nervis o per la sang?',
+          'Compara la velocitat: la Júlia té més glòbuls vermells al cap de mil·lisegons o al cap de dies?'
+        ],
         feedback: {
-          correct: "Així és. És exactament l'avantatge contrari a l'anèmia: més hemoglobina vol dir més O₂ transportat per litre de sang.",
-          wrong: "Pensa-ho al revés que en l'anèmia: si menys hemoglobina porta menys O₂, què passa quan n'hi ha més? Què transporten exactament els eritròcits?"
+          correct: "Exacte. Les hormones viatgen per la sang: arriben a tot arreu, actuen a poc a poc (dies) i l'efecte dura mentre n'hi ha. La via nerviosa és la ràpida i curta, com un reflex.",
+          wrong: "Repassa la diferència: via nerviosa = impulsos pels nervis, molt ràpida i curta; via hormonal = substàncies per la sang, lenta però duradora. L'EPO és una hormona: per on viatja?"
         }
       },
       {
         id: 't4',
         oa: 'OA2',
-        text: "Durant l'escalada la Júlia menja fruits secs i barretes de cereals. Per quina raó és una bona elecció?",
+        cas: 'A',
+        text: 'Per a les excursions llargues, el guia li recomana portar pa. Quin camí fa la glucosa del pa fins a donar energia a un múscul de la cama?',
         options: [
-          "Perquè combinen glucosa ràpida i greixos per a l'esforç llarg",
-          "Perquè les proteïnes dels fruits secs són l'únic combustible que fa servir el múscul",
-          "Perquè són aliments que aporten molt poca energia i així el cos no es cansa",
-          "Perquè els greixos no es poden cremar i queden guardats per si la baixada s'allarga"
+          'Estómac → intestí gros → ronyó → sang → múscul → mitocondri',
+          'Boca → tràquea → pulmons (alvèols) → sang → cor → múscul → nucli de la cèl·lula',
+          'Estómac → intestí prim (vellositats) → sang → cor → múscul → mitocondri',
+          'Intestí prim → fetge → bufeta → sang → múscul → mitocondri'
+        ],
+        correct: 2,
+        hints: [
+          'On passen a la sang els nutrients digerits?',
+          'On es crema la glucosa, dins de la cèl·lula, per fer energia?'
+        ],
+        feedback: {
+          correct: "Molt bé. El midó del pa es digereix fins a glucosa, que passa a la sang a les vellositats de l'intestí prim; la sang la porta, passant pel cor, fins als capil·lars del múscul, i dins de la cèl·lula el mitocondri la crema amb oxigen per fer energia.",
+          wrong: "Dues pistes: els nutrients passen a la sang a l'intestí prim (no a l'intestí gros ni als pulmons), i l'energia es fa al mitocondri, no al nucli."
+        }
+      },
+      {
+        id: 't5',
+        oa: 'OA1',
+        cas: 'B',
+        text: "L'infermera mira que en Pol no tingui pocs glòbuls vermells abans de deixar-lo donar. A la figura, quin número són i per què són importants?",
+        figure: {
+          src: '/images/sa2-frotis-sang.png',
+          alt: "Frotis de sang al microscopi amb tres tipus d'elements numerats: 1, cèl·lules vermelles en forma de disc, sense nucli; 2, cèl·lules grans amb un nucli lobulat; 3, trossets petits de cèl·lula.",
+          maxW: 560
+        },
+        options: [
+          "El 2: tenen un nucli gran i porten l'oxigen enganxat dins del nucli",
+          "El 3: són trossets de cèl·lula que porten l'oxigen i tapen les ferides",
+          'El 1: tenen forma de disc perquè hi guarden el ferro que hem menjat',
+          "El 1: no tenen nucli i van plens d'hemoglobina, que porta l'oxigen"
+        ],
+        correct: 3,
+        hints: [
+          'Busca les cèl·lules més abundants i vermelles. Tenen nucli?',
+          "Què hi ha dins dels glòbuls vermells que els fa vermells i porta l'oxigen?"
+        ],
+        feedback: {
+          correct: "Exacte. Els glòbuls vermells (1) són els més abundants, no tenen nucli i van plens d'hemoglobina. Els del 2 són glòbuls blancs (defensa) i el 3, plaquetes (coàgul).",
+          wrong: "A la figura: 1 = glòbuls vermells, sense nucli, plens d'hemoglobina (oxigen); 2 = glòbuls blancs, amb nucli (defensa); 3 = plaquetes, trossets de cèl·lula (ferides)."
+        }
+      },
+      {
+        id: 't6',
+        oa: 'OA2',
+        cas: 'B',
+        text: 'Per omplir la bossa, li punxen una vena del braç i no una artèria. Per quin motiu?',
+        options: [
+          'A la vena la sang va més a poc a poc i amb menys pressió, de tornada cap al cor',
+          'A la vena hi ha més oxigen, i aquesta és la sang que necessiten els hospitals',
+          "A la vena la sang surt del cor amb força, i així la bossa s'omple més de pressa",
+          'A la vena no hi ha glòbuls vermells, només plasma, i és més fàcil de guardar'
         ],
         correct: 0,
+        hints: [
+          'Les artèries surten del cor i les venes hi tornen. On deu anar la sang amb més empenta?',
+          "La sang de les venes del braç ja ha deixat l'oxigen als músculs: en porta més o menys?"
+        ],
+        figuraFeedback: {
+          src: '/images/sa2-vasos-sanguinis.png',
+          alt: "Artèria, capil·lar i vena: l'artèria té la paret gruixuda i porta la sang que surt del cor; la vena té la paret més prima i la torna al cor."
+        },
         feedback: {
-          correct: "Molt bé. Combina combustible ràpid (la glucosa dels hidrats) i combustible dens per a esforç llarg (els greixos): just el que demana una jornada d'escalada.",
-          wrong: "Repassa els nutrients de S1: quin dona energia ràpida i quin en dona molta però a poc a poc? Per a una jornada llarga interessen tots dos."
+          correct: 'Molt bé. Les artèries porten la sang que surt del cor, amb molta pressió: una punxada sagnaria molt. Les venes la tornen al cor més a poc a poc i amb menys pressió, i són més superficials. Per això les analítiques i les donacions es fan de les venes.',
+          wrong: 'Recorda: artèria = surt del cor, amb molta pressió i paret gruixuda; vena = torna al cor, amb poca pressió. I la sang de les venes del braç porta MENYS oxigen, perquè ja l\'ha deixat als músculs.'
+        }
+      },
+      {
+        id: 't7',
+        oa: 'OA4',
+        cas: 'B',
+        text: 'Després de donar, li diuen que begui molta aigua aquell dia. Per què li va bé beure?',
+        options: [
+          'Perquè l\'aigua porta ferro i així fa glòbuls vermells nous aquell mateix dia',
+          'Perquè el ronyó ha de fer molta orina per treure la sang que ha quedat a la bufeta',
+          'Perquè ha perdut plasma, que és sobretot aigua, i així el volum de sang es refà',
+          "Perquè l'aigua fa bategar el cor més a poc a poc i així no es mareja tant"
+        ],
+        correct: 2,
+        hints: [
+          'Quina part de la sang és la més abundant, i de què està feta sobretot?',
+          'Els glòbuls vermells nous es fan en un dia o en setmanes?'
+        ],
+        feedback: {
+          correct: 'Exacte. Més de la meitat de la sang és plasma, i el plasma és sobretot aigua: bevent, el volum es refà en poques hores. Els glòbuls vermells triguen setmanes, i per això cal esperar uns mesos per tornar a donar.',
+          wrong: "Pensa en les capes de la sang: el plasma n'és més de la meitat i és sobretot aigua. Què recupera en Pol bevent? L'aigua no porta ferro, i la bufeta guarda orina, no sang."
+        }
+      },
+      {
+        id: 't8',
+        oa: 'OA3',
+        cas: 'C',
+        text: "El gràfic és la FC de l'Arnau. La prova va del minut 0 al 6. Què passa en acabar (minuts 6 a 10) i per què?",
+        chart: {
+          tipus: 'linia',
+          titol: "FC de l'Arnau durant la prova i després",
+          serie: 'FC',
+          unitat: 'bat/min',
+          yMax: 200,
+          nota: "Valors inventats per a l'exercici.",
+          data: [
+            { name: 'min 0', value: 74 },
+            { name: 'min 2', value: 140 },
+            { name: 'min 4', value: 166 },
+            { name: 'min 6', value: 174, destacat: true },
+            { name: 'min 8', value: 128 },
+            { name: 'min 10', value: 96 }
+          ]
+        },
+        options: [
+          "Baixa de cop fins al repòs, perquè els músculs paren i ja no gasten gens d'oxigen",
+          "Continua pujant, perquè el cor ha de recuperar l'energia que ha gastat",
+          'Es manté a 174, perquè el cor no baixa fins que no ha menjat res',
+          'Baixa a poc a poc: els músculs encara reben oxigen i treuen el CO₂ que han fet'
+        ],
+        correct: 3,
+        hints: [
+          'Mira els punts del minut 8 i del minut 10: ha tornat ja als 74 del principi?',
+          'Quan pares de córrer, respires fort uns minuts. Per què el cos encara necessita oxigen?'
+        ],
+        feedback: {
+          correct: 'Molt bé. És la fase de recuperació: la FC baixa però no de cop (174 → 128 → 96), perquè els músculs encara han de rebre oxigen i treure el CO₂ que han fabricat. Com més entrenat estàs, més ràpid baixa.',
+          wrong: 'Mira els números: 174 al minut 6, 128 al 8 i 96 al 10. Baixa, però no de cop fins a 74. Els músculs encara necessiten oxigen un temps després de l\'esforç.'
+        }
+      },
+      {
+        id: 't9',
+        oa: 'OA3',
+        cas: 'C',
+        text: "La Mireia entrena atletisme tres dies per setmana i l'Arnau no fa esport. Dos minuts després d'acabar, la FC de la Mireia ja és molt més baixa. Què indica?",
+        chart: {
+          tipus: 'barres',
+          titol: "FC dos minuts després d'acabar la prova",
+          serie: 'FC',
+          unitat: 'bat/min',
+          yMax: 160,
+          nota: "Valors inventats per a l'exercici.",
+          data: [
+            { name: 'Arnau', value: 128 },
+            { name: 'Mireia', value: 98, destacat: true }
+          ]
+        },
+        options: [
+          'Que el seu cor bomba més sang a cada batec i es recupera abans',
+          "Que ha fet menys esforç que l'Arnau i per això no s'ha cansat gens",
+          'Que el seu cor és més petit i per això batega menys vegades',
+          'Que té menys glòbuls vermells i necessita menys oxigen'
+        ],
+        correct: 0,
+        hints: [
+          'Tots dos han fet la mateixa prova. Què té diferent la Mireia?',
+          "Si a cada batec el cor envia més sang, quants batecs necessita per portar el mateix oxigen?"
+        ],
+        feedback: {
+          correct: "Exacte. L'entrenament fa el cor més fort: a cada batec envia més sang, i per portar el mateix oxigen necessita menys batecs. Per això es recupera abans i té la FC de repòs més baixa.",
+          wrong: "Tots dos han fet el mateix esforç. La diferència és l'entrenament: un cor entrenat és més fort (no més petit) i envia més sang a cada batec. Quantes vegades ha de bategar, doncs?"
+        }
+      },
+      {
+        id: 't10',
+        oa: 'OA2',
+        cas: 'C',
+        text: 'Durant la prova, tots dos respiren molt més de pressa. Què aconsegueixen respirant més vegades per minut?',
+        options: [
+          "Refredar el cor i els músculs, que s'escalfen en treballar tan de pressa durant l'esforç",
+          'Fer entrar més oxigen i treure més CO₂, el que fan els músculs en fer energia',
+          'Fer entrar més glucosa pels pulmons per tenir més energia als músculs',
+          "Treure per l'aire la urea que fan els músculs, abans que arribi al ronyó"
+        ],
+        correct: 1,
+        hints: [
+          'Què entra i què surt als alvèols?',
+          "Recorda l'equació de la respiració cel·lular: quin gas necessiten els mitocondris, i quin fabriquen?"
+        ],
+        figuraFeedback: {
+          src: '/images/sa2-circulacio-doble.png',
+          alt: 'Circulació doble: als alvèols la sang agafa O₂ i deixa CO₂; a les cèl·lules musculars deixa O₂ i recull CO₂.'
+        },
+        feedback: {
+          correct: 'Molt bé. Els mitocondris dels músculs gasten més oxigen i fan més CO₂ quan treballen. Respirant més de pressa entra més O₂ als alvèols i en surt més CO₂; el cor, bategant més, fa la resta del camí. La glucosa arriba per la digestió i la urea surt per l\'orina.',
+          wrong: 'Glucosa + oxigen → CO₂ + aigua + energia. Si els músculs fan més energia, què necessiten més i què fabriquen més? Pels pulmons només entren i surten gasos.'
         }
       }
     ]
   },
 
-  // Versió fàcil de l'autoavaluació (nivell C). Mateix esquema que SA1:
-  // frases curtes, imatge + «Per llegir», 2 opcions plausibles, cap escriptura llarga.
+  // Versió fàcil de l'autoavaluació (nivell C): frases curtes, imatge o
+  // gràfic + «Per llegir» en línies curtes, 2-3 opcions, pistes, cap
+  // escriptura llarga i cap emoji de part del cos.
   c: {
     checklist: [
       { id: 'c1', oa: 'OA2', icon: '🍞', text: "Sé que l'aliment passa a la sang a l'intestí prim." },
-      { id: 'c2', oa: 'OA1', icon: '🩸', text: "Sé que els glòbuls vermells porten l'oxigen." },
-      { id: 'c3', oa: 'OA3', icon: '❤️', text: "Sé que el cor batega més de pressa quan faig esport." },
-      { id: 'c4', oa: 'OA4', icon: '💧', text: "Sé que el ronyó neteja la sang i fa l'orina." }
+      { id: 'c2', oa: 'OA1', icon: '🔴', text: "Sé que els glòbuls vermells porten l'oxigen i que les plaquetes tapen les ferides." },
+      { id: 'c3', oa: 'OA3', icon: '📈', text: 'Sé que quan faig esport el cor batega més de pressa, per portar més oxigen.' },
+      { id: 'c4', oa: 'OA4', icon: '⚡', text: "Sé que en un reflex l'ordre la dona la medul·la espinal, sense pensar." },
+      { id: 'c5', oa: 'OA4', icon: '💧', text: "Sé que el ronyó neteja la sang i fa l'orina." }
     ],
     preguntes: [
       {
         id: 'p1', oa: 'OA2',
         img: '/images/sa2-vellositats.png',
         alt: "Paret de l'intestí prim amb molts plecs petits (vellositats) plens de vasos de sang.",
-        llegir: "L'intestí prim té milers de plecs petits: les vellositats. Tenen molts vasos de sang a dins.",
-        text: "On passa l'aliment digerit a la sang? 🍎",
-        options: ["A l'estómac", "A l'intestí prim"],
-        correct: 1
+        llegir: ["L'intestí prim té molts plecs petits: les vellositats.", 'Dins de cada plec hi ha vasos de sang.', "Per aquí l'aliment passa a la sang."],
+        text: "On passa l'aliment a la sang?",
+        options: ["A l'intestí gros", "A l'intestí prim"],
+        correct: 1,
+        hints: ['Mira la imatge: quin òrgan té els plecs plens de vasos de sang?']
       },
       {
-        id: 'p2', oa: 'OA1',
-        img: '/images/sa2-composicio-sang.png',
-        alt: "Composició de la sang: plasma, glòbuls vermells, glòbuls blancs i plaquetes.",
-        llegir: "Glòbuls vermells: porten l'oxigen. Glòbuls blancs: defensen el cos dels microbis.",
-        text: "Una noia té pocs glòbuls vermells. Què li passarà?",
-        options: ["Es cansarà de seguida", "Es posarà malalta sovint"],
-        correct: 0
+        id: 'p2', oa: 'OA2',
+        llegir: ['Glúcids (pa, pasta, arròs): donen energia ràpida.', 'Proteïnes (ou, carn, llegums): construeixen i reparen el cos.'],
+        text: "Abans d'un partit vull energia ràpida. Què menjo?",
+        options: ['Un entrepà de pa', 'Un ou dur, sense res més'],
+        correct: 0,
+        hints: ["Llegeix el «Per llegir»: quin grup dona energia ràpida? El pa és d'aquest grup?"]
       },
       {
-        id: 'p3', oa: 'OA3',
-        img: '/images/sa2-cor-etiquetat.png',
-        alt: "Cor amb les seves quatre cavitats i els vasos principals.",
-        llegir: "El cor és una bomba 💓. Quan corres, els músculs demanen més oxigen.",
-        text: "Quan puges una costa en bici 🚲, què fa el cor?",
-        options: ["Batega més a poc a poc", "Batega més de pressa"],
-        correct: 1
+        id: 'p3', oa: 'OA1',
+        img: '/images/sa2-frotis-sang.png',
+        alt: 'Sang al microscopi. 1: glòbuls vermells. 2: glòbuls blancs. 3: plaquetes.',
+        llegir: ["1 = glòbuls vermells: porten l'oxigen.", '2 = glòbuls blancs: defensen dels microbis.', '3 = plaquetes: tapen les ferides.'],
+        text: "Quin número porta l'oxigen?",
+        options: ['El número 3', 'El número 2', 'El número 1'],
+        correct: 2,
+        hints: ["Busca al «Per llegir» la paraula «oxigen». Quin número té al davant?"]
+      },
+      {
+        id: 'p4', oa: 'OA1',
+        llegir: ['Plaquetes: tapen les ferides.', 'Glòbuls blancs: defensen dels microbis.'],
+        text: "M'he tallat el dit. Al cap d'una estona, la sang para sola. Qui ho fa?",
+        options: ['Els glòbuls blancs', 'Les plaquetes'],
+        correct: 1,
+        hints: ['Tallar-se és fer-se una ferida. Qui tapa les ferides?']
+      },
+      {
+        id: 'p5', oa: 'OA2',
+        img: '/images/sa2-circulacio-doble.png',
+        alt: 'La sang va del cor als pulmons, on agafa oxigen, i torna al cor per anar a tot el cos.',
+        llegir: ['La sang va als pulmons.', "Allà agafa l'oxigen de l'aire i deixa el CO₂.", "Després porta l'oxigen a tot el cos."],
+        text: 'La sang va als pulmons a buscar…',
+        options: ['Oxigen', 'Aliment', 'Orina'],
+        correct: 0,
+        hints: ["Als pulmons hi entra l'aire. Què agafa la sang de l'aire?"]
+      },
+      {
+        id: 'p6', oa: 'OA3',
+        chart: {
+          tipus: 'barres',
+          titol: 'Batecs del cor en un minut',
+          serie: 'Freqüència cardíaca',
+          unitat: 'bat/min',
+          yMax: 180,
+          data: [
+            { name: 'Assegut', value: 70 },
+            { name: 'Corrent', value: 150, destacat: true }
+          ]
+        },
+        llegir: ['Freqüència cardíaca (FC) = batecs del cor en un minut.', 'Quan corres, els músculs demanen més oxigen.'],
+        text: 'Mira el gràfic. Quan corro, el cor…',
+        options: ['Batega més a poc a poc', 'Batega igual', 'Batega més de pressa'],
+        correct: 2,
+        hints: ['Compara les dues barres. Quina és més alta: assegut o corrent?']
+      },
+      {
+        id: 'p7', oa: 'OA4',
+        img: '/images/sa2-arc-reflex.png',
+        alt: 'Arc reflex: el dit toca una flama, el missatge va per un nervi fins a la medul·la espinal i torna pel nervi motor fins al múscul, que aparta la mà.',
+        llegir: ['Un reflex és una resposta molt ràpida, sense pensar.', "L'ordre la dona la medul·la espinal.", 'El cervell ho sap després.'],
+        text: "Toco una cosa que crema i aparto la mà sense pensar. Qui dona l'ordre?",
+        options: ['El cervell, després de pensar-ho', 'La medul·la espinal'],
+        correct: 1,
+        hints: ['Llegeix la segona línia del «Per llegir».']
       }
     ],
     completar: {
       id: 'k1', oa: 'OA4',
-      llegir: "La sang porta residus. Un òrgan la filtra i els treu del cos amb l'aigua.",
-      frase: "El {0} filtra la sang i fa l'{1}.",
+      llegir: ['La sang porta residus, com la urea.', 'Un òrgan neteja la sang.', "Els residus surten del cos amb aigua: és l'orina."],
+      frase: "El {0} neteja la sang i fa l'{1}.",
       respostes: ['ronyó', 'orina'],
-      banc: ['cor', 'ronyó', 'suor', 'orina']
+      banc: ['cor', 'ronyó', 'saliva', 'orina'],
+      hints: [
+        'La primera paraula és un òrgan. No és el cor: el cor bomba la sang.',
+        "Llegeix l'última línia del «Per llegir»."
+      ]
     }
   }
 }
