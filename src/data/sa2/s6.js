@@ -86,7 +86,17 @@ export const sa2s6 = {
 
   fitxaUrl: { A: "/fitxes/sa2-s6-fitxa-A.html", B: "/fitxes/sa2-s6-fitxa-B.html", C: "/fitxes/sa2-s6-fitxa-C.html" }, teoriaPdfUrl: "/teoria/sa2-s6-teoria.pdf",
 
+  // Repàs interactiu (11/12/2026): la S6 no es va poder fer amb la docent. Esforç, FC, zones
+  // aeròbica/anaeròbica i, sobretot, com es llegeix i s'analitza una gràfica de FC (per a l'informe i la prova de la S7).
+  repasApp: {
+    src: "/apps/app_repas_esforc_fc.html",
+    icon: "📈",
+    kicker: "Repàs abans de la S7 · comença per aquí",
+    text: "Esforç, freqüència cardíaca, zona aeròbica i anaeròbica, i com es llegeix una gràfica de FC pas a pas (repòs, escalfament, pic, zones, recuperació, comparar dues persones). Petits experiments i gràfiques que es corregeixen soles. Versió A/B i versió C.",
+    button: "Obre el repàs interactiu"
+  },
   sessionMaterials: [
+    { id: "repasFC", title: "Repàs interactiu: esforç, FC i com llegir una gràfica (A/B · C)", url: "/apps/app_repas_esforc_fc.html", who: "tothom abans de l'informe i la prova de la S7" },
     { id: "targetesEstacions", title: "Targetes de les 3 estacions (i full de rotació per al docent)", url: "/fitxes/sa2-s6-targetes-estacions.html", who: "docents: imprimir i plastificar; l'E1 funciona sense docent" },
     { id: "dossierA", title: "Dossier «Entrenament per a l'informe» · A", url: "/fitxes/sa2-s7-dossier-A.html", who: "deures per a la S7 (versió A)" },
     { id: "dossierB", title: "Dossier «Entrenament per a l'informe» · B", url: "/fitxes/sa2-s7-dossier-B.html", who: "deures per a la S7 (versió B)" },
@@ -138,6 +148,6 @@ export const sa2s6 = {
     "Apartat 3: fes servir l'app «Accelerador i fre» per omplir la taula i marca amb S o P les 4 fases de la gràfica de la Mercè",
     "Recull el dossier dels deures: el necessites per a la S7"
   ],
-  recoveryLinks: [{ label: "Laboratori virtual de la pràctica", url: "/labs/sa2/lab_s6_control.html", icon: "🧪" }],
+  recoveryLinks: [{ label: "Repàs interactiu: esforç, FC i gràfiques", url: "/apps/app_repas_esforc_fc.html", icon: "📈" }, { label: "Laboratori virtual de la pràctica", url: "/labs/sa2/lab_s6_control.html", icon: "🧪" }],
   oaLinks: ["OA3", "OA4"], competencies: ["CE1", "CE2", "CE3", "CE4"]
 }

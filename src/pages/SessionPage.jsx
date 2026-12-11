@@ -430,6 +430,8 @@ export default function SessionPage() {
 
   const renderGuia = () => (
     <>
+      {/* Repàs interactiu destacat a dalt de tot (p. ex. SA2·S6, sessió que no es va poder fer). */}
+      {session.repasApp && <LabVirtualCard lab={session.repasApp} />}
       {renderGuiaMapa()}
       {guiaSteps.map(renderGuiaPas)}
       {/* Tancament d'unitat: quan es fa la prova, quan torna corregida i quan
