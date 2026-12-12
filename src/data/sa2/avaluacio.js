@@ -19,7 +19,7 @@
 //    gràfics, figura i pistes; algunes figures només surten després de
 //    respondre (`figuraFeedback`), perquè no regalin la resposta. Els valors
 //    dels gràfics són inventats per a l'exercici, i ho diuen.
-//  · Versió C: de 3 a 8 preguntes (p8: simpàtic/parasimpàtic), «Per llegir» en línies curtes, pistes
+//  · Versió C: de 3 a 9 preguntes (p8: simpàtic/parasimpàtic; p9: un consell de salut concret), «Per llegir» en línies curtes, pistes
 //    «Vull una pista», un gràfic i cap emoji de part del cos (abans hi havia
 //    ❤️ i 💓; regla del curs: imatges reals, mai emojis, per als òrgans).
 // Revisió 2 (2026-12-11, canvis de la prova): analítica amb interval de
@@ -27,6 +27,10 @@
 // sang (fora la pregunta w5 d'excretor); simpàtic/parasimpàtic per òrgans
 // (què fa la pupil·la, els bronquis… i quin sistema ho fa); circuit de
 // lletres redibuixat amb pulmons, cor i múscul de veritat (Servier).
+// Revisió 3 (2026-12-12): nova w5 «Consells per a la propera diada», que
+// entrena el criteri 5.3 (hàbits saludables) tal com l'avalua el pas 5 de la
+// rúbrica de l'informe de la 1a hora (consells concrets, lligats a la
+// cadena i comprovables); checklist c11 i, a la C, p9 i c7.
 // Auditoria: web/scripts-avaluacio/audita_autoavaluacio.py sa2 (compara amb
 // prova_sa2_s7_{B,C,solucionari}.html, contingut.mjs i l'informe de S7).
 
@@ -52,14 +56,14 @@ export const sa2Avaluacio = {
   // model. Els models AS i AE usen els descriptors de les rúbriques del curs.
   escrita: {
     intro:
-      "Assaig de la prova amb un cas NOU, que no és el de la prova: l'Ona, una castellera de 14 anys, el dia d'una diada. Hi ha una pregunta per a cada un dels 4 blocs de la prova. Escriu a mà i sense apunts, i no obris el model fins que hagis acabat.",
+      "Assaig de la prova amb un cas NOU, que no és el de la prova: l'Ona, una castellera de 14 anys, el dia d'una diada. Hi ha una pregunta per a cada un dels 4 blocs de la prova i una última de consells de salut, com el pas 5 de l'informe. Escriu a mà i sense apunts, i no obris el model fins que hagis acabat.",
     cas: "L'Ona té 14 anys i fa castells: a la seva colla fa de baix, és a dir, aguanta el pes del castell amb les cames. Diumenge hi ha diada a la plaça. Seguirem el seu cos durant tot el dia. Cada pregunta entrena un bloc de la prova amb la mateixa exigència, però el cas no és el de la prova.",
     passos: [
       'Escriu a mà, en un full i sense apunts.',
       "Si t'encalles, obre una pista: et guia, no et dona la resposta.",
       "Obre el model només quan hagis acabat i compara'l amb el teu."
     ],
-    minutes: 28,
+    minutes: 35,
     questions: [
       escrit({
         id: 'w1',
@@ -328,6 +332,67 @@ export const sa2Avaluacio = {
           "Has omplert la taula: abans de pujar, cor més ràpid, pupil·la dilatada, bronquis eixamplats i digestió aturada; dinant, tot al revés.",
           'Has dit simpàtic per a la A i parasimpàtic per a la B.'
         ]
+      }),
+      escrit({
+        id: 'w5',
+        oa: 'OA4',
+        source: "Entrena el bloc de recomanació de l'informe (pas 5, 1a hora) · hàbits saludables (criteri 5.3)",
+        minutes: 7,
+        titol: 'Consells per a la propera diada',
+        escena:
+          "La diada surt bé, però al vespre l'Ona està esgotada. La infermera de la colla repassa amb ella com ha anat el dia i ho apunta en una taula. D'aquí a dues setmanes hi ha una altra diada, també al sol.",
+        dades: {
+          caption: "El dia de l'Ona, segons la infermera de la colla",
+          headers: ['Què ha passat', "L'Ona", 'El que es recomana'],
+          rows: [
+            ['Hores de son la nit abans', '5 h', '8 – 10 h'],
+            ['Aigua que ha begut a la diada (5 h al sol)', '0,5 L', 'uns 2 L'],
+            ["Color de l'orina al vespre", 'fosc', 'groc clar'],
+            ['Escalfament abans de pujar al castell', '0 min', '10 min']
+          ]
+        },
+        parts: [
+          {
+            id: 'a',
+            text: "Quines dades de l'Ona no són les recomanades? Per a cadascuna, digues quina part del cos en pateix i per què.",
+            hints: [
+              'Compara les dues últimes columnes fila per fila. En totes quatre hi ha diferència?',
+              "L'orina fosca és un senyal: el ronyó treu els residus de la sang, però si al cos li falta aigua, en fa servir molt poca. Quina altra fila ho explica?"
+            ]
+          },
+          {
+            id: 'b',
+            cita: {
+              qui: 'Un amic de la colla',
+              text: 'El que has de fer és cuidar-te més.'
+            },
+            text: "És un bon consell? Escriu-ne dos de millors per a la propera diada. Cada consell ha d'estar lligat a una part del cos (quin òrgan o procés ajuda) i ha de ser concret: què ha de fer, quant i quan.",
+            hints: [
+              '«Cuidar-se» no diu QUÈ ha de fer. Tria dues files de la taula i pensa què canviaries.',
+              'Un consell concret porta un número i un moment: «… cada hora», «… la nit abans», «… minuts abans de pujar». Després digues a quin òrgan ajuda.'
+            ]
+          },
+          {
+            id: 'c',
+            text: "D'aquí a dues setmanes, com sabrà l'Ona si els teus consells han funcionat? Digues quina dada miraria i quin resultat esperaria.",
+            hints: [
+              'Torna a mirar la taula: hi ha alguna dada que ella mateixa pugui mirar sense anar al metge?',
+              "Pensa en el color de l'orina o en com es troba al vespre: què hauria de canviar si el consell funciona?"
+            ]
+          }
+        ],
+        model: {
+          as: "a) Ha dormit poc, ha begut poca aigua i no ha escalfat. L'orina fosca vol dir que li falta aigua.\nb) No, és massa general. Que begui més aigua durant la diada i que dormi més la nit abans.\nc) Mirant el color de l'orina: si és clara, ha begut prou.",
+          ae: "a) Cap de les quatre dades és la recomanada. Ha begut 0,5 L en lloc d'uns 2 L: amb 5 h al sol perd molta aigua suant, i com que la sang en porta poca, el ronyó, que neteja la sang de residus, els ha d'expulsar amb molt poca aigua i l'orina surt fosca. Ha dormit 5 h en lloc de 8 – 10: el cos i el sistema nerviós no s'han recuperat, i es cansa abans. No ha escalfat: els músculs de les cames han passat de cop del repòs a aguantar pes, sense que el cor i la respiració hagin tingut temps d'augmentar l'oxigen que hi arriba.\nb) No és un bon consell: no diu què ha de fer. Consell 1: beure un got d'aigua (uns 250 mL) cada mitja hora de la diada, també sense set, fins a arribar a uns 2 L. Així la sang porta prou aigua, el ronyó pot fer orina clara i el cos es refreda suant sense deshidratar-se. Consell 2: escalfar 10 minuts abans de pujar (caminar ràpid i fer esquats suaus). El cor i la respiració s'acceleren a poc a poc i arriba més oxigen als músculs de les cames, que podran fer la respiració cel·lular i fer força sense cansar-se tan aviat.\nc) Ho pot comprovar ella mateixa: al vespre de la propera diada l'orina hauria de ser groc clar, no fosca, i hauria d'haver begut uns 2 L (pot comptar les ampolles). Si tot i així l'orina surt fosca, vol dir que encara beu poc i ha d'ajustar el consell."
+        },
+        aeWhy: "L'AE no es queda en «cuidar-se»: cada consell diu QUÈ, QUANT i QUAN, i el lliga a una part del cos (ronyó i sang; cor, pulmons i músculs). A més, diu amb quina dada es comprova si ha funcionat i què faria si no funciona. És el que demana el pas 5 de l'informe (criteri 5.3).",
+        must: [
+          "Has trobat les quatre dades que no són les recomanades i has lligat la poca aigua amb l'orina fosca.",
+          'Has dit que «cuidar-se» no és un bon consell perquè no diu què fer.',
+          'Has escrit dos consells concrets (què, quant i quan).',
+          'Has lligat cada consell a un òrgan o procés del cos (ronyó, cor, músculs…).',
+          "Has dit quina dada miraria l'Ona per saber si ha funcionat."
+        ]
       })
     ]
   },
@@ -342,7 +407,8 @@ export const sa2Avaluacio = {
     { id: 'c7', oa: 'OA3', text: 'Sé interpretar una gràfica de FC (pujada, pic, recuperació) i explicar-la amb la cadena esforç → ATP → O₂ → FC.' },
     { id: 'c8', oa: 'OA4', text: "Distingeixo SNC i SNP i sé ordenar un arc reflex, des del receptor de la pell fins al múscul, i per què és tan ràpid." },
     { id: 'c9', oa: 'OA4', text: "Sé què li passa a cada òrgan (cor, pupil·la, bronquis, digestió) amb el simpàtic i amb el parasimpàtic, i sé dir quin dels dos actua en cada situació." },
-    { id: 'c10', oa: 'OA1', text: "Sé que el ronyó filtra la sang i treu els residus, com la urea, que surten del cos amb l'orina." }
+    { id: 'c10', oa: 'OA1', text: "Sé que el ronyó filtra la sang i treu els residus, com la urea, que surten del cos amb l'orina." },
+    { id: 'c11', oa: 'OA4', text: "Sé fer una recomanació d'hàbits saludables: dos consells concrets (què, quant i quan), cadascun lligat a una part del cos, i com es comprova si han funcionat." }
   ],
 
   // Tres casos NOUS (alta muntanya, banc de sang, prova de resistència), cap
@@ -651,7 +717,8 @@ export const sa2Avaluacio = {
       { id: 'c3', oa: 'OA3', icon: '📈', text: 'Sé que quan faig esport el cor batega més de pressa, per portar més oxigen.' },
       { id: 'c4', oa: 'OA4', icon: '⚡', text: "Sé que en un reflex l'ordre la dona la medul·la espinal, sense pensar." },
       { id: 'c5', oa: 'OA4', icon: '⏩', text: "Sé que amb nervis el cor batega més ràpid (simpàtic, l'accelerador) i en repòs, més lent (parasimpàtic, el fre)." },
-      { id: 'c6', oa: 'OA1', icon: '💧', text: "Sé que el ronyó neteja la sang i fa l'orina." }
+      { id: 'c6', oa: 'OA1', icon: '💧', text: "Sé que el ronyó neteja la sang i fa l'orina." },
+      { id: 'c7', oa: 'OA4', icon: '✅', text: 'Sé donar un consell de salut concret: què he de fer, quant i quan.' }
     ],
     preguntes: [
       {
@@ -740,6 +807,18 @@ export const sa2Avaluacio = {
         options: ['El simpàtic: accelera', 'El parasimpàtic: frena'],
         correct: 0,
         hints: ['Amb nervis, el cos es prepara per actuar. Quina línia del «Per llegir» ho diu?']
+      },
+      {
+        id: 'p9', oa: 'OA4',
+        llegir: [
+          "Si bec poca aigua, l'orina surt fosca.",
+          'Un bon consell diu QUÈ fer, QUANT i QUAN.',
+          "«Cuida't» no és un consell: no diu què fer."
+        ],
+        text: "L'Ona passa 5 hores al sol, beu poca aigua i al vespre té l'orina fosca. Quin és el millor consell?",
+        options: ['Que es cuidi més, en general', "Un got d'aigua cada hora", 'Que mengi més sal i sucre'],
+        correct: 1,
+        hints: ['Busca el consell que diu QUÈ ha de fer i QUAN. Llegeix la segona línia.']
       }
     ],
     completar: {
